@@ -166,7 +166,7 @@ const handleEmail = async () => {
                         <span class="block text-[11px] font-semibold tracking-wider uppercase text-[#736f66]">
                             Email Address
                         </span>
-                        <a @click.prevent="handleEmail""
+                        <a @click.prevent="handleEmail"
                             class="block text-sm font-medium text-[#1a1917] hover:underline truncate">
                             {{ candidateData.email }}
                         </a>
