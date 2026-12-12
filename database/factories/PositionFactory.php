@@ -2,11 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use App\Models\Position;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-
 
 class PositionFactory extends Factory
 {
@@ -29,7 +27,7 @@ class PositionFactory extends Factory
             'employer_id' => 1,
 
             'title' => $title,
-            'slug' => Str::slug($title) . '-' . Str::lower(Str::random(6)),
+            'slug' => Str::slug($title).'-'.Str::lower(Str::random(6)),
 
             'description' => fake()->paragraphs(8, true),
 
@@ -52,7 +50,6 @@ class PositionFactory extends Factory
                 'Port Harcourt',
                 'Remote',
             ]),
-
 
             'employment_type' => fake()->randomElement([
                 'full_time',

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('registration_phases', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->enum('phase', ['phone_number', 'role_selection' , 'job_seeker_profile_info', 'employer_profile_info']);
+            $table->enum('phase', ['phone_number', 'role_selection', 'job_seeker_profile_info', 'employer_profile_info']);
             $table->timestamps();
         });
     }

@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\RegistrationPhase;
+use App\Role;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\Role;
-use App\RegistrationPhase;
 
 class CanAccessEmployerPages
 {
@@ -25,18 +25,17 @@ class CanAccessEmployerPages
             return redirect()->route('job-seeker-dashboard');
         }
 
-        if (!$user->registration_completed && !$user->is_admin ) {
+        if (! $user->registration_completed && ! $user->is_admin) {
             if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::RoleSelection) {
                 return redirect()->route('selectRole');
             }
-                if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::PhoneNumber) {
+            if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::PhoneNumber) {
                 return redirect()->route('providePhoneNumber');
             }
             if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::JobSeekerProfileInfo) {
                 return redirect()->route('job-seeker-registration');
             }
-        }
-        else{
+        } else {
             return redirect()->route('');
         }
     }

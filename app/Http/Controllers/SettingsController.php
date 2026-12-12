@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -17,7 +16,7 @@ class SettingsController extends Controller
             'type' => auth('web')->user()->role->role->value,
             'user' => auth('web')->user(),
             'company' => auth('web')->user()->companyProfile,
-            'profile_pic' => Storage::url(auth('web')->user()->companyProfile->company_photo ?? null)
+            'profile_pic' => Storage::url(auth('web')->user()->companyProfile->company_photo ?? null),
         ]);
     }
 
@@ -49,10 +48,10 @@ class SettingsController extends Controller
         ]);
 
         DB::transaction(function () use ($user, $userData, $employers) {
-            if (!empty($userData)) {
+            if (! empty($userData)) {
                 $user->update($userData);
             }
-            if (!empty($employers)) {
+            if (! empty($employers)) {
                 $user->companyProfile()->updateOrCreate(
                     ['user_id' => $user->id],
                     $employers
@@ -86,19 +85,19 @@ class SettingsController extends Controller
             'work_experience',
         ]);
 
-        if (!empty($userData)) {
+        if (! empty($userData)) {
             $user->update($userData);
         }
-        if (!empty($jobSeekerProfileData)) {
+        if (! empty($jobSeekerProfileData)) {
             $user->jobSeekerProfile()->updateOrCreate(
                 ['user_id' => $user->id],
                 $jobSeekerProfileData
             );
         }
 
-        return  response()->json([
+        return response()->json([
             'success',
-            'Profile updated successfully.'
+            'Profile updated successfully.',
         ]);
     }
 }

@@ -15,14 +15,14 @@ class EmployerFactory extends Factory
      */
     public function definition(): array
     {
-                 return [
+        return [
             'user_id' => User::factory(),
             'company_name' => fake()->company(),
             'company_photo' => fake()->imageUrl(640, 480, 'business'),
-            'company_location' => fake()->city() . ', Nigeria',
+            'company_location' => fake()->city().', Nigeria',
             'company_description' => fake()->paragraphs(3, true),
             'company_website' => fake()->url(),
         ];
-        
+
     }
 }

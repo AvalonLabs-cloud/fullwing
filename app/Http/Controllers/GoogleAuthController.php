@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\RegistrationPhase;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\RegistrationPhase as RegistarionPhaseEnum;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
-use App\RegistrationPhase as RegistarionPhaseEnum;
-use App\Models\RegistrationPhase;
 
 class GoogleAuthController extends Controller
 {
@@ -21,7 +20,7 @@ class GoogleAuthController extends Controller
         $googleUser = Socialite::driver('google')->user();
 
         $user = User::where('email', $googleUser->getEmail())->first();
-        if (!$user) {
+        if (! $user) {
             $user = User::create([
                 'name' => $googleUser->getName(),
                 'email' => $googleUser->getEmail(),

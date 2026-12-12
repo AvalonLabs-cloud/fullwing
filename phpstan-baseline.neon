@@ -1,0 +1,763 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Http\\Controllers\\GoogleAuthController\:\:callback\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/GoogleAuthController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\GoogleAuthController\:\:redirect\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/GoogleAuthController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$jobSeekerProfile\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\JobSeekerController\:\:getFilterList\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\JobSeekerController\:\:getFilterListForSeeker\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\JobSeekerController\:\:getJobsQueryForSeeker\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\JobSeekerController\:\:jobSeekerJobReccomendations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\JobSeekerController\:\:jobSeekerListingSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/JobSeekerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\LoginController\:\:authenticate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\LoginController\:\:logout\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\LoginController\:\:showLoginForm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/LoginController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CompanyProfile\:\:\$industry\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PositionApplicant\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$companyProfile\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$jobSeekerProfile\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 9
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:JobSeekerApplicationPage\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:applicantDetail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:applicantDetailEdit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:applicantDetailEditStore\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:applicantListFilter\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:applicationsList\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:candidateReccomendations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:candidateSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:companyDetail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:download\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:filter\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:getCandidateReccomendationList\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:getFilterList\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:getFilterListForSeekerSearchingForCompanies\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:profile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionApplicantController\:\:viewAllCompanies\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Part \$filter \(array\|string\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 7
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Relation ''position'' is not found in App\\Models\\PositionApplicant model\.$#'
+			identifier: larastan.relationExistence
+			count: 7
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\JobSeekerProfile model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Relation ''user'' is not found in App\\Models\\PositionApplicant model\.$#'
+			identifier: larastan.relationExistence
+			count: 4
+			path: app/Http/Controllers/PositionApplicantController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Position\>\:\:or_where\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\Position\>\:\:published\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:filter\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:getFilterList\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:getJobsQuery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:showJobDetailsToJobSeeker\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PositionController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Relation ''applications'' is not found in App\\Models\\Position model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Relation ''position'' is not found in App\\Models\\PositionApplicant model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/PositionController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$jobSeekerProfile\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:chooseRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:employerProfileRegistration\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:jobSeekerRegistration\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:providePhoneNumber\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:redirectToEmployerDashboard\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:redirectToJobSeekerDashboard\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:register\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:selectRole\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:showRegistrationForm\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:storeCreateCompanyProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:storeJobSeekerRegistration\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\RegistrationController\:\:storePhoneNumber\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/RegistrationController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$companyProfile\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:showEmployerProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updateEmployerProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updateJobSeekerProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/TalentPoolController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\TalentPoolController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/TalentPoolController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Middleware/CanAccessEmployerPages.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/CanAccessEmployerPages.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\CanAccessEmployerPages\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/CanAccessEmployerPages.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/CanAccessJobSeekerPages.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/CanAccessJobSeekerPages.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\CanAccessJobSeekerPages\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/CanAccessJobSeekerPages.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Middleware/EmployerProfileInfoPhase.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/IsEmployer.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: app/Http/Middleware/IsEmployer.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/IsJobSeeker.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: app/Http/Middleware/IsJobSeeker.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/IsRegistrationCompleted.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\IsRegistrationCompleted\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/IsRegistrationCompleted.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 4
+			path: app/Http/Middleware/IsRegistrationCompleted.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Middleware/JobSeekerProfileInfoPhase.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Middleware/PhoneRegistationPhase.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\User\:\:\$registrationPhase\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Middleware/RoleSelectionPhase.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\JobSeekerRegistrationRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/JobSeekerRegistrationRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\RegisterFormRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/RegisterFormRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StoreApplicationRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StoreApplicationRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\StorePositionRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/StorePositionRequest.php
+
+		-
+			message: '#^Class App\\Models\\CompanyProfile uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/CompanyProfile.php
+
+		-
+			message: '#^Method App\\Models\\CompanyProfile\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/CompanyProfile.php
+
+		-
+			message: '#^Method App\\Models\\JobSeekerProfile\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/JobSeekerProfile.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Position\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Position.php
+
+		-
+			message: '#^Class App\\Models\\Position uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Position.php
+
+		-
+			message: '#^Method App\\Models\\Position\:\:applications\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Position.php
+
+		-
+			message: '#^Method App\\Models\\Position\:\:employer\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Position.php
+
+		-
+			message: '#^Method App\\Models\\Position\:\:scopeSearch\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Position.php
+
+		-
+			message: '#^Class App\\Models\\PositionApplicant uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PositionApplicant.php
+
+		-
+			message: '#^Method App\\Models\\PositionApplicant\:\:position\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PositionApplicant.php
+
+		-
+			message: '#^Method App\\Models\\PositionApplicant\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PositionApplicant.php
+
+		-
+			message: '#^Class App\\Models\\Role uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Role.php
+
+		-
+			message: '#^Method App\\Models\\Role\:\:user\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Role.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:applications\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:companyProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:createdPositions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:jobSeekerProfile\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:registrationPhase\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Models\\User\:\:role\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PositionApplicant\:\:\$position\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PositionApplicant\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionApplicantPolicy\:\:download\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionApplicantPolicy\:\:view_candidate_detail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionApplicantPolicy\:\:view_candidate_edit_page\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Policies/PositionApplicantPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionPolicy\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionPolicy\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionPolicy.php
+
+		-
+			message: '#^Method App\\Policies\\PositionPolicy\:\:view\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Policies/PositionPolicy.php
+
+		-
+			message: '#^Class Database\\Factories\\EmployerFactory extends generic class Illuminate\\Database\\Eloquent\\Factories\\Factory but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: database/factories/EmployerFactory.php
+
+		-
+			message: '#^Class Database\\Factories\\PositionFactory extends generic class Illuminate\\Database\\Eloquent\\Factories\\Factory but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: database/factories/PositionFactory.php
+
+		-
+			message: '#^Property App\\Models\\JobSeekerProfile\:\:\$user_id \(int\<0, max\>\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/factories/UserFactory.php
+
+		-
+			message: '#^Property App\\Models\\Role\:\:\$user_id \(int\<0, max\>\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: database/factories/UserFactory.php

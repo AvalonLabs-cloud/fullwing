@@ -11,7 +11,8 @@ use Illuminate\Database\Eloquent\Model;
 class PositionApplicant extends Model
 {
     use HasFactory;
-        protected $fillable = [
+
+    protected $fillable = [
         'candidate_name',
         'email',
         'position_id',
@@ -25,7 +26,8 @@ class PositionApplicant extends Model
     {
         return $this->belongsTo(Position::class);
     }
-        public function user()
+
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

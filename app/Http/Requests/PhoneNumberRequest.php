@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\RegistrationPhase;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -14,7 +13,7 @@ class PhoneNumberRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return  true;
+        return true;
     }
 
     /**
@@ -26,6 +25,7 @@ class PhoneNumberRequest extends FormRequest
     {
 
         $countryCodes = config('countryCode', []);
+
         return [
             'countryCode' => [
                 'required',

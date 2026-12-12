@@ -18,14 +18,13 @@ class PhoneRegistationPhase
     public function handle(Request $request, Closure $next): Response
     {
 
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('register');
         }
 
         //    if (is_null(auth('web')->user()->registrationPhase) && auth('web')->user()->is_admin) {
         //     return redirect()->route('admin-dashboard');
         // }
-
 
         if (auth('web')->user()->registrationPhase->phase !== RegistrationPhase::PhoneNumber) {
             if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::RoleSelection) {
@@ -38,8 +37,6 @@ class PhoneRegistationPhase
             //     return redirect()->route('employer-registration');
             // }
         }
-
-
 
         return $next($request);
     }

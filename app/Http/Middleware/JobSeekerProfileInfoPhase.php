@@ -18,14 +18,13 @@ class JobSeekerProfileInfoPhase
     public function handle(Request $request, Closure $next): Response
     {
 
-     if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('register');
         }
 
         // if (is_null(auth('web')->user()->registrationPhase) && auth('web')->user()->is_admin) {
         //     return redirect()->route('admin-dashboard');
         // }
-
 
         if (auth('web')->user()->registrationPhase->phase !== RegistrationPhase::JobSeekerProfileInfo) {
             if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::RoleSelection) {

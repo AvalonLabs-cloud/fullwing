@@ -16,8 +16,6 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class JobSeekerProfile extends Model
 {
-
-
     protected function casts(): array
     {
         return [
