@@ -49,6 +49,8 @@ class RegistrationController extends Controller
                 'message' => 'Operation completed successfully.',
             ], 200);
         } catch (\Exception $e) {
+            report($e);
+
             return response()->json([
                 'failure' => true,
                 'message' => 'Operation failed.',
