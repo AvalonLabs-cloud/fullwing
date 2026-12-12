@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
@@ -43,7 +43,7 @@ class Position extends Model
     {
         static::creating(function (Position $job) {
             if (empty($job->slug)) {
-                $job->slug = Str::slug($job->title) . '-' . Str::lower(Str::random(6));
+                $job->slug = Str::slug($job->title).'-'.Str::lower(Str::random(6));
             }
         });
     }
@@ -57,7 +57,6 @@ class Position extends Model
     {
         return $this->hasMany(PositionApplicant::class);
     }
-
 
     public function scopeSearch(mixed $query, ?string $search)
     {

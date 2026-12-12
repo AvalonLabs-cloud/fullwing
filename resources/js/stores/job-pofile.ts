@@ -1,9 +1,9 @@
-import { defineStore } from "pinia";
-import { ref } from "vue";
-import { useForm } from "laravel-precognition-vue";
-import RegistrationController from "@/actions/App/Http/Controllers/RegistrationController";
-import { pushNotificationErrors } from "@/composables/pushNotiVueNotifications";
-import { router } from "@inertiajs/vue3";
+import { defineStore } from 'pinia';
+import { ref } from 'vue';
+import { useForm } from 'laravel-precognition-vue';
+import RegistrationController from '@/actions/App/Http/Controllers/RegistrationController';
+import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
+import { router } from '@inertiajs/vue3';
 
 export interface ProfileFormData {
     [key: string]: unknown;
@@ -17,34 +17,34 @@ export interface ProfileFormData {
 }
 
 const STEP_FIELDS: Record<number, (keyof ProfileFormData)[]> = {
-    1: ["photo", "location", "bio"],
-    2: ["industry", "skills"],
-    3: ["portfolioUrl"],
+    1: ['photo', 'location', 'bio'],
+    2: ['industry', 'skills'],
+    3: ['portfolioUrl'],
 };
 
 export const useProfileWizardStore = defineStore(
-    "profileWizard",
+    'profileWizard',
     () => {
         // --- Navigation & Transient State ---
         const totalSteps = 3;
-        const transitionName = ref<"slide-left" | "slide-right">("slide-left");
+        const transitionName = ref<'slide-left' | 'slide-right'>('slide-left');
         const isSubmitting = ref(false);
-        const newSkill = ref("");
+        const newSkill = ref('');
         const pushNotificationErrorsComposable = pushNotificationErrors();
 
         // --- Persisted State ---
         const currentStep = ref(1);
         const formData = useForm<ProfileFormData>(
-            "post",
+            'post',
             RegistrationController.storeJobSeekerRegistration.url(),
             {
-                photo: "",
-                location: "",
-                bio: "",
-                work_experience: "",
-                industry: "manufacturing & production",
+                photo: '',
+                location: '',
+                bio: '',
+                work_experience: '',
+                industry: 'manufacturing & production',
                 skills: [],
-                portfolioUrl: "",
+                portfolioUrl: '',
             },
         );
 
@@ -52,13 +52,13 @@ export const useProfileWizardStore = defineStore(
         function setPhoto(file: File) {
             const reader = new FileReader();
             reader.onload = (e) => {
-                formData.photo = (e.target?.result as string) ?? "";
+                formData.photo = (e.target?.result as string) ?? '';
             };
             reader.readAsDataURL(file);
         }
 
         function removePhoto() {
-            formData.photo = "";
+            formData.photo = '';
         }
 
         function addSkill() {
@@ -67,11 +67,13 @@ export const useProfileWizardStore = defineStore(
             if (!formData.skills.includes(trimmed)) {
                 formData.skills.push(trimmed);
             }
-            newSkill.value = "";
+            newSkill.value = '';
         }
 
         function removeSkill(skillToRemove: string) {
-            formData.skills = formData.skills.filter((s) => s !== skillToRemove);
+            formData.skills = formData.skills.filter(
+                (s) => s !== skillToRemove,
+            );
         }
 
         // --- Validation ---
@@ -88,9 +90,15 @@ export const useProfileWizardStore = defineStore(
             const fields = STEP_FIELDS[step];
             if (!fields || fields.length === 0) return true;
 
-            await Promise.allSettled(fields.map((field : any) => formData.validate(field)));
+            await Promise.allSettled(
+                fields.map((field: any) =>
+                    Promise.resolve(formData.validate(field)),
+                ),
+            );
 
-            const hasErrors = fields.some((field: any) => formData.invalid(field));
+            const hasErrors = fields.some((field: any) =>
+                formData.invalid(field),
+            );
             if (hasErrors) {
                 notifyStepErrors(fields);
                 return false;
@@ -109,9 +117,9 @@ export const useProfileWizardStore = defineStore(
                     const isValid = await validateStep(step);
                     if (!isValid) return false;
                 }
-                transitionName.value = "slide-left";
+                transitionName.value = 'slide-left';
             } else {
-                transitionName.value = "slide-right";
+                transitionName.value = 'slide-right';
             }
 
             currentStep.value = targetStep;
@@ -129,11 +137,11 @@ export const useProfileWizardStore = defineStore(
         // --- Submit & Reset ---
         function clearSavedProgress() {
             currentStep.value = 1;
-            transitionName.value = "slide-left";
-            newSkill.value = "";
+            transitionName.value = 'slide-left';
+            newSkill.value = '';
             formData.reset();
-            formData.industry = "manufacturing & production";
-            localStorage.removeItem("fullwing_profile_wizard");
+            formData.industry = 'manufacturing & production';
+            localStorage.removeItem('fullwing_profile_wizard');
         }
 
         async function submitSetup() {
@@ -147,14 +155,14 @@ export const useProfileWizardStore = defineStore(
                         router.visit(
                             RegistrationController.redirectToJobSeekerDashboard.url(),
                             {
-                                method: "get",
+                                method: 'get',
                                 preserveState: true,
                             },
                         );
                     },
                     onNotFound: () => {
                         pushNotificationErrorsComposable.push({
-                            message: "Something went wrong, try again later.",
+                            message: 'Something went wrong, try again later.',
                         });
                     },
                 });

@@ -8,7 +8,6 @@ use Illuminate\Validation\Rules\Password;
 
 class LoginRequest extends FormRequest
 {
-
     public function authorize(): bool
     {
         return true;

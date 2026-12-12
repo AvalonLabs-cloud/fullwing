@@ -1,5 +1,5 @@
 <?php
 
-return [ 
-     env('APP_URL')
+return [
+    env('APP_URL'),
 ];

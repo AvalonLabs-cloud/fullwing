@@ -9,12 +9,12 @@ use App\Http\Requests\RegisterFormRequest;
 use App\Http\Requests\SelectRoleRequest;
 use App\Models\RegistrationPhase;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
 use App\RegistrationPhase as RegistrationPhaseEnum;
 use App\Role;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 
 class RegistrationController extends Controller
 {
@@ -32,12 +32,11 @@ class RegistrationController extends Controller
         try {
 
             $user = User::create([
-                'name'         => $validatedData['fullName'],
-                'email'        => $validatedData['email'],
-                'password'     => Hash::make($validatedData['password']),
-                'phone_number' => $validatedData['countryCode'] . $validatedData['phoneNumber'],
+                'name' => $validatedData['fullName'],
+                'email' => $validatedData['email'],
+                'password' => Hash::make($validatedData['password']),
+                'phone_number' => $validatedData['countryCode'].$validatedData['phoneNumber'],
             ]);
-
 
             RegistrationPhase::updateOrCreate(
                 ['user_id' => $user->id],
@@ -45,15 +44,14 @@ class RegistrationController extends Controller
             );
             Auth::login($user, true);
 
-
             return response()->json([
                 'success' => true,
-                'message' => 'Operation completed successfully.'
+                'message' => 'Operation completed successfully.',
             ], 200);
         } catch (\Exception $e) {
             return response()->json([
                 'failure' => true,
-                'message' => 'Operation failed.'
+                'message' => 'Operation failed.',
             ], 404);
         }
     }
@@ -78,7 +76,7 @@ class RegistrationController extends Controller
         $data = $request->validated();
 
         $user = User::find(auth('web')->id());
-        $user->phone_number = $data['countryCode'] . $data['phoneNumber'];
+        $user->phone_number = $data['countryCode'].$data['phoneNumber'];
         $user->save();
 
         RegistrationPhase::updateOrCreate(
@@ -86,10 +84,9 @@ class RegistrationController extends Controller
             ['phase' => RegistrationPhaseEnum::RoleSelection]
         );
 
-
         return response()->json([
             'success' => true,
-            'message' => 'Operation completed successfully.'
+            'message' => 'Operation completed successfully.',
         ], 200);
     }
 
@@ -104,7 +101,7 @@ class RegistrationController extends Controller
                     ['phase' => RegistrationPhaseEnum::JobSeekerProfileInfo]
                 );
                 $user->role()->create([
-                    'role' => Role::JobSeeker
+                    'role' => Role::JobSeeker,
                 ]);
                 break;
             case 'employer':
@@ -113,7 +110,7 @@ class RegistrationController extends Controller
                     ['phase' => RegistrationPhaseEnum::EmployerProfileInfo]
                 );
                 $user->role()->create([
-                    'role' => Role::Employer
+                    'role' => Role::Employer,
                 ]);
                 break;
         }
@@ -132,7 +129,6 @@ class RegistrationController extends Controller
             'industry' => config('supportedJobCategories'),
         ]);
     }
-
 
     public function storeJobSeekerRegistration(JobSeekerRegistrationRequest $request)
     {
@@ -157,8 +153,9 @@ class RegistrationController extends Controller
         );
         $user->registration_completed = true;
         $user->save();
+
         return response([
-            'status' => 'succeeded'
+            'status' => 'succeeded',
         ], 200);
     }
 
@@ -187,7 +184,7 @@ class RegistrationController extends Controller
         if ($request->hasFile('companyPhoto')) {
             $validated['company_photo'] =
                 $request->file('companyPhoto')
-                ->store('companies', 'public');
+                    ->store('companies', 'public');
         }
 
         $user = User::find(auth('web')->id());

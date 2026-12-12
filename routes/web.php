@@ -4,11 +4,10 @@ use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\JobSeekerController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PositionApplicantController;
-use App\Http\Controllers\TalentPoolController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\SettingsController;
-use App\Http\Middleware\CanAccessJobSeekerPages;
+use App\Http\Controllers\TalentPoolController;
 use App\Http\Middleware\EmployerProfileInfoPhase;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\JobSeekerProfileInfoPhase;
@@ -71,7 +70,6 @@ Route::post('/store-employer-registration', [RegistrationController::class, 'sto
     ->name('store-employer-registration')
     ->middleware(HandlePrecognitiveRequests::class);
 
-
 Route::middleware(['auth', 'is_registration_completed'])->group(function () {
     Route::middleware(['is_job_seeker'])->group(function () {
         Route::get('/job-seeker-dashboard', [RegistrationController::class, 'redirectToJobSeekerDashboard'])
@@ -86,7 +84,7 @@ Route::middleware(['auth', 'is_registration_completed'])->group(function () {
 
         Route::get('/job-seeker/application-edit/{positionApplicant}', [PositionApplicantController::class, 'applicantDetailEdit'])
             ->middleware([
-                'can:view_candidate_edit_page,positionApplicant'
+                'can:view_candidate_edit_page,positionApplicant',
             ]);
 
         Route::get('/job-seeker/company-list', [PositionApplicantController::class, 'viewAllCompanies']);

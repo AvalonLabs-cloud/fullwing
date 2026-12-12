@@ -20,12 +20,13 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials, true)) {
             $request->session()->regenerate();
+
             return response()->json(['role' => auth('web')->user()->role->role->value], 200);
         }
 
         return response()->json([
             'failure' => true,
-            'message' => 'Operation failed.'
+            'message' => 'Operation failed.',
         ], 404);
     }
 

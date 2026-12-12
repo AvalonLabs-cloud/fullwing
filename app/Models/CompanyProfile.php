@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class CompanyProfile extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'user_id',
         'company_name',

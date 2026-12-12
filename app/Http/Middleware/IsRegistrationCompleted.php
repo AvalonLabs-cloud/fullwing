@@ -2,11 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\RegistrationPhase as RegistrationPhaseEnum;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use App\RegistrationPhase as RegistrationPhaseEnum;
-use Inertia\Inertia;
 
 class IsRegistrationCompleted
 {
@@ -17,7 +16,7 @@ class IsRegistrationCompleted
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->user('web')->registration_completed) {
+        if (! $request->user('web')->registration_completed) {
             switch ($request->user('web')->registrationPhase->phase) {
                 case RegistrationPhaseEnum::PhoneNumber:
                     return redirect()->route('providePhoneNumber');
@@ -33,10 +32,11 @@ class IsRegistrationCompleted
                     break;
 
                 default:
-                    # code...
+                    // code...
                     break;
             }
         }
+
         return $next($request);
     }
 }

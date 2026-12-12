@@ -20,7 +20,7 @@ class RoleFactory extends Factory
     {
         return [
             'user_id' => 1,
-            'role' => AppRole::Employer
+            'role' => AppRole::Employer,
         ];
     }
 }

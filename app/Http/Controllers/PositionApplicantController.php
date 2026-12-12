@@ -9,13 +9,11 @@ use App\Models\Position;
 use App\Models\PositionApplicant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class PositionApplicantController extends Controller
 {
-
     public function index(Request $request)
     {
         $positionApplicantAndPosition = PositionApplicant::whereHas('position', function ($query) {
@@ -24,8 +22,6 @@ class PositionApplicantController extends Controller
             ->with(['position', 'user'])
             ->paginate(15);
 
-
-
         return Inertia::render('Candidate/CandidateIndex', [
             'candidates' => $positionApplicantAndPosition,
             'candidateIndexType' => 'index',
@@ -33,7 +29,6 @@ class PositionApplicantController extends Controller
             'user' => auth('web')->user(),
         ]);
     }
-
 
     public function JobSeekerApplicationPage(Position $position)
     {
@@ -55,6 +50,7 @@ class PositionApplicantController extends Controller
                     ->orWhere('skills', 'LIKE', "%{$filter}%");
             });
         })->latest()->paginate(10);
+
         return Inertia::render(
             'Candidate/CandidateSearch',
             [
@@ -89,8 +85,6 @@ class PositionApplicantController extends Controller
 
         return Inertia::render('JobSeeker/ApplicationsList');
     }
-
-
 
     public function update(
         Request $request,
@@ -163,7 +157,7 @@ class PositionApplicantController extends Controller
             [
                 'candidates' => $candidates,
                 'user' => auth('web')->user(),
-                'type' => 'search'
+                'type' => 'search',
             ]
         );
     }
@@ -213,8 +207,6 @@ class PositionApplicantController extends Controller
             });
     }
 
-
-
     public function applicantDetail(PositionApplicant $positionApplicant)
     {
         return Inertia::render(
@@ -237,7 +229,7 @@ class PositionApplicantController extends Controller
             'Candidate/CandidateEdit',
             [
                 'application' => $positionApplicant,
-                'type' => 'job-seeker'
+                'type' => 'job-seeker',
             ]
         );
     }
@@ -261,7 +253,7 @@ class PositionApplicantController extends Controller
                     'open_roles_count' => Position::selectRaw('count(*)')
                         ->whereColumn('positions.employer_id', 'company_profiles.user_id'),
                 ])->when(
-                    !empty($validated['search']),
+                    ! empty($validated['search']),
                     function ($query) use ($validated) {
                         $search = $validated['search'];
                         $query->where(function ($query) use ($search) {
@@ -272,17 +264,17 @@ class PositionApplicantController extends Controller
                     }
                 )
                 ->when(
-                    !empty($validated['company_name']) &&
+                    ! empty($validated['company_name']) &&
                         $validated['company_name'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'company_name',
                         $validated['company_name']
                     )
                 )
                 ->when(
-                    !empty($validated['company_location']) &&
+                    ! empty($validated['company_location']) &&
                         $validated['company_location'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'company_location',
                         $validated['company_location']
                     )
@@ -291,7 +283,7 @@ class PositionApplicantController extends Controller
                 ->paginate(10),
             'type' => auth('web')->user()->role->role->value,
             'user' => auth('web')->user(),
-            'filterList' => $this->getFilterListForSeekerSearchingForCompanies()
+            'filterList' => $this->getFilterListForSeekerSearchingForCompanies(),
         ]);
     }
 
@@ -308,7 +300,7 @@ class PositionApplicantController extends Controller
         return Inertia::render('JobSeeker/CompanyPage', [
             'company_details' => $companyProfile,
             'company_listings' => Position::where('employer_id', $companyProfile->user_id)->when(
-                !empty($validated['search']),
+                ! empty($validated['search']),
                 function ($query) use ($validated) {
                     $search = $validated['search'];
                     $query->where(function ($query) use ($search) {
@@ -320,40 +312,40 @@ class PositionApplicantController extends Controller
                 }
             )
                 ->when(
-                    !empty($validated['workplace_type']) &&
+                    ! empty($validated['workplace_type']) &&
                         $validated['workplace_type'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'workplace_type',
                         $validated['workplace_type']
                     )
                 )
                 ->when(
-                    !empty($validated['employment_type']) &&
+                    ! empty($validated['employment_type']) &&
                         $validated['employment_type'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'employment_type',
                         $validated['employment_type']
                     )
                 )
                 ->when(
-                    !empty($validated['category']) &&
+                    ! empty($validated['category']) &&
                         $validated['category'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'category',
                         $validated['category']
                     )
                 )
                 ->when(
-                    !empty($validated['location']) &&
+                    ! empty($validated['location']) &&
                         $validated['location'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'location',
                         $validated['location']
                     )
                 )->latest()->paginate(20),
             'type' => auth('web')->user()->role->role->value,
             'user' => auth('web')->user(),
-            'filterList' => $this->getFilterList($companyProfile->user_id)
+            'filterList' => $this->getFilterList($companyProfile->user_id),
         ]);
     }
 
@@ -367,13 +359,13 @@ class PositionApplicantController extends Controller
         ]);
     }
 
-
     protected function getFilterListForSeekerSearchingForCompanies(): array
     {
         $positions = CompanyProfile::select(['company_name', 'company_location'])->get();
+
         return [
             'company_name' => $positions->pluck('company_name')->filter()->unique()->values()->all(),
-            'company_location'  => $positions->pluck('company_location')->filter()->unique()->values()->all(),
+            'company_location' => $positions->pluck('company_location')->filter()->unique()->values()->all(),
         ];
     }
 
@@ -382,11 +374,12 @@ class PositionApplicantController extends Controller
         $positions = Position::where('employer_id', $employer_id)
             ->select(['employment_type', 'workplace_type', 'category', 'location'])
             ->get();
+
         return [
             'employment_type' => $positions->pluck('employment_type')->filter()->unique()->values()->all(),
-            'workplace_type'  => $positions->pluck('workplace_type')->filter()->unique()->values()->all(),
-            'category'        => $positions->pluck('category')->filter()->unique()->values()->all(),
-            'location'        => $positions->pluck('location')->filter()->unique()->values()->all(),
+            'workplace_type' => $positions->pluck('workplace_type')->filter()->unique()->values()->all(),
+            'category' => $positions->pluck('category')->filter()->unique()->values()->all(),
+            'location' => $positions->pluck('location')->filter()->unique()->values()->all(),
         ];
     }
 
@@ -401,7 +394,7 @@ class PositionApplicantController extends Controller
             'user' => auth('web')->user(),
             'type' => auth('web')->user()->role->role->value,
             'candidates' => JobSeekerProfile::where('industry', $position->category)->when(
-                !empty($validated['search']),
+                ! empty($validated['search']),
                 function ($query) use ($validated) {
                     $search = $validated['search'];
                     $query->where(function ($query) use ($search) {
@@ -412,15 +405,15 @@ class PositionApplicantController extends Controller
                     });
                 }
             )
-                ->when(!empty($validated['name']) && $validated['name'] !== 'all', function ($query) use ($validated) {
+                ->when(! empty($validated['name']) && $validated['name'] !== 'all', function ($query) use ($validated) {
                     $query->whereHas('user', function ($userQuery) use ($validated) {
-                        $userQuery->where('name', 'like', '%' . $validated['name'] . '%');
+                        $userQuery->where('name', 'like', '%'.$validated['name'].'%');
                     });
                 })
                 ->when(
-                    !empty($validated['location']) &&
+                    ! empty($validated['location']) &&
                         $validated['location'] !== 'all',
-                    fn($query) => $query->where(
+                    fn ($query) => $query->where(
                         'location',
                         $validated['location']
                     )
@@ -430,7 +423,6 @@ class PositionApplicantController extends Controller
         ]);
     }
 
-
     public function download(PositionApplicant $positionApplicant)
     {
         if (! $positionApplicant->resume_file || ! Storage::disk('public')->exists($positionApplicant->resume_file)) {
@@ -438,7 +430,7 @@ class PositionApplicantController extends Controller
         }
 
         $extension = pathinfo($positionApplicant->resume_file, PATHINFO_EXTENSION);
-        $downloadName = str($positionApplicant->candidate_name)->slug() . '-resume.' . $extension;
+        $downloadName = str($positionApplicant->candidate_name)->slug().'-resume.'.$extension;
 
         return Storage::disk('public')->download($positionApplicant->resume_file, $downloadName);
     }
@@ -452,7 +444,7 @@ class PositionApplicantController extends Controller
 
         return [
             'location' => $candidates->pluck('location')->filter()->unique()->values()->all(),
-            'name'    => $candidates->pluck('user.name')->filter()->unique()->values()->all(),
+            'name' => $candidates->pluck('user.name')->filter()->unique()->values()->all(),
         ];
     }
 }

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->json('responsibilities')->nullable();
 
             $table->string('location')->nullable();
-            $table->enum('category', config('supportedJobCategories'))->default("software development & engineering");
+            $table->enum('category', config('supportedJobCategories'))->default('software development & engineering');
 
             $table->enum('employment_type', [
                 'full_time',

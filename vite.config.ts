@@ -17,9 +17,9 @@ export default defineConfig({
                 }),
             ],
         }),
-           inertia({
-      ssr: false,
-    }),
+        inertia({
+            ssr: false,
+        }),
         tailwindcss(),
         vue({
             template: {

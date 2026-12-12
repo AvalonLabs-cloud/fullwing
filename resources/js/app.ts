@@ -1,10 +1,10 @@
-import { createInertiaApp , router } from "@inertiajs/vue3";
-import { createPinia } from "pinia";
-import { createNotivue } from 'notivue'
-import { usePage } from "@inertiajs/vue3";
-import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import { createInertiaApp, router } from '@inertiajs/vue3';
+import { createPinia } from 'pinia';
+import { createNotivue } from 'notivue';
+import { usePage } from '@inertiajs/vue3';
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import { pushNotiVueNotifications } from '@/composables/pushNotiVueNotifications';
-const appName = import.meta.env.VITE_APP_NAME || "Laravel";
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 import 'notivue/notification.css';
 import 'notivue/animations.css';
 const pinia = createPinia();
@@ -13,19 +13,19 @@ const page = usePage();
 pinia.use(piniaPluginPersistedstate);
 
 router.on('finish', () => {
-    pushNotiVueNotifications(page.props)
-})
+    pushNotiVueNotifications(page.props);
+});
 
 router.on('navigate', () => {
-    pushNotiVueNotifications(page.props)
-})
+    pushNotiVueNotifications(page.props);
+});
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     withApp: (app) => {
         app.use(pinia);
-        app.use(notivue)
-        app.directive("focus", {
+        app.use(notivue);
+        app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
                 if (shouldFocus.value !== false) {
                     el.focus();
@@ -34,8 +34,6 @@ void createInertiaApp({
         });
     },
     progress: {
-        color: "#4B5563",
+        color: '#4B5563',
     },
 });
-
-

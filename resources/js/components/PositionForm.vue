@@ -1,19 +1,19 @@
 <template>
     <div
-        class="min-h-screen bg-[#fbfaf8] text-[#1a1917] font-['Open_Sans',sans-serif] antialiased p-4 sm:p-6 lg:p-8"
+        class="min-h-screen bg-[#fbfaf8] p-4 font-['Open_Sans',sans-serif] text-[#1a1917] antialiased sm:p-6 lg:p-8"
     >
-        <div class="max-w-3xl mx-auto">
+        <div class="mx-auto max-w-3xl">
             <!-- Top Action Navigation -->
             <div
-                class="flex items-center justify-between mb-8 pb-4 border-b border-[#e4e2dd]"
+                class="mb-8 flex items-center justify-between border-b border-[#e4e2dd] pb-4"
             >
                 <button
                     formType="button"
                     @click="$emit('cancel')"
-                    class="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
                 >
                     <svg
-                        class="w-4 h-4"
+                        class="h-4 w-4"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -32,10 +32,10 @@
                     <!-- Validating / Saving Telemetry indicator -->
                     <span
                         v-if="form.validating"
-                        class="text-xs text-neutral-400 flex items-center gap-1.5"
+                        class="flex items-center gap-1.5 text-xs text-neutral-400"
                     >
                         <svg
-                            class="animate-spin h-3 w-3 text-neutral-400"
+                            class="h-3 w-3 animate-spin text-neutral-400"
                             fill="none"
                             viewBox="0 0 24 24"
                         >
@@ -67,11 +67,11 @@
             <!-- Header Title -->
             <div class="mb-8">
                 <h1
-                    class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900"
+                    class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl"
                 >
                     {{ title }}
                 </h1>
-                <p class="text-sm text-neutral-500 mt-1">
+                <p class="mt-1 text-sm text-neutral-500">
                     Fill out the details below to create and publish a new job
                     opening.
                 </p>
@@ -81,10 +81,10 @@
             <form @submit.prevent="submitForm" novalidate class="space-y-6">
                 <!-- 1. Basic Information -->
                 <section
-                    class="bg-white border border-[#e4e2dd] rounded-2xl p-6 sm:p-7 shadow-xs"
+                    class="rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-xs sm:p-7"
                 >
                     <h2
-                        class="text-sm font-bold uppercase tracking-wider text-neutral-800 mb-5 pb-3 border-b border-[#f0eee9]"
+                        class="mb-5 border-b border-[#f0eee9] pb-3 text-sm font-bold tracking-wider text-neutral-800 uppercase"
                     >
                         1. Basic Information
                     </h2>
@@ -94,7 +94,7 @@
                         <div>
                             <label
                                 for="title"
-                                class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                class="mb-1.5 block text-xs font-semibold text-neutral-700"
                             >
                                 Job Title <span class="text-red-500">*</span>
                             </label>
@@ -107,7 +107,7 @@
                                 required
                                 @change="form.validate('title')"
                                 @input="handleTitleInput"
-                                class="w-full h-11 px-3.5 rounded-xl border bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none transition-all"
+                                class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
                                 :class="[
                                     form.invalid('title')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -116,10 +116,10 @@
                             />
                             <p
                                 v-if="form.invalid('title')"
-                                class="text-xs text-red-500 mt-1.5 flex items-center gap-1"
+                                class="mt-1.5 flex items-center gap-1 text-xs text-red-500"
                             >
                                 <svg
-                                    class="w-3.5 h-3.5 shrink-0"
+                                    class="h-3.5 w-3.5 shrink-0"
                                     fill="currentColor"
                                     viewBox="0 0 20 20"
                                 >
@@ -135,17 +135,17 @@
                             <!-- Live Slug Preview -->
                             <p
                                 v-if="form.slug"
-                                class="text-xs text-neutral-400 mt-1.5 flex items-center gap-1 font-mono"
+                                class="mt-1.5 flex items-center gap-1 font-mono text-xs text-neutral-400"
                             >
                                 <span>fullwing.cloud/jobs/{{ form.slug }}</span>
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <div>
                                 <label
                                     for="employment_type"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Employment Type
                                     <span class="text-red-500">*</span>
@@ -158,7 +158,7 @@
                                         @change="
                                             form.validate('employment_type')
                                         "
-                                        class="w-full h-11 px-3.5 pr-8 rounded-xl border bg-white text-sm text-neutral-900 appearance-none focus:outline-none transition-all cursor-pointer"
+                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
                                         :class="[
                                             form.invalid('employment_type')
                                                 ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -185,7 +185,7 @@
                                         class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -201,7 +201,7 @@
                                 </div>
                                 <p
                                     v-if="form.invalid('employment_type')"
-                                    class="text-xs text-red-500 mt-1"
+                                    class="mt-1 text-xs text-red-500"
                                 >
                                     {{ form.errors.employment_type }}
                                 </p>
@@ -210,7 +210,7 @@
                             <div>
                                 <label
                                     for="workplace_type"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Workplace Type
                                     <span class="text-red-500">*</span>
@@ -223,7 +223,7 @@
                                         @change="
                                             form.validate('workplace_type')
                                         "
-                                        class="w-full h-11 px-3.5 pr-8 rounded-xl border bg-white text-sm text-neutral-900 appearance-none focus:outline-none transition-all cursor-pointer"
+                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
                                         :class="[
                                             form.invalid('workplace_type')
                                                 ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -238,7 +238,7 @@
                                         class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -254,7 +254,7 @@
                                 </div>
                                 <p
                                     v-if="form.invalid('workplace_type')"
-                                    class="text-xs text-red-500 mt-1"
+                                    class="mt-1 text-xs text-red-500"
                                 >
                                     {{ form.errors.workplace_type }}
                                 </p>
@@ -263,7 +263,7 @@
                             <div>
                                 <label
                                     for="experience_level"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Experience Level
                                     <span class="text-red-500">*</span>
@@ -276,7 +276,7 @@
                                         @change="
                                             form.validate('experience_level')
                                         "
-                                        class="w-full h-11 px-3.5 pr-8 rounded-xl border bg-white text-sm text-neutral-900 appearance-none focus:outline-none transition-all cursor-pointer"
+                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
                                         :class="[
                                             form.invalid('experience_level')
                                                 ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -299,7 +299,7 @@
                                         class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -315,7 +315,7 @@
                                 </div>
                                 <p
                                     v-if="form.invalid('experience_level')"
-                                    class="text-xs text-red-500 mt-1"
+                                    class="mt-1 text-xs text-red-500"
                                 >
                                     {{ form.errors.experience_level }}
                                 </p>
@@ -325,21 +325,21 @@
                 </section>
 
                 <section
-                    class="bg-white border border-[#e4e2dd] rounded-2xl p-6 sm:p-7 shadow-xs"
+                    class="rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-xs sm:p-7"
                 >
                     <h2
-                        class="text-sm font-bold uppercase tracking-wider text-neutral-800 mb-5 pb-3 border-b border-[#f0eee9]"
+                        class="mb-5 border-b border-[#f0eee9] pb-3 text-sm font-bold tracking-wider text-neutral-800 uppercase"
                     >
                         2. Description & Requirements
                     </h2>
 
-                                <div class="space-y-4">
+                    <div class="space-y-4">
                         <!-- Salary & Expiration Row -->
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
                             <div>
                                 <label
                                     for="currency"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     category
                                 </label>
@@ -347,18 +347,22 @@
                                     <select
                                         :disabled="formType === 'show'"
                                         v-model="form.category"
-                                        @change="
-                                            form.validate('category')
-                                        "
-                                        class="w-full h-11 px-3.5 pr-8 rounded-xl border border-[#e4e2dd] bg-white text-sm text-neutral-900 appearance-none focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-all cursor-pointer"
+                                        @change="form.validate('category')"
+                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
                                     >
-                                        <option v-for="value in category" :value="value" :key="value">{{ value }}</option>
+                                        <option
+                                            v-for="value in category"
+                                            :value="value"
+                                            :key="value"
+                                        >
+                                            {{ value }}
+                                        </option>
                                     </select>
                                     <div
                                         class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -376,11 +380,11 @@
                         </div>
                     </div>
 
-                    <div class="space-y-6 mt-5">
+                    <div class="mt-5 space-y-6">
                         <div>
                             <label
                                 for="description"
-                                class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                class="mb-1.5 block text-xs font-semibold text-neutral-700"
                             >
                                 Role Summary <span class="text-red-500">*</span>
                             </label>
@@ -392,7 +396,7 @@
                                 placeholder="Summarize the core purpose, mission, and day-to-day context for this role..."
                                 required
                                 @change="form.validate('description')"
-                                class="w-full p-3.5 rounded-xl border bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none transition-all resize-y"
+                                class="w-full resize-y rounded-xl border bg-white p-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
                                 :class="[
                                     form.invalid('description')
                                         ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -401,7 +405,7 @@
                             ></textarea>
                             <p
                                 v-if="form.invalid('description')"
-                                class="text-xs text-red-500 mt-1"
+                                class="mt-1 text-xs text-red-500"
                             >
                                 {{ form.errors.description }}
                             </p>
@@ -409,7 +413,7 @@
 
                         <div>
                             <div
-                                class="flex items-center justify-between mb-1.5"
+                                class="mb-1.5 flex items-center justify-between"
                             >
                                 <label
                                     class="block text-xs font-semibold text-neutral-700"
@@ -419,22 +423,22 @@
                                 <span class="text-xs text-neutral-400">
                                     {{ form.responsibilities.length }} item{{
                                         form.responsibilities.length !== 1
-                                            ? "s"
-                                            : ""
+                                            ? 's'
+                                            : ''
                                     }}
                                 </span>
                             </div>
 
                             <div
                                 v-if="form.responsibilities.length > 0"
-                                class="space-y-2 mb-3"
+                                class="mb-3 space-y-2"
                             >
                                 <div
                                     v-for="(
                                         item, index
                                     ) in form.responsibilities"
                                     :key="index"
-                                    class="flex items-center justify-between gap-3 p-3 rounded-xl bg-neutral-50 border border-[#e4e2dd] text-sm text-neutral-800"
+                                    class="flex items-center justify-between gap-3 rounded-xl border border-[#e4e2dd] bg-neutral-50 p-3 text-sm text-neutral-800"
                                 >
                                     <span class="flex-1 leading-snug">{{
                                         item
@@ -443,10 +447,10 @@
                                         type="button"
                                         @click="removeResponsibility(index)"
                                         aria-label="Remove item"
-                                        class="text-neutral-400 hover:text-neutral-700 transition-colors"
+                                        class="text-neutral-400 transition-colors hover:text-neutral-700"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -469,15 +473,15 @@
                                     type="text"
                                     placeholder="Type a responsibility and press Enter..."
                                     @keydown.enter.prevent="addResponsibility"
-                                    class="flex-1 h-10 px-3.5 rounded-xl border border-[#e4e2dd] bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-all"
+                                    class="h-10 flex-1 rounded-xl border border-[#e4e2dd] bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
                                 />
                                 <button
                                     type="button"
                                     @click="addResponsibility"
-                                    class="h-10 px-4 rounded-xl border border-[#e4e2dd] bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-800 transition-colors flex items-center gap-1.5"
+                                    class="flex h-10 items-center gap-1.5 rounded-xl border border-[#e4e2dd] bg-neutral-50 px-4 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100"
                                 >
                                     <svg
-                                        class="w-3.5 h-3.5"
+                                        class="h-3.5 w-3.5"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -494,7 +498,7 @@
                             </div>
                             <p
                                 v-if="form.invalid('responsibilities')"
-                                class="text-xs text-red-500 mt-1"
+                                class="mt-1 text-xs text-red-500"
                             >
                                 {{ form.errors.responsibilities }}
                             </p>
@@ -502,7 +506,7 @@
 
                         <div>
                             <div
-                                class="flex items-center justify-between mb-1.5"
+                                class="mb-1.5 flex items-center justify-between"
                             >
                                 <label
                                     class="block text-xs font-semibold text-neutral-700"
@@ -512,20 +516,20 @@
                                 <span class="text-xs text-neutral-400">
                                     {{ form.requirements.length }} item{{
                                         form.requirements.length !== 1
-                                            ? "s"
-                                            : ""
+                                            ? 's'
+                                            : ''
                                     }}
                                 </span>
                             </div>
 
                             <div
                                 v-if="form.requirements.length > 0"
-                                class="space-y-2 mb-3"
+                                class="mb-3 space-y-2"
                             >
                                 <div
                                     v-for="(item, index) in form.requirements"
                                     :key="index"
-                                    class="flex items-center justify-between gap-3 p-3 rounded-xl bg-neutral-50 border border-[#e4e2dd] text-sm text-neutral-800"
+                                    class="flex items-center justify-between gap-3 rounded-xl border border-[#e4e2dd] bg-neutral-50 p-3 text-sm text-neutral-800"
                                 >
                                     <span class="flex-1 leading-snug">{{
                                         item
@@ -534,10 +538,10 @@
                                         type="button"
                                         @click="removeRequirement(index)"
                                         aria-label="Remove item"
-                                        class="text-neutral-400 hover:text-neutral-700 transition-colors"
+                                        class="text-neutral-400 transition-colors hover:text-neutral-700"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -560,15 +564,15 @@
                                     type="text"
                                     placeholder="Type a requirement and press Enter..."
                                     @keydown.enter.prevent="addRequirement"
-                                    class="flex-1 h-10 px-3.5 rounded-xl border border-[#e4e2dd] bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-all"
+                                    class="h-10 flex-1 rounded-xl border border-[#e4e2dd] bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
                                 />
                                 <button
                                     type="button"
                                     @click="addRequirement"
-                                    class="h-10 px-4 rounded-xl border border-[#e4e2dd] bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-800 transition-colors flex items-center gap-1.5"
+                                    class="flex h-10 items-center gap-1.5 rounded-xl border border-[#e4e2dd] bg-neutral-50 px-4 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-100"
                                 >
                                     <svg
-                                        class="w-3.5 h-3.5"
+                                        class="h-3.5 w-3.5"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -585,7 +589,7 @@
                             </div>
                             <p
                                 v-if="form.invalid('requirements')"
-                                class="text-xs text-red-500 mt-1"
+                                class="mt-1 text-xs text-red-500"
                             >
                                 {{ form.errors.requirements }}
                             </p>
@@ -595,21 +599,20 @@
 
                 <!-- 3. Compensation & Application -->
                 <section
-                    class="bg-white border border-[#e4e2dd] rounded-2xl p-6 sm:p-7 shadow-xs"
+                    class="rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-xs sm:p-7"
                 >
                     <h2
-                        class="text-sm font-bold uppercase tracking-wider text-neutral-800 mb-5 pb-3 border-b border-[#f0eee9]"
+                        class="mb-5 border-b border-[#f0eee9] pb-3 text-sm font-bold tracking-wider text-neutral-800 uppercase"
                     >
                         3. Compensation & Application
                     </h2>
 
                     <div class="space-y-4">
-                
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
                             <div>
                                 <label
                                     for="currency"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Currency
                                 </label>
@@ -621,7 +624,7 @@
                                         @change="
                                             form.validate('salary_currency')
                                         "
-                                        class="w-full h-11 px-3.5 pr-8 rounded-xl border border-[#e4e2dd] bg-white text-sm text-neutral-900 appearance-none focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-all cursor-pointer"
+                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
                                     >
                                         <option value="NGN">NGN (₦)</option>
                                         <option value="USD">USD ($)</option>
@@ -634,7 +637,7 @@
                                         class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                                     >
                                         <svg
-                                            class="w-4 h-4"
+                                            class="h-4 w-4"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -653,7 +656,7 @@
                             <div>
                                 <label
                                     for="salary_min"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Minimum Salary
                                 </label>
@@ -664,7 +667,7 @@
                                     type="number"
                                     placeholder="e.g. 1,200,000"
                                     @change="form.validate('salary_min')"
-                                    class="w-full h-11 px-3.5 rounded-xl border bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none transition-all"
+                                    class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
                                     :class="[
                                         form.invalid('salary_min')
                                             ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -673,7 +676,7 @@
                                 />
                                 <p
                                     v-if="form.invalid('salary_min')"
-                                    class="text-xs text-red-500 mt-1"
+                                    class="mt-1 text-xs text-red-500"
                                 >
                                     {{ form.errors.salary_min }}
                                 </p>
@@ -682,7 +685,7 @@
                             <div>
                                 <label
                                     for="salary_max"
-                                    class="block text-xs font-semibold text-neutral-700 mb-1.5"
+                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
                                 >
                                     Maximum Salary
                                 </label>
@@ -693,7 +696,7 @@
                                     type="number"
                                     placeholder="e.g. 1,800,000"
                                     @change="form.validate('salary_max')"
-                                    class="w-full h-11 px-3.5 rounded-xl border bg-white text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none transition-all"
+                                    class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
                                     :class="[
                                         form.invalid('salary_max')
                                             ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -702,25 +705,21 @@
                                 />
                                 <p
                                     v-if="form.invalid('salary_max')"
-                                    class="text-xs text-red-500 mt-1"
+                                    class="mt-1 text-xs text-red-500"
                                 >
                                     {{ form.errors.salary_max }}
                                 </p>
                             </div>
                         </div>
                     </div>
- 
-                
-
-
                 </section>
-           
+
                 <div
                     v-if="form.hasErrors"
-                    class="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2"
+                    class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700"
                 >
                     <svg
-                        class="w-4 h-4 shrink-0 text-red-500"
+                        class="h-4 w-4 shrink-0 text-red-500"
                         fill="currentColor"
                         viewBox="0 0 20 20"
                     >
@@ -741,21 +740,20 @@
                     <button
                         type="button"
                         @click="$emit('cancel')"
-                        class="text-sm font-semibold text-neutral-500 hover:text-neutral-900 transition-colors px-2 py-1"
+                        class="px-2 py-1 text-sm font-semibold text-neutral-500 transition-colors hover:text-neutral-900"
                     >
                         Cancel
                     </button>
 
                     <div class="flex items-center gap-3">
-
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="h-11 px-6 rounded-xl bg-neutral-900 hover:bg-black text-white text-sm font-semibold transition-all duration-150 active:scale-[0.99] flex items-center gap-2 shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
+                            class="flex h-11 items-center gap-2 rounded-xl bg-neutral-900 px-6 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-black active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             <svg
                                 v-if="form.processing"
-                                class="animate-spin h-4 w-4 text-white"
+                                class="h-4 w-4 animate-spin text-white"
                                 fill="none"
                                 viewBox="0 0 24 24"
                             >
@@ -776,13 +774,13 @@
 
                             <span>{{
                                 form.processing
-                                    ? "Publishing..."
-                                    : "Publish Job"
+                                    ? 'Publishing...'
+                                    : 'Publish Job'
                             }}</span>
 
                             <svg
                                 v-if="!form.processing"
-                                class="w-4 h-4 text-white"
+                                class="h-4 w-4 text-white"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -803,60 +801,58 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { useForm } from "laravel-precognition-vue";
-import { router } from "@inertiajs/vue3";
-import PositionController from "@/actions/App/Http/Controllers/PositionController";
-import { pushNotiVueNotifications } from "@/composables/pushNotiVueNotifications";
+import { ref, computed } from 'vue';
+import { useForm } from 'laravel-precognition-vue';
+import { router } from '@inertiajs/vue3';
+import PositionController from '@/actions/App/Http/Controllers/PositionController';
+import { pushNotiVueNotifications } from '@/composables/pushNotiVueNotifications';
 
 interface Props {
     endpoint?: string;
     initialData?: Record<string, any>;
-    method?: "post" | "put" | "patch";
-    formType: "store" | "update" | "show";
-    userType?: "employer" | "job_seeker";
+    method?: 'post' | 'put' | 'patch';
+    formType: 'store' | 'update' | 'show';
+    userType?: 'employer' | 'job_seeker';
     title?: string;
     category?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
     initialData: () => ({}),
-    category: () => "",
+    category: () => '',
 });
 
 const emit = defineEmits<{
-    (e: "success", response: any): void;
-    (e: "draft-saved", response: any): void;
-    (e: "cancel"): void;
+    (e: 'success', response: any): void;
+    (e: 'draft-saved', response: any): void;
+    (e: 'cancel'): void;
 }>();
 
 const formMethod = computed(() => {
-    return props.formType === "store" ? "post" : "patch";
+    return props.formType === 'store' ? 'post' : 'patch';
 });
 
-
-
 const formEndpoint: any = computed(() => {
-    return props.formType === "store"
+    return props.formType === 'store'
         ? PositionController.store.url()
         : PositionController.update.url(props.initialData.id);
 });
 
-const category = ref(props.category)
+const category = ref(props.category);
 
 const initialValues = {
-    title: (props.initialData.title as string) ?? "",
-    slug: (props.initialData.slug as string) ?? "",
-    employment_type: (props.initialData.employment_type as string) ?? "",
-    workplace_type: (props.initialData.workplace_type as string) ?? "",
-    experience_level: (props.initialData.experience_level as string) ?? "",
-    description: (props.initialData.description as string) ?? "",
+    title: (props.initialData.title as string) ?? '',
+    slug: (props.initialData.slug as string) ?? '',
+    employment_type: (props.initialData.employment_type as string) ?? '',
+    workplace_type: (props.initialData.workplace_type as string) ?? '',
+    experience_level: (props.initialData.experience_level as string) ?? '',
+    description: (props.initialData.description as string) ?? '',
     responsibilities: (props.initialData.responsibilities as string[]) ?? [],
     requirements: (props.initialData.requirements as string[]) ?? [],
-    salary_currency: (props.initialData.salary_currency as string) ?? "",
+    salary_currency: (props.initialData.salary_currency as string) ?? '',
     salary_min: (props.initialData.salary_min as number) ?? 0,
     salary_max: (props.initialData.salary_max as number) ?? 0,
-    category: category.value, 
+    category: category.value,
 };
 
 const form = useForm(formMethod.value, formEndpoint.value, {
@@ -865,8 +861,8 @@ const form = useForm(formMethod.value, formEndpoint.value, {
 
 console.log(props.category);
 
-const newResponsibility = ref("");
-const newRequirement = ref("");
+const newResponsibility = ref('');
+const newRequirement = ref('');
 const lastSavedAt = ref<string | null>(null);
 let slugDebounceTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -874,9 +870,9 @@ const deriveSlug = (text: string) => {
     return text
         .toLowerCase()
         .trim()
-        .replace(/[^\w\s-]/g, "")
-        .replace(/[\s_-]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
 };
 
 const handleTitleInput = () => {
@@ -885,65 +881,63 @@ const handleTitleInput = () => {
     if (slugDebounceTimeout) clearTimeout(slugDebounceTimeout);
 
     slugDebounceTimeout = setTimeout(() => {
-        form.validate("title");
-        form.validate("slug");
+        form.validate('title');
+        form.validate('slug');
     }, 400);
 };
 
 // Dynamic List Operations
 const addResponsibility = () => {
-    if (props.formType === "show") {
+    if (props.formType === 'show') {
         return;
     }
     const trimmed = newResponsibility.value.trim();
 
     if (trimmed) {
         form.responsibilities.push(trimmed);
-        newResponsibility.value = "";
-        form.validate("responsibilities");
+        newResponsibility.value = '';
+        form.validate('responsibilities');
     }
 };
 
 const removeResponsibility = (index: number) => {
-    if (props.formType === "show") {
+    if (props.formType === 'show') {
         return;
     }
     form.responsibilities.splice(index, 1);
-    form.validate("responsibilities");
+    form.validate('responsibilities');
 };
 
 const addRequirement = () => {
-    if (props.formType === "show") {
+    if (props.formType === 'show') {
         return;
     }
     const trimmed = newRequirement.value.trim();
 
     if (trimmed) {
         form.requirements.push(trimmed);
-        newRequirement.value = "";
-        form.validate("requirements");
+        newRequirement.value = '';
+        form.validate('requirements');
     }
 };
 
 const removeRequirement = (index: number) => {
-    if (props.formType === "show") {
+    if (props.formType === 'show') {
         return;
     }
     form.requirements.splice(index, 1);
-    form.validate("requirements");
+    form.validate('requirements');
 };
 
 const submitForm = () => {
-    if (props.formType === "show") {
+    if (props.formType === 'show') {
         return;
     }
 
     form.submit({
-        onValidationError(response) {
-        
-        },
+        onValidationError(response) {},
     }).then((response: any) => {
-        pushNotiVueNotifications(response.data , 'notification')
+        pushNotiVueNotifications(response.data, 'notification');
         router.get(PositionController.index.url());
     });
 };

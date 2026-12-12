@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Database\Factories\PositionApplicationFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PositionApplication extends Model
 {
-    /** @use HasFactory<\Database\Factories\PositionApplicationFactory> */
+    /** @use HasFactory<PositionApplicationFactory> */
     use HasFactory;
 }

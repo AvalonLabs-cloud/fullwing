@@ -18,10 +18,10 @@ class IsJobSeeker
     {
         if ($request->user('web')->role->role !== Role::JobSeeker) {
             switch ($request->user('web')->role->role) {
-                case Role::Employer;
+                case Role::Employer:
                     return redirect()->back()->with('authorization_issue', "You don't have permission to view that page");
                     break;
-                case null;
+                case null:
                     return redirect()->back()->with('authorization_issue', "You don't have permission to view that page");
                     break;
 
@@ -30,6 +30,7 @@ class IsJobSeeker
                     break;
             }
         }
+
         return $next($request);
     }
 }

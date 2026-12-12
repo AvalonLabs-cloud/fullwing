@@ -2,11 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\RegistrationPhase;
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
-use App\RegistrationPhase;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class EmployerProfileInfoPhase
 {
@@ -15,17 +15,16 @@ class EmployerProfileInfoPhase
      *
      * @param  Closure(Request): (Response)  $next
      */
-     public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next): Response
     {
 
-     if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('register');
         }
 
         // if (is_null(auth('web')->user()->registrationPhase) && auth('web')->user()->is_admin) {
         //     return redirect()->route('admin-dashboard');
         // }
-
 
         if (auth('web')->user()->registrationPhase->phase !== RegistrationPhase::EmployerProfileInfo) {
             if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::RoleSelection) {

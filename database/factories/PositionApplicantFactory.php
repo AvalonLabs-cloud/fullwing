@@ -17,12 +17,12 @@ class PositionApplicantFactory extends Factory
      */
     public function definition(): array
     {
-            return [
+        return [
             'candidate_name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'position_id' => 1,
             'user_id' => 1,
-            'resume_file' => 'resumes/' . fake()->uuid() . '.pdf',
+            'resume_file' => 'resumes/'.fake()->uuid().'.pdf',
             'portfolio_link' => fake()->optional(0.7)->url(),
             'cover_letter' => fake()->paragraphs(3, true),
         ];

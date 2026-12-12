@@ -5,14 +5,9 @@
 </template>
 
 <script lang="ts" setup>
-import EmployerDashBoardLayout from "@/components/EmpoyerDashBoardLayout/EmployerDashBoardLayout.vue";
-import ApplicationListComponent from "@/components/ApplicationListComponent.vue";
-const props = defineProps([
-    'applications',
-    'type',
-    'user',
-
-])
+import EmployerDashBoardLayout from '@/components/EmpoyerDashBoardLayout/EmployerDashBoardLayout.vue';
+import ApplicationListComponent from '@/components/ApplicationListComponent.vue';
+const props = defineProps(['applications', 'type', 'user']);
 </script>
 
 <style></style>

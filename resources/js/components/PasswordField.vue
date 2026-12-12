@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="flex items-center justify-between mb-1.5">
+        <div class="mb-1.5 flex items-center justify-between">
             <label
                 for="password"
                 class="block text-sm font-medium text-neutral-800"
@@ -16,7 +16,7 @@
                 name="password"
                 placeholder="••••••••••••"
                 :class="[
-                    'w-full h-12 pl-4 pr-16 rounded-xl border bg-white text-sm sm:text-base placeholder-neutral-400 focus:outline-none transition-colors',
+                    'h-12 w-full rounded-xl border bg-white pr-16 pl-4 text-sm placeholder-neutral-400 transition-colors focus:outline-none sm:text-base',
                     form.errors.password
                         ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                         : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]',
@@ -25,17 +25,17 @@
             <button
                 type="button"
                 @click="showPassword = !showPassword"
-                class="absolute inset-y-0 right-0 flex items-center pr-4 text-xs font-semibold text-neutral-600 hover:text-neutral-900 transition-colors focus:outline-none"
+                class="absolute inset-y-0 right-0 flex items-center pr-4 text-xs font-semibold text-neutral-600 transition-colors hover:text-neutral-900 focus:outline-none"
             >
-                {{ showPassword ? "Hide" : "Show" }}
+                {{ showPassword ? 'Hide' : 'Show' }}
             </button>
         </div>
-        <p class="text-xs text-neutral-500 mt-1.5 font-normal">
+        <p class="mt-1.5 text-xs font-normal text-neutral-500">
             Must be at least 8 characters with letters and numbers.
         </p>
         <p
             v-if="form.invalid('password')"
-            class="text-xs text-red-600 mt-1 font-medium"
+            class="mt-1 text-xs font-medium text-red-600"
         >
             {{ form.errors.password }}
         </p>
@@ -43,7 +43,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
+import { ref } from 'vue';
 defineProps({
     form: {
         type: Object,

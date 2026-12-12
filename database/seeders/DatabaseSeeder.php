@@ -2,15 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\CompanyProfile;
-use App\Models\Position;
-use App\Models\PositionApplicant;
-use App\Models\Role;
 use App\Models\User;
-use App\Role as AppRole;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {

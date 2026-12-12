@@ -28,7 +28,6 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-
     public function registrationPhase()
     {
         return $this->hasOne(RegistrationPhase::class);
@@ -46,19 +45,19 @@ class User extends Authenticatable
 
     public function companyProfile()
     {
-    return $this->hasOne(CompanyProfile::class);
+        return $this->hasOne(CompanyProfile::class);
     }
-
 
     public function createdPositions()
     {
         return $this->hasMany(Position::class);
     }
 
-        public function applications()
+    public function applications()
     {
         return $this->hasMany(PositionApplicant::class);
     }
+
     /**
      * Get the attributes that should be cast.
      *

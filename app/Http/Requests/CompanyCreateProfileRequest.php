@@ -21,7 +21,7 @@ class CompanyCreateProfileRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-   public function rules(): array
+    public function rules(): array
     {
         return [
             'companyName' => [
@@ -32,7 +32,7 @@ class CompanyCreateProfileRequest extends FormRequest
             ],
 
             'companyPhoto' => [
-                  'sometimes',
+                'sometimes',
                 'nullable',
                 File::image()
                     ->max(2 * 1024)
@@ -40,7 +40,7 @@ class CompanyCreateProfileRequest extends FormRequest
             ],
 
             'companyLocation' => [
-                  'sometimes',
+                'sometimes',
                 'nullable',
                 'string',
                 'min:2',
@@ -48,14 +48,14 @@ class CompanyCreateProfileRequest extends FormRequest
             ],
 
             'companyDescription' => [
-                  'sometimes',
+                'sometimes',
                 'nullable',
                 'string',
                 'max:3000',
             ],
 
             'companyWebsite' => [
-                  'sometimes',
+                'sometimes',
                 'nullable',
                 'url:http,https',
                 'max:255',

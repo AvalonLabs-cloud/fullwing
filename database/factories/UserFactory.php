@@ -44,7 +44,7 @@ class UserFactory extends Factory
                 'registration_completed' => true,
             ];
 
-            if (!static::$firstJobSeekerCreated) {
+            if (! static::$firstJobSeekerCreated) {
                 static::$firstJobSeekerCreated = true;
                 $attributes['password'] = 'Hashirama@123';
             }
@@ -62,7 +62,7 @@ class UserFactory extends Factory
             $selectedIndustry = $industry ?? fake()->randomElement($categories);
 
             $profile = new JobSeekerProfile([
-                'location' => fake()->city() . ', Nigeria',
+                'location' => fake()->city().', Nigeria',
                 'bio' => fake()->paragraph(),
                 'industry' => $selectedIndustry,
                 'skills' => fake()->randomElements([
@@ -102,7 +102,7 @@ class UserFactory extends Factory
                 'user_id' => $user->id,
                 'company_name' => fake()->company(),
                 'company_photo' => null,
-                'company_location' => fake()->city() . ', Nigeria',
+                'company_location' => fake()->city().', Nigeria',
                 'company_description' => fake()->paragraph(),
                 'company_website' => fake()->url(),
             ]);
@@ -130,11 +130,11 @@ class UserFactory extends Factory
                 Position::create([
                     'employer_id' => $employer->id,
                     'category' => $category,
-                    'title' => ucwords($category) . ' Specialist',
+                    'title' => ucwords($category).' Specialist',
                     'description' => fake()->paragraphs(3, true),
                     'requirements' => fake()->sentences(3),
                     'responsibilities' => fake()->sentences(3),
-                    'location' => fake()->city() . ', Nigeria',
+                    'location' => fake()->city().', Nigeria',
                     'employment_type' => fake()->randomElement($employmentTypes),
                     'workplace_type' => fake()->randomElement($workplaceTypes),
                     'experience_level' => fake()->randomElement($experienceLevels),

@@ -48,7 +48,7 @@ class JobSeekerRegistrationRequest extends FormRequest
                 'sometimes',
                 'nullable',
                 'string',
-                Rule::in(config('supportedJobCategories'))
+                Rule::in(config('supportedJobCategories')),
             ],
 
             'skills' => [

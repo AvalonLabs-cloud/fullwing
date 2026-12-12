@@ -17,7 +17,7 @@ class RoleSelectionPhase
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('register');
         }
 
@@ -36,8 +36,6 @@ class RoleSelectionPhase
             //     return redirect()->route('employer-registration');
             // }
         }
-
-
 
         return $next($request);
     }

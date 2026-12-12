@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import Pagination from "@/components/Pagination.vue";
-import { reactive, computed, watch, ref } from "vue";
-import { router, usePage } from "@inertiajs/vue3";
- import PositionApplicantController from "@/actions/App/Http/Controllers/PositionApplicantController";
+import Pagination from '@/components/Pagination.vue';
+import { reactive, computed, watch, ref } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
+import PositionApplicantController from '@/actions/App/Http/Controllers/PositionApplicantController';
 const page = usePage();
 
 export interface CandidateInfo {
@@ -29,7 +29,7 @@ interface PaginatedCandidates {
     [key: string]: unknown;
 }
 
-type SelectFilterKey = "industry" | "location";
+type SelectFilterKey = 'industry' | 'location';
 
 type FilterOptionsMap = Partial<Record<SelectFilterKey, string[]>>;
 
@@ -50,57 +50,57 @@ const props = withDefaults(defineProps<Props>(), {
     filters: () => ({}),
 });
 
-const positionId = ref("")
+const positionId = ref('');
 
-const setPositionId = (positionId : any) => {
-   positionId.value = positionId
-}
+const setPositionId = (positionId: any) => {
+    positionId.value = positionId;
+};
 
 const defaultFilterLabels: Record<SelectFilterKey, string> = {
-    industry: "All Industries",
-    location: "All Locations",
+    industry: 'All Industries',
+    location: 'All Locations',
 };
 
 const filters = reactive({
-    search: props.filters?.search ?? "",
-    industry: props.filters?.industry ?? "all",
-    location: props.filters?.location ?? "all",
+    search: props.filters?.search ?? '',
+    industry: props.filters?.industry ?? 'all',
+    location: props.filters?.location ?? 'all',
 });
 
 const candidateList = computed(() => {
     if (!props.candidates) return [];
     return Array.isArray(props.candidates)
-        ? props.candidates?.data
-        : (props.candidates.data ?? []);
+        ? []
+        : ((props.candidates as any).data ?? []);
 });
 
 const paginationLinks = computed(() => {
-    return props?.candidates?.links ?? null;
+    return (props?.candidates as any)?.links ?? null;
 });
 
 const isFiltered = computed(() => {
     return (
-        filters.search.trim() !== "" ||
-        filters.industry !== "all" ||
-        filters.location !== "all"
+        filters.search.trim() !== '' ||
+        filters.industry !== 'all' ||
+        filters.location !== 'all'
     );
 });
 
 const resetFilters = () => {
-    filters.search = "";
-    filters.industry = "all";
-    filters.location = "all";
+    filters.search = '';
+    filters.industry = 'all';
+    filters.location = 'all';
 };
 
 const getCandidateInitial = (candidate: CandidateInfo): string => {
-    const label = candidate.name || "C";
+    const label = candidate.name || 'C';
     return label.trim().charAt(0).toUpperCase();
 };
 
 const formatTokenLabel = (value?: string | null): string => {
-    if (!value) return "";
+    if (!value) return '';
     return value
-        .replace(/[_-]+/g, " ")
+        .replace(/[_-]+/g, ' ')
         .replace(/\b\w/g, (char) => char.toUpperCase());
 };
 
@@ -129,10 +129,10 @@ watch(
                 const available = newList[key];
                 if (
                     Array.isArray(available) &&
-                    filters[key] !== "all" &&
+                    filters[key] !== 'all' &&
                     !available.includes(filters[key])
                 ) {
-                    filters[key] = "all";
+                    filters[key] = 'all';
                 }
             },
         );
@@ -143,17 +143,19 @@ watch(
 watch(
     filters,
     (newFilters) => {
-      PositionApplicantController.candidateReccomendations.url(Number(positionId.value))
+        PositionApplicantController.candidateReccomendations.url(
+            Number(positionId.value),
+        );
         router.get(
             window.location.pathname,
             {
                 search: newFilters.search.trim() || undefined,
                 industry:
-                    newFilters.industry === "all"
+                    newFilters.industry === 'all'
                         ? undefined
                         : newFilters.industry,
                 location:
-                    newFilters.location === "all"
+                    newFilters.location === 'all'
                         ? undefined
                         : newFilters.location,
             },
@@ -175,33 +177,33 @@ watch(
     ],
     ([authorizationIssue, success, error]) => {
         if (authorizationIssue) {
-            console.log("authorization_issue", authorizationIssue);
+            console.log('authorization_issue', authorizationIssue);
         }
         if (success) {
-            console.log("success", success);
+            console.log('success', success);
         }
         if (error) {
-            console.log("error", error);
+            console.log('error', error);
         }
     },
     { immediate: true },
 );
 
-setPositionId(positionId)
+setPositionId(positionId);
 </script>
 
 <template>
     <div
-        class="min-h-screen bg-[#fbfaf8] text-[#1a1917] font-['Open_Sans',sans-serif] antialiased px-4 py-8 sm:px-6 lg:px-10"
+        class="min-h-screen bg-[#fbfaf8] px-4 py-8 font-['Open_Sans',sans-serif] text-[#1a1917] antialiased sm:px-6 lg:px-10"
     >
-        <div class="max-w-5xl mx-auto">
+        <div class="mx-auto max-w-5xl">
             <!-- Page Header -->
             <header
-                class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 mb-8 border-b border-[#e4e2dd]"
+                class="mb-8 flex flex-col gap-4 border-b border-[#e4e2dd] pb-6 sm:flex-row sm:items-end sm:justify-between"
             >
                 <div class="space-y-1">
                     <h1
-                        class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900"
+                        class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl"
                     >
                         Candidate Recommendations
                     </h1>
@@ -211,10 +213,10 @@ setPositionId(positionId)
             <!-- Filter Bar -->
             <section
                 aria-label="Candidate filters"
-                class="bg-white border border-[#e4e2dd] rounded-2xl p-4 sm:p-5 mb-8"
+                class="mb-8 rounded-2xl border border-[#e4e2dd] bg-white p-4 sm:p-5"
             >
                 <div
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3"
+                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12"
                 >
                     <!-- Search Input -->
                     <div class="relative sm:col-span-2 lg:col-span-6">
@@ -222,7 +224,7 @@ setPositionId(positionId)
                             class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-neutral-400"
                         >
                             <svg
-                                class="w-4 h-4"
+                                class="h-4 w-4"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -239,7 +241,7 @@ setPositionId(positionId)
                             v-model="filters.search"
                             type="text"
                             placeholder="Search by candidate name, skills, or keywords..."
-                            class="w-full h-10 pl-10 pr-4 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
+                            class="h-10 w-full rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 pr-4 pl-10 text-xs text-neutral-900 transition-colors placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:ring-1 focus:ring-neutral-900 focus:outline-none sm:text-sm"
                         />
                     </div>
 
@@ -253,10 +255,10 @@ setPositionId(positionId)
                             v-if="options && options.length > 0"
                             v-model="filters[filterKey]"
                             :aria-label="formatTokenLabel(String(filterKey))"
-                            class="w-full h-10 px-3.5 pr-9 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 focus:bg-white text-xs sm:text-sm text-neutral-900 appearance-none focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors cursor-pointer"
+                            class="h-10 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 px-3.5 pr-9 text-xs text-neutral-900 transition-colors focus:border-neutral-900 focus:bg-white focus:ring-1 focus:ring-neutral-900 focus:outline-none sm:text-sm"
                         >
                             <option value="all">
-                                {{ defaultFilterLabels[filterKey] ?? "All" }}
+                                {{ defaultFilterLabels[filterKey] ?? 'All' }}
                             </option>
                             <option
                                 v-for="option in options"
@@ -272,7 +274,7 @@ setPositionId(positionId)
                             class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                         >
                             <svg
-                                class="w-4 h-4"
+                                class="h-4 w-4"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -290,7 +292,7 @@ setPositionId(positionId)
 
                 <div
                     v-if="isFiltered || candidateList.length > 0"
-                    class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-[#f0eee9] text-xs text-neutral-500"
+                    class="mt-3.5 flex items-center justify-between border-t border-[#f0eee9] pt-3.5 text-xs text-neutral-500"
                 >
                     <span>
                         Showing
@@ -299,8 +301,8 @@ setPositionId(positionId)
                         }}</strong>
                         {{
                             candidateList.length === 1
-                                ? "candidate"
-                                : "candidates"
+                                ? 'candidate'
+                                : 'candidates'
                         }}
                     </span>
 
@@ -308,7 +310,7 @@ setPositionId(positionId)
                         v-if="isFiltered"
                         type="button"
                         @click="resetFilters"
-                        class="text-neutral-700 hover:text-neutral-950 font-medium underline underline-offset-4 cursor-pointer transition-colors"
+                        class="cursor-pointer font-medium text-neutral-700 underline underline-offset-4 transition-colors hover:text-neutral-950"
                     >
                         Reset filters
                     </button>
@@ -321,7 +323,7 @@ setPositionId(positionId)
                     v-for="candidate in candidateList"
                     :key="candidate.id"
                     @click="navigateToDetails(candidate.id)"
-                    class="group bg-white border border-[#e4e2dd] rounded-2xl p-6 sm:p-7 transition-all duration-150 hover:border-neutral-900/40 cursor-pointer"
+                    class="group cursor-pointer rounded-2xl border border-[#e4e2dd] bg-white p-6 transition-all duration-150 hover:border-neutral-900/40 sm:p-7"
                 >
                     <div class="flex flex-col gap-4">
                         <!-- Top Row: Candidate Avatar & Identity -->
@@ -331,11 +333,11 @@ setPositionId(positionId)
                                     v-if="candidate.photo_path"
                                     :src="candidate.photo_path"
                                     :alt="`${candidate.name} profile photo`"
-                                    class="w-11 h-11 rounded-xl object-cover border border-[#e4e2dd] bg-[#fbfaf8] shrink-0"
+                                    class="h-11 w-11 shrink-0 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] object-cover"
                                 />
                                 <div
                                     v-else
-                                    class="w-11 h-11 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] text-neutral-800 font-bold text-sm flex items-center justify-center shrink-0 select-none"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] text-sm font-bold text-neutral-800 select-none"
                                 >
                                     {{ getCandidateInitial(candidate) }}
                                 </div>
@@ -345,10 +347,12 @@ setPositionId(positionId)
                                         v-if="candidate.industry"
                                         class="text-xs font-medium text-neutral-500"
                                     >
-                                        {{ formatTokenLabel(candidate.industry) }}
+                                        {{
+                                            formatTokenLabel(candidate.industry)
+                                        }}
                                     </p>
                                     <h2
-                                        class="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight group-hover:text-black"
+                                        class="text-lg font-bold tracking-tight text-neutral-900 group-hover:text-black sm:text-xl"
                                     >
                                         {{ candidate.name }}
                                     </h2>
@@ -357,14 +361,14 @@ setPositionId(positionId)
 
                             <!-- Right-aligned action affordance -->
                             <div
-                                class="flex items-center gap-3 shrink-0 pt-0.5"
+                                class="flex shrink-0 items-center gap-3 pt-0.5"
                             >
                                 <span
-                                    class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 group-hover:text-neutral-900 transition-colors"
+                                    class="hidden items-center gap-1 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-neutral-900 sm:inline-flex"
                                 >
                                     View profile
                                     <svg
-                                        class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                                        class="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -383,7 +387,7 @@ setPositionId(positionId)
                         <!-- Bio Summary -->
                         <p
                             v-if="candidate.bio"
-                            class="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 max-w-3xl"
+                            class="line-clamp-2 max-w-3xl text-xs leading-relaxed text-neutral-600 sm:text-sm"
                         >
                             {{ candidate.bio }}
                         </p>
@@ -393,21 +397,23 @@ setPositionId(positionId)
                             v-if="
                                 candidate.skills && candidate.skills.length > 0
                             "
-                            class="pt-1 space-y-1.5"
+                            class="space-y-1.5 pt-1"
                         >
                             <h3
-                                class="text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-400"
+                                class="text-[11px] font-semibold tracking-[0.06em] text-neutral-400 uppercase"
                             >
                                 Core Skills
                             </h3>
-                            <ul class="space-y-1 max-w-3xl">
+                            <ul class="max-w-3xl space-y-1">
                                 <li
-                                    v-for="(skill, idx) in candidate.skills.slice(0, 3)"
+                                    v-for="(
+                                        skill, idx
+                                    ) in candidate.skills.slice(0, 3)"
                                     :key="idx"
-                                    class="text-xs sm:text-sm text-neutral-600 flex items-start gap-2 leading-snug"
+                                    class="flex items-start gap-2 text-xs leading-snug text-neutral-600 sm:text-sm"
                                 >
                                     <span
-                                        class="mt-1.5 w-1 h-1 rounded-full bg-neutral-400 shrink-0"
+                                        class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-neutral-400"
                                     />
                                     <span class="line-clamp-1">{{
                                         skill
@@ -418,14 +424,14 @@ setPositionId(positionId)
 
                         <!-- Metadata Footer -->
                         <div
-                            class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 mt-1 border-t border-[#f0eee9] text-xs text-neutral-600"
+                            class="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#f0eee9] pt-3 text-xs text-neutral-600"
                         >
                             <span
                                 v-if="candidate.location"
                                 class="inline-flex items-center gap-1.5"
                             >
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -454,7 +460,7 @@ setPositionId(positionId)
                                 class="inline-flex items-center gap-1.5"
                             >
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -474,7 +480,7 @@ setPositionId(positionId)
                                 class="inline-flex items-center gap-1.5 text-neutral-500"
                             >
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -500,13 +506,13 @@ setPositionId(positionId)
             <!-- Empty State -->
             <div
                 v-else
-                class="bg-white border border-[#e4e2dd] rounded-2xl p-14 text-center"
+                class="rounded-2xl border border-[#e4e2dd] bg-white p-14 text-center"
             >
                 <div
-                    class="w-12 h-12 mx-auto rounded-2xl border border-[#e4e2dd] bg-[#fbfaf8] flex items-center justify-center text-neutral-500 mb-4"
+                    class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e4e2dd] bg-[#fbfaf8] text-neutral-500"
                 >
                     <svg
-                        class="w-5 h-5"
+                        class="h-5 w-5"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -519,11 +525,11 @@ setPositionId(positionId)
                         />
                     </svg>
                 </div>
-                <h3 class="text-base font-bold text-neutral-900 mb-1.5">
+                <h3 class="mb-1.5 text-base font-bold text-neutral-900">
                     No Recommendations Found
                 </h3>
                 <p
-                    class="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto mb-5 leading-relaxed"
+                    class="mx-auto mb-5 max-w-md text-xs leading-relaxed text-neutral-500 sm:text-sm"
                 >
                     No candidates match your current search or filter criteria.
                     Clear your filters to view all available recommendations.
@@ -532,7 +538,7 @@ setPositionId(positionId)
                     v-if="isFiltered"
                     type="button"
                     @click="resetFilters"
-                    class="h-9 px-4 rounded-xl border border-[#e4e2dd] bg-white hover:bg-[#fbfaf8] text-xs font-semibold text-neutral-900 transition-colors cursor-pointer"
+                    class="h-9 cursor-pointer rounded-xl border border-[#e4e2dd] bg-white px-4 text-xs font-semibold text-neutral-900 transition-colors hover:bg-[#fbfaf8]"
                 >
                     Reset All Filters
                 </button>

@@ -2,19 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePositionRequest;
 use App\Models\Position;
 use App\Models\PositionApplicant;
-use App\Role;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use Illuminate\Routing\Attributes\Controllers\Middleware as MiddlewareAttribute;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Routing\Attributes\Controllers\Middleware as MiddlewareAttribute;
-use Illuminate\Support\Facades\Log;
 
 class PositionController extends Controller
 {
@@ -40,6 +37,7 @@ class PositionController extends Controller
             'category' => ['nullable', 'string'],
             'location' => ['nullable', 'string'],
         ]);
+
         return Inertia::render('Employer/Jobs/Index', [
             'Jobs' => $this->getJobsQuery($request)->paginate(15)->withQueryString(),
             'type' => auth('web')->user()->role->role->value,
@@ -53,15 +51,14 @@ class PositionController extends Controller
         $positions = Position::where('employer_id', auth('web')->id())
             ->select(['employment_type', 'workplace_type', 'category', 'location'])
             ->get();
+
         return [
             'employment_type' => $positions->pluck('employment_type')->filter()->unique()->values()->all(),
-            'workplace_type'  => $positions->pluck('workplace_type')->filter()->unique()->values()->all(),
-            'category'        => $positions->pluck('category')->filter()->unique()->values()->all(),
-            'location'        => $positions->pluck('location')->filter()->unique()->values()->all(),
+            'workplace_type' => $positions->pluck('workplace_type')->filter()->unique()->values()->all(),
+            'category' => $positions->pluck('category')->filter()->unique()->values()->all(),
+            'location' => $positions->pluck('location')->filter()->unique()->values()->all(),
         ];
     }
-
-
 
     protected function getJobsQuery(Request $request)
     {
@@ -79,7 +76,7 @@ class PositionController extends Controller
             ->where('employer_id', auth('web')->id())
             ->withcount('applications')
             ->when(
-                !empty($filters['search']),
+                ! empty($filters['search']),
                 function ($query) use ($filters) {
                     $search_term = $filters['search'];
                     $query->where(function ($query) use ($search_term) {
@@ -91,39 +88,40 @@ class PositionController extends Controller
                 }
             )
             ->when(
-                !empty($filters['employment_type']) &&
+                ! empty($filters['employment_type']) &&
                     $filters['employment_type'] !== 'all',
-                fn($query) => $query->where(
+                fn ($query) => $query->where(
                     'employment_type',
                     $filters['employment_type']
                 )
             )
             ->when(
-                !empty($filters['workplace_type']) &&
+                ! empty($filters['workplace_type']) &&
                     $filters['workplace_type'] !== 'all',
-                fn($query) => $query->where(
+                fn ($query) => $query->where(
                     'workplace_type',
                     $filters['workplace_type']
                 )
             )
             ->when(
-                !empty($filters['category']) &&
+                ! empty($filters['category']) &&
                     $filters['category'] !== 'all',
-                fn($query) => $query->where(
+                fn ($query) => $query->where(
                     'category',
                     $filters['category']
                 )
             )
             ->when(
-                !empty($filters['location']) &&
+                ! empty($filters['location']) &&
                     $filters['location'] !== 'all',
-                fn($query) => $query->where(
+                fn ($query) => $query->where(
                     'location',
                     $filters['location']
                 )
             )
             ->latest();
     }
+
     public function seekerIndex(Request $request): Response
     {
         $filters = $request->validate([
@@ -179,7 +177,6 @@ class PositionController extends Controller
         ]);
     }
 
-
     #[MiddlewareAttribute('is_employer')]
     public function create(): Response
     {
@@ -196,7 +193,7 @@ class PositionController extends Controller
         $validated = $request->validated();
         $validated['employer_id'] = $request->user()->id;
         $validated['slug'] = Str::slug($validated['title'])
-            . '-' . Str::lower(Str::random(6));
+            .'-'.Str::lower(Str::random(6));
 
         $job = Position::create($validated);
 
@@ -220,7 +217,7 @@ class PositionController extends Controller
             'type' => auth('web')->user()->role->role->value,
             'applicants' => $applicants,
             'user' => auth('web')->user(),
-            'formType' => 'show'
+            'formType' => 'show',
         ]);
     }
 
@@ -232,7 +229,7 @@ class PositionController extends Controller
             'job' => $position,
             'user' => auth('web')->user(),
             'type' => auth('web')->user()->role->role->value,
-            'formType' => 'update'
+            'formType' => 'update',
         ]);
     }
 
@@ -282,6 +279,7 @@ class PositionController extends Controller
             'salary_currency' => ['required', 'string', 'size:3'],
         ]);
         $position->update($validated);
+
         return response()->json([
             'success' => 'Job Updated',
         ]);
@@ -291,6 +289,7 @@ class PositionController extends Controller
     public function destroy(Position $position): RedirectResponse
     {
         $position->delete();
+
         return redirect()
             ->route('positions.index')
             ->with('success', 'Job deleted successfully.');
@@ -303,7 +302,7 @@ class PositionController extends Controller
             'job' => $position,
             'type' => 'job_seeker',
             'user' => auth('web')->user(),
-            'formType' => 'show'
-        ]);;
+            'formType' => 'show',
+        ]);
     }
 }

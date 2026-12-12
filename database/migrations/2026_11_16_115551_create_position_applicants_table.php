@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignId('position_id')
                 ->constrained('positions')
                 ->cascadeOnDelete();
-                   $table->foreignId('user_id')
+            $table->foreignId('user_id')
                 ->constrained('users')
                 ->cascadeOnDelete();
 
