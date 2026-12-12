@@ -21,13 +21,44 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'phone_number', 'is_admin', 'registration_completed'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+
+    public function registrationPhase()
+    {
+        return $this->hasOne(RegistrationPhase::class);
+    }
+
+    public function role()
+    {
+        return $this->hasOne(Role::class);
+    }
+
+    public function jobSeekerProfile()
+    {
+        return $this->hasOne(JobSeekerProfile::class);
+    }
+
+    public function companyProfile()
+    {
+    return $this->hasOne(CompanyProfile::class);
+    }
+
+
+    public function createdPositions()
+    {
+        return $this->hasMany(Position::class);
+    }
+
+        public function applications()
+    {
+        return $this->hasMany(PositionApplicant::class);
+    }
     /**
      * Get the attributes that should be cast.
      *

@@ -41,6 +41,13 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash_notifications' => [
+                'authorization_issue' => $request->session()->get('authorization_issue' , ''),
+                'error' => $request->session()->get('error', ''),
+                'success' => $request->session()->get('success' , ''),
+            ],
+          'app_url' => config('appUrl')
+
         ];
     }
 }

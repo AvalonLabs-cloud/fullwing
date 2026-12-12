@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+use App\RegistrationPhase;
+use Illuminate\Support\Facades\Auth;
+
+class EmployerProfileInfoPhase
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+     public function handle(Request $request, Closure $next): Response
+    {
+
+     if (!Auth::check()) {
+            return redirect()->route('register');
+        }
+
+        // if (is_null(auth('web')->user()->registrationPhase) && auth('web')->user()->is_admin) {
+        //     return redirect()->route('admin-dashboard');
+        // }
+
+
+        if (auth('web')->user()->registrationPhase->phase !== RegistrationPhase::EmployerProfileInfo) {
+            if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::RoleSelection) {
+                return redirect()->route('selectRole');
+            }
+            if (auth('web')->user()->registrationPhase === RegistrationPhase::JobSeekerProfileInfo) {
+                return redirect()->route('job-seeker-registration');
+            }
+            if (auth('web')->user()->registrationPhase->phase === RegistrationPhase::PhoneNumber) {
+                return redirect()->route('providePhoneNumber');
+            }
+        }
+
+        return $next($request);
+    }
+}
