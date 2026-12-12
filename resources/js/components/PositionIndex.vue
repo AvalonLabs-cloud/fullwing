@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import Pagination from "@/components/Pagination.vue";
-import { reactive, computed, watch } from "vue";
-import { router } from "@inertiajs/vue3";
-import PositionController from "@/actions/App/Http/Controllers/PositionController";
-import { usePage } from '@inertiajs/vue3'
-import JobSeekerController from "@/actions/App/Http/Controllers/JobSeekerController";
+import Pagination from '@/components/Pagination.vue';
+import { reactive, computed, watch } from 'vue';
+import { router } from '@inertiajs/vue3';
+import PositionController from '@/actions/App/Http/Controllers/PositionController';
+import { usePage } from '@inertiajs/vue3';
+import JobSeekerController from '@/actions/App/Http/Controllers/JobSeekerController';
 
 const page = usePage();
 
@@ -44,10 +44,10 @@ interface PaginatedJobs {
 }
 
 type SelectFilterKey =
-    | "employment_type"
-    | "workplace_type"
-    | "category"
-    | "location";
+    | 'employment_type'
+    | 'workplace_type'
+    | 'category'
+    | 'location';
 
 type FilterOptionsMap = Partial<Record<SelectFilterKey, string[]>>;
 
@@ -63,7 +63,7 @@ interface Props {
         status?: string;
     };
     endpoint?: string;
-    type?: "employer" | "job_seeker";
+    type?: 'employer' | 'job_seeker';
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -71,28 +71,28 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 defineEmits<{
-    (e: "post-job"): void;
-    (e: "export"): void;
-    (e: "edit", job: JobRequisition): void;
-    (e: "view", job: JobRequisition): void;
-    (e: "reopen", job: JobRequisition): void;
-    (e: "archive", job: JobRequisition): void;
-    (e: "delete", job: JobRequisition): void;
+    (e: 'post-job'): void;
+    (e: 'export'): void;
+    (e: 'edit', job: JobRequisition): void;
+    (e: 'view', job: JobRequisition): void;
+    (e: 'reopen', job: JobRequisition): void;
+    (e: 'archive', job: JobRequisition): void;
+    (e: 'delete', job: JobRequisition): void;
 }>();
 
 const defaultFilterLabels: Record<SelectFilterKey, string> = {
-    employment_type: "All Employment Types",
-    workplace_type: "All Workplace Models",
-    category: "All Categories",
-    location: "All Locations",
+    employment_type: 'All Employment Types',
+    workplace_type: 'All Workplace Models',
+    category: 'All Categories',
+    location: 'All Locations',
 };
 
 const filters = reactive({
-    search: props.filters?.search ?? "",
-    employment_type: props.filters?.employment_type ?? "all",
-    workplace_type: props.filters?.workplace_type ?? "all",
-    category: props.filters?.category ?? "all",
-    location: props.filters?.location ?? "all",
+    search: props.filters?.search ?? '',
+    employment_type: props.filters?.employment_type ?? 'all',
+    workplace_type: props.filters?.workplace_type ?? 'all',
+    category: props.filters?.category ?? 'all',
+    location: props.filters?.location ?? 'all',
 });
 
 const jobList = computed<JobRequisition[]>(() => {
@@ -107,20 +107,20 @@ const paginationLinks = computed(() => {
 
 const isFiltered = computed(() => {
     return (
-        filters.search.trim() !== "" ||
-        filters.employment_type !== "all" ||
-        filters.workplace_type !== "all" ||
-        filters.category !== "all" ||
-        filters.location !== "all" 
+        filters.search.trim() !== '' ||
+        filters.employment_type !== 'all' ||
+        filters.workplace_type !== 'all' ||
+        filters.category !== 'all' ||
+        filters.location !== 'all'
     );
 });
 
 const resetFilters = () => {
-    filters.search = "";
-    filters.employment_type = "all";
-    filters.workplace_type = "all";
-    filters.category = "all";
-    filters.location = "all";
+    filters.search = '';
+    filters.employment_type = 'all';
+    filters.workplace_type = 'all';
+    filters.category = 'all';
+    filters.location = 'all';
 };
 
 const getCompanyLogo = (job: JobRequisition): string | undefined => {
@@ -128,23 +128,23 @@ const getCompanyLogo = (job: JobRequisition): string | undefined => {
 };
 
 const getCompanyName = (job: JobRequisition): string => {
-    return job.company?.name || job.company_name || job.department || "";
+    return job.company?.name || job.company_name || job.department || '';
 };
 
 const getCompanyInitial = (job: JobRequisition): string => {
-    const label = getCompanyName(job) || job.title || "C";
+    const label = getCompanyName(job) || job.title || 'C';
     return label.trim().charAt(0).toUpperCase();
 };
 
 const formatTokenLabel = (value?: string): string => {
-    if (!value) return "";
+    if (!value) return '';
     return value
-        .replace(/[_-]+/g, " ")
+        .replace(/[_-]+/g, ' ')
         .replace(/\b\w/g, (char) => char.toUpperCase());
 };
 
 const formatCompensation = (job: JobRequisition): string | null => {
-    const currency = job.salary_currency ? `${job.salary_currency} ` : "";
+    const currency = job.salary_currency ? `${job.salary_currency} ` : '';
     if (job.salary_min && job.salary_max) {
         return `${currency}${job.salary_min} – ${job.salary_max}`;
     }
@@ -159,17 +159,21 @@ const formatCompensation = (job: JobRequisition): string | null => {
 
 const navigateToDetails = (id: string | number) => {
     const url =
-        props.type === "employer"
+        props.type === 'employer'
             ? PositionController.show.url(Number(id))
             : PositionController.showJobDetailsToJobSeeker[
-                  "/job-seeker/{position}/job-details"
+                  '/job-seeker/{position}/job-details'
               ].url(Number(id));
 
-    router.get(url, {}, {
-        onError: (errors) => {
-            console.log(errors);
+    router.get(
+        url,
+        {},
+        {
+            onError: (errors) => {
+                console.log(errors);
+            },
         },
-    });
+    );
 };
 watch(
     () => props.filterList,
@@ -180,10 +184,10 @@ watch(
                 const available = newList[key];
                 if (
                     Array.isArray(available) &&
-                    filters[key] !== "all" &&
+                    filters[key] !== 'all' &&
                     !available.includes(filters[key])
                 ) {
-                    filters[key] = "all";
+                    filters[key] = 'all';
                 }
             },
         );
@@ -192,7 +196,7 @@ watch(
 );
 
 const filterHandler = computed(() => {
-    return props.type === "employer"
+    return props.type === 'employer'
         ? PositionController.filter.url()
         : JobSeekerController.jobSeekerListingSearch.url();
 });
@@ -205,19 +209,19 @@ watch(
             {
                 search: newFilters.search.trim() || undefined,
                 employment_type:
-                    newFilters.employment_type === "all"
+                    newFilters.employment_type === 'all'
                         ? undefined
                         : newFilters.employment_type,
                 workplace_type:
-                    newFilters.workplace_type === "all"
+                    newFilters.workplace_type === 'all'
                         ? undefined
                         : newFilters.workplace_type,
                 category:
-                    newFilters.category === "all"
+                    newFilters.category === 'all'
                         ? undefined
                         : newFilters.category,
                 location:
-                    newFilters.location === "all"
+                    newFilters.location === 'all'
                         ? undefined
                         : newFilters.location,
             },
@@ -238,8 +242,6 @@ watch(
         page.props.error,
     ],
     ([authorizationIssue, success, error]) => {
-    
-        
         if (authorizationIssue) {
             console.log('finally');
         }
@@ -258,30 +260,30 @@ watch(
 
 <template>
     <div
-        class="min-h-screen bg-[#fbfaf8] text-[#1a1917] font-['Open_Sans',sans-serif] antialiased px-4 py-8 sm:px-6 lg:px-10"
+        class="min-h-screen bg-[#fbfaf8] px-4 py-8 font-['Open_Sans',sans-serif] text-[#1a1917] antialiased sm:px-6 lg:px-10"
     >
-        <div class="max-w-5xl mx-auto">
+        <div class="mx-auto max-w-5xl">
             <!-- Page Header -->
             <header
-                class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 mb-8 border-b border-[#e4e2dd]"
+                class="mb-8 flex flex-col gap-4 border-b border-[#e4e2dd] pb-6 sm:flex-row sm:items-end sm:justify-between"
             >
                 <div class="space-y-1">
                     <p
-                        class="text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500"
+                        class="text-[11px] font-semibold tracking-[0.08em] text-neutral-500 uppercase"
                     >
                         {{
-                            type === "employer"
-                                ? "Hiring Workspace"
-                                : "Open Roles"
+                            type === 'employer'
+                                ? 'Hiring Workspace'
+                                : 'Open Roles'
                         }}
                     </p>
                     <h1
-                        class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900"
+                        class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl"
                     >
                         {{
-                            type === "employer"
-                                ? "Job Requisitions"
-                                : "Job Listings"
+                            type === 'employer'
+                                ? 'Job Requisitions'
+                                : 'Job Listings'
                         }}
                     </h1>
                 </div>
@@ -290,10 +292,10 @@ watch(
                     <button
                         type="button"
                         @click="$emit('post-job')"
-                        class="h-10 px-5 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs sm:text-sm font-semibold transition-colors duration-150 active:scale-[0.99] inline-flex items-center gap-2 cursor-pointer"
+                        class="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-neutral-900 px-5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-black active:scale-[0.99] sm:text-sm"
                     >
                         <svg
-                            class="w-4 h-4 text-white"
+                            class="h-4 w-4 text-white"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -313,10 +315,10 @@ watch(
             <!-- Filter Bar -->
             <section
                 aria-label="Job filters"
-                class="bg-white border border-[#e4e2dd] rounded-2xl p-4 sm:p-5 mb-8"
+                class="mb-8 rounded-2xl border border-[#e4e2dd] bg-white p-4 sm:p-5"
             >
                 <div
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3"
+                    class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12"
                 >
                     <!-- Search Input -->
                     <div class="relative sm:col-span-2 lg:col-span-6">
@@ -324,7 +326,7 @@ watch(
                             class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-neutral-400"
                         >
                             <svg
-                                class="w-4 h-4"
+                                class="h-4 w-4"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -341,7 +343,7 @@ watch(
                             v-model="filters.search"
                             type="text"
                             placeholder="Search by job title, role code, or keywords..."
-                            class="w-full h-10 pl-10 pr-4 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 focus:bg-white text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
+                            class="h-10 w-full rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 pr-4 pl-10 text-xs text-neutral-900 transition-colors placeholder:text-neutral-400 focus:border-neutral-900 focus:bg-white focus:ring-1 focus:ring-neutral-900 focus:outline-none sm:text-sm"
                         />
                     </div>
 
@@ -355,10 +357,10 @@ watch(
                             v-if="options?.length !== 0"
                             v-model="filters[filterKey]"
                             :aria-label="formatTokenLabel(String(filterKey))"
-                            class="w-full h-10 px-3.5 pr-9 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 focus:bg-white text-xs sm:text-sm text-neutral-900 appearance-none focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors cursor-pointer"
+                            class="h-10 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-[#fbfaf8]/60 px-3.5 pr-9 text-xs text-neutral-900 transition-colors focus:border-neutral-900 focus:bg-white focus:ring-1 focus:ring-neutral-900 focus:outline-none sm:text-sm"
                         >
                             <option value="all">
-                                {{ defaultFilterLabels[filterKey] ?? "All" }}
+                                {{ defaultFilterLabels[filterKey] ?? 'All' }}
                             </option>
                             <option
                                 v-for="option in options"
@@ -370,11 +372,11 @@ watch(
                         </select>
 
                         <div
-                             v-if="options?.length !== 0"
+                            v-if="options?.length !== 0"
                             class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
                         >
                             <svg
-                                class="w-4 h-4"
+                                class="h-4 w-4"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -391,21 +393,21 @@ watch(
                 </div>
                 <div
                     v-if="isFiltered || jobList.length > 0"
-                    class="flex items-center justify-between mt-3.5 pt-3.5 border-t border-[#f0eee9] text-xs text-neutral-500"
+                    class="mt-3.5 flex items-center justify-between border-t border-[#f0eee9] pt-3.5 text-xs text-neutral-500"
                 >
                     <span>
                         Showing
                         <strong class="font-semibold text-neutral-900">{{
                             jobList.length
                         }}</strong>
-                        {{ jobList.length === 1 ? "position" : "positions" }}
+                        {{ jobList.length === 1 ? 'position' : 'positions' }}
                     </span>
 
                     <button
                         v-if="isFiltered"
                         type="button"
                         @click="resetFilters"
-                        class="text-neutral-700 hover:text-neutral-950 font-medium underline underline-offset-4 cursor-pointer transition-colors"
+                        class="cursor-pointer font-medium text-neutral-700 underline underline-offset-4 transition-colors hover:text-neutral-950"
                     >
                         Reset filters
                     </button>
@@ -418,7 +420,7 @@ watch(
                     v-for="job in jobList"
                     :key="job.id"
                     @click="navigateToDetails(job.id)"
-                    class="group bg-white border border-[#e4e2dd] rounded-2xl p-6 sm:p-7 transition-all duration-150 hover:border-neutral-900/40 cursor-pointer"
+                    class="group cursor-pointer rounded-2xl border border-[#e4e2dd] bg-white p-6 transition-all duration-150 hover:border-neutral-900/40 sm:p-7"
                 >
                     <div class="flex flex-col gap-4">
                         <!-- Top Row: Company Logo Left-Aligned Above Details -->
@@ -428,11 +430,11 @@ watch(
                                     v-if="getCompanyLogo(job)"
                                     :src="getCompanyLogo(job)"
                                     :alt="`${getCompanyName(job)} logo`"
-                                    class="w-11 h-11 rounded-xl object-cover border border-[#e4e2dd] bg-[#fbfaf8] shrink-0"
+                                    class="h-11 w-11 shrink-0 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] object-cover"
                                 />
                                 <div
                                     v-else
-                                    class="w-11 h-11 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] text-neutral-800 font-bold text-sm flex items-center justify-center shrink-0 select-none"
+                                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] text-sm font-bold text-neutral-800 select-none"
                                 >
                                     {{ getCompanyInitial(job) }}
                                 </div>
@@ -445,7 +447,7 @@ watch(
                                         {{ getCompanyName(job) }}
                                     </p>
                                     <h2
-                                        class="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight group-hover:text-black"
+                                        class="text-lg font-bold tracking-tight text-neutral-900 group-hover:text-black sm:text-xl"
                                     >
                                         {{ job.title }}
                                     </h2>
@@ -454,26 +456,26 @@ watch(
 
                             <!-- Right-aligned action affordance / applicant counter -->
                             <div
-                                class="flex items-center gap-3 shrink-0 pt-0.5"
+                                class="flex shrink-0 items-center gap-3 pt-0.5"
                             >
                                 <span
                                     v-if="type === 'employer'"
-                                    class="text-xs font-medium text-neutral-700 px-3 py-1.5 rounded-lg bg-[#fbfaf8] border border-[#e4e2dd]"
+                                    class="rounded-lg border border-[#e4e2dd] bg-[#fbfaf8] px-3 py-1.5 text-xs font-medium text-neutral-700"
                                 >
                                     {{ job.applicants_count ?? 0 }}
                                     {{
                                         (job.applicants_count ?? 0) === 1
-                                            ? "applicant"
-                                            : "applicants"
+                                            ? 'applicant'
+                                            : 'applicants'
                                     }}
                                 </span>
 
                                 <span
-                                    class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-neutral-500 group-hover:text-neutral-900 transition-colors"
+                                    class="hidden items-center gap-1 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-neutral-900 sm:inline-flex"
                                 >
                                     View role
                                     <svg
-                                        class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                                        class="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
                                         fill="none"
                                         viewBox="0 0 24 24"
                                         stroke="currentColor"
@@ -492,7 +494,7 @@ watch(
                         <!-- Role Summary -->
                         <p
                             v-if="job.description"
-                            class="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-2 max-w-3xl"
+                            class="line-clamp-2 max-w-3xl text-xs leading-relaxed text-neutral-600 sm:text-sm"
                         >
                             {{ job.description }}
                         </p>
@@ -502,23 +504,23 @@ watch(
                             v-if="
                                 job.requirements && job.requirements.length > 0
                             "
-                            class="pt-1 space-y-1.5"
+                            class="space-y-1.5 pt-1"
                         >
                             <h3
-                                class="text-[11px] font-semibold uppercase tracking-[0.06em] text-neutral-400"
+                                class="text-[11px] font-semibold tracking-[0.06em] text-neutral-400 uppercase"
                             >
                                 Key Requirements
                             </h3>
-                            <ul class="space-y-1 max-w-3xl">
+                            <ul class="max-w-3xl space-y-1">
                                 <li
                                     v-for="(
                                         requirement, idx
                                     ) in job.requirements.slice(0, 3)"
                                     :key="idx"
-                                    class="text-xs sm:text-sm text-neutral-600 flex items-start gap-2 leading-snug"
+                                    class="flex items-start gap-2 text-xs leading-snug text-neutral-600 sm:text-sm"
                                 >
                                     <span
-                                        class="mt-1.5 w-1 h-1 rounded-full bg-neutral-400 shrink-0"
+                                        class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-neutral-400"
                                     />
                                     <span class="line-clamp-1">{{
                                         requirement
@@ -529,11 +531,11 @@ watch(
 
                         <!-- Metadata Footer -->
                         <div
-                            class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 mt-1 border-t border-[#f0eee9] text-xs text-neutral-600"
+                            class="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#f0eee9] pt-3 text-xs text-neutral-600"
                         >
                             <span class="inline-flex items-center gap-1.5">
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -550,7 +552,7 @@ watch(
 
                             <span class="inline-flex items-center gap-1.5">
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -579,7 +581,7 @@ watch(
                                 class="inline-flex items-center gap-1.5 font-semibold text-neutral-900 tabular-nums"
                             >
                                 <svg
-                                    class="w-3.5 h-3.5 text-neutral-400"
+                                    class="h-3.5 w-3.5 text-neutral-400"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -605,13 +607,13 @@ watch(
             <!-- Empty State -->
             <div
                 v-else
-                class="bg-white border border-[#e4e2dd] rounded-2xl p-14 text-center"
+                class="rounded-2xl border border-[#e4e2dd] bg-white p-14 text-center"
             >
                 <div
-                    class="w-12 h-12 mx-auto rounded-2xl border border-[#e4e2dd] bg-[#fbfaf8] flex items-center justify-center text-neutral-500 mb-4"
+                    class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e4e2dd] bg-[#fbfaf8] text-neutral-500"
                 >
                     <svg
-                        class="w-5 h-5"
+                        class="h-5 w-5"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -624,11 +626,11 @@ watch(
                         />
                     </svg>
                 </div>
-                <h3 class="text-base font-bold text-neutral-900 mb-1.5">
+                <h3 class="mb-1.5 text-base font-bold text-neutral-900">
                     No matching positions
                 </h3>
                 <p
-                    class="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto mb-5 leading-relaxed"
+                    class="mx-auto mb-5 max-w-md text-xs leading-relaxed text-neutral-500 sm:text-sm"
                 >
                     No open roles match your current search or filter criteria.
                     Clear your filters to view all available listings.
@@ -637,7 +639,7 @@ watch(
                     v-if="isFiltered"
                     type="button"
                     @click="resetFilters"
-                    class="h-9 px-4 rounded-xl border border-[#e4e2dd] bg-white hover:bg-[#fbfaf8] text-xs font-semibold text-neutral-900 transition-colors cursor-pointer"
+                    class="h-9 cursor-pointer rounded-xl border border-[#e4e2dd] bg-white px-4 text-xs font-semibold text-neutral-900 transition-colors hover:bg-[#fbfaf8]"
                 >
                     Reset All Filters
                 </button>

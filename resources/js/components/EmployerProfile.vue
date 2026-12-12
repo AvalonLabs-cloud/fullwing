@@ -1,11 +1,11 @@
 <script setup>
-import { ref } from "vue";
-import { useForm } from "laravel-precognition-vue";
-import { router } from "@inertiajs/vue3";
-import SettingsController from "@/actions/App/Http/Controllers/SettingsController";
-import UserProfile from "./UserProfile.vue";
-import { pushNotiVueNotifications } from "@/composables/pushNotiVueNotifications.js";
-import { usePage } from "@inertiajs/vue3";
+import { ref } from 'vue';
+import { useForm } from 'laravel-precognition-vue';
+import { router } from '@inertiajs/vue3';
+import SettingsController from '@/actions/App/Http/Controllers/SettingsController';
+import UserProfile from './UserProfile.vue';
+import { pushNotiVueNotifications } from '@/composables/pushNotiVueNotifications.js';
+import { usePage } from '@inertiajs/vue3';
 
 const props = defineProps({
     user: {
@@ -19,15 +19,15 @@ const props = defineProps({
     },
 });
 
-const form = useForm("post", SettingsController.updateEmployerProfile.url(), {
-    name: props.user.name ?? "",
-    email: props.user.email ?? "",
-    phone_number: props.user.phone_number ?? "",
-    company_name: props.company.company_name ?? "",
-    company_photo: props.profile_pic ?? "",
-    company_location: props.company.company_location ?? "",
-    company_website: props.company.company_website ?? "",
-    company_description: props.company.company_description ?? "",
+const form = useForm('post', SettingsController.updateEmployerProfile.url(), {
+    name: props.user.name ?? '',
+    email: props.user.email ?? '',
+    phone_number: props.user.phone_number ?? '',
+    company_name: props.company.company_name ?? '',
+    company_photo: props.profile_pic ?? '',
+    company_location: props.company.company_location ?? '',
+    company_website: props.company.company_website ?? '',
+    company_description: props.company.company_description ?? '',
 });
 
 // Image preview state
@@ -43,7 +43,7 @@ const handlePhotoChange = (event) => {
     if (!file) return;
 
     form.company_photo = file;
-    form.validate("company_photo");
+    form.validate('company_photo');
 
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -55,7 +55,7 @@ const handlePhotoChange = (event) => {
 const removePhoto = () => {
     form.company_photo = null;
     photoPreview.value = null;
-    if (fileInput.value) fileInput.value.value = "";
+    if (fileInput.value) fileInput.value.value = '';
 };
 
 const submit = () => {
@@ -64,7 +64,7 @@ const submit = () => {
     }).then((response) => {
         console.log(response.data);
 
-        pushNotiVueNotifications(response.data, "precognitionResponse");
+        pushNotiVueNotifications(response.data, 'precognitionResponse');
     });
 };
 
@@ -74,14 +74,13 @@ const resetForm = () => {
     photoPreview.value = props.company.company_photo_url;
 };
 console.log(props.profile_pic);
-
 </script>
 
 <template>
     <div
-        class="min-h-screen bg-[#fbfaf8] text-[#1a1917] font-sans antialiased py-10 px-4 sm:px-6 lg:px-8"
+        class="min-h-screen bg-[#fbfaf8] px-4 py-10 font-sans text-[#1a1917] antialiased sm:px-6 lg:px-8"
     >
-        <div class="max-w-3xl mx-auto">
+        <div class="mx-auto max-w-3xl">
             <!-- Page Header -->
             <div class="mb-8">
                 <h1
@@ -89,7 +88,7 @@ console.log(props.profile_pic);
                 >
                     Profile & Account Settings
                 </h1>
-                <p class="text-sm text-[#73716b] mt-1">
+                <p class="mt-1 text-sm text-[#73716b]">
                     Manage your personal account credentials and organization
                     profile.
                 </p>
@@ -99,7 +98,7 @@ console.log(props.profile_pic);
                 <!-- Success Alert -->
                 <div
                     v-if="form.recentlySuccessful"
-                    class="p-4 rounded-lg bg-[#f0f9f4] border border-[#bbf7d0] text-sm text-[#166534] flex items-center justify-between transition-all"
+                    class="flex items-center justify-between rounded-lg border border-[#bbf7d0] bg-[#f0f9f4] p-4 text-sm text-[#166534] transition-all"
                 >
                     <span
                         >Your profile and settings have been saved
@@ -108,17 +107,20 @@ console.log(props.profile_pic);
                 </div>
 
                 <!-- Section 1: User Account & Credentials -->
-                <UserProfile :form="form" :existing-photo-path="props.profile_pic"/>
+                <UserProfile
+                    :form="form"
+                    :existing-photo-path="props.profile_pic"
+                />
 
                 <!-- Section 2: Organization Details -->
                 <div
-                    class="bg-white border border-[#e4e2dd] rounded-xl p-6 sm:p-8 space-y-6 shadow-sm"
+                    class="space-y-6 rounded-xl border border-[#e4e2dd] bg-white p-6 shadow-sm sm:p-8"
                 >
                     <!-- Company Name -->
                     <div>
                         <label
                             for="company_name"
-                            class="block text-xs font-medium text-[#1a1917] mb-1.5"
+                            class="mb-1.5 block text-xs font-medium text-[#1a1917]"
                             >Company Name</label
                         >
                         <input
@@ -127,7 +129,7 @@ console.log(props.profile_pic);
                             @change="form.validate('company_name')"
                             type="text"
                             placeholder="Fullwing Technologies Ltd"
-                            class="w-full px-3.5 py-2.5 bg-white border rounded-lg text-sm transition-colors focus:outline-none focus:ring-1"
+                            class="w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm transition-colors focus:ring-1 focus:outline-none"
                             :class="
                                 form.invalid('company_name')
                                     ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
@@ -145,22 +147,22 @@ console.log(props.profile_pic);
                     <!-- Company Logo -->
                     <div>
                         <label
-                            class="block text-xs font-medium text-[#1a1917] mb-2"
+                            class="mb-2 block text-xs font-medium text-[#1a1917]"
                             >Company Logo</label
                         >
                         <div class="flex items-center gap-4">
                             <div
-                                class="w-14 h-14 rounded-lg border border-[#e4e2dd] bg-[#fbfaf8] flex items-center justify-center overflow-hidden flex-shrink-0"
+                                class="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e4e2dd] bg-[#fbfaf8]"
                             >
                                 <img
                                     v-if="photoPreview"
                                     :src="photoPreview"
                                     alt="Company Logo Preview"
-                                    class="w-full h-full object-cover"
+                                    class="h-full w-full object-cover"
                                 />
                                 <svg
                                     v-else
-                                    class="w-6 h-6 text-[#a09e99]"
+                                    class="h-6 w-6 text-[#a09e99]"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -186,7 +188,7 @@ console.log(props.profile_pic);
                                 <button
                                     type="button"
                                     @click="triggerFileInput"
-                                    class="px-3.5 py-1.5 text-xs font-medium bg-white border border-[#e4e2dd] rounded-md text-[#1a1917] hover:bg-[#fbfaf8] transition-colors focus:outline-none focus:ring-1 focus:ring-[#1a1917]"
+                                    class="rounded-md border border-[#e4e2dd] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1a1917] transition-colors hover:bg-[#fbfaf8] focus:ring-1 focus:ring-[#1a1917] focus:outline-none"
                                 >
                                     Change Logo
                                 </button>
@@ -194,7 +196,7 @@ console.log(props.profile_pic);
                                     v-if="photoPreview"
                                     type="button"
                                     @click="removePhoto"
-                                    class="px-3 py-1.5 text-xs font-medium text-[#73716b] hover:text-red-600 transition-colors"
+                                    class="px-3 py-1.5 text-xs font-medium text-[#73716b] transition-colors hover:text-red-600"
                                 >
                                     Remove
                                 </button>
@@ -209,12 +211,12 @@ console.log(props.profile_pic);
                     </div>
 
                     <!-- Location & Website Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <!-- Location -->
                         <div>
                             <label
                                 for="company_location"
-                                class="block text-xs font-medium text-[#1a1917] mb-1.5"
+                                class="mb-1.5 block text-xs font-medium text-[#1a1917]"
                                 >Location</label
                             >
                             <input
@@ -223,7 +225,7 @@ console.log(props.profile_pic);
                                 @change="form.validate('company_location')"
                                 type="text"
                                 placeholder="Lagos, Nigeria · Remote Friendly"
-                                class="w-full px-3.5 py-2.5 bg-white border rounded-lg text-sm transition-colors focus:outline-none focus:ring-1"
+                                class="w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm transition-colors focus:ring-1 focus:outline-none"
                                 :class="
                                     form.invalid('company_location')
                                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
@@ -242,7 +244,7 @@ console.log(props.profile_pic);
                         <div>
                             <label
                                 for="company_website"
-                                class="block text-xs font-medium text-[#1a1917] mb-1.5"
+                                class="mb-1.5 block text-xs font-medium text-[#1a1917]"
                                 >Website</label
                             >
                             <input
@@ -251,7 +253,7 @@ console.log(props.profile_pic);
                                 @change="form.validate('company_website')"
                                 type="url"
                                 placeholder="https://fullwing.cloud"
-                                class="w-full px-3.5 py-2.5 bg-white border rounded-lg text-sm transition-colors focus:outline-none focus:ring-1"
+                                class="w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm transition-colors focus:ring-1 focus:outline-none"
                                 :class="
                                     form.invalid('company_website')
                                         ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
@@ -271,7 +273,7 @@ console.log(props.profile_pic);
                     <div>
                         <label
                             for="company_description"
-                            class="block text-xs font-medium text-[#1a1917] mb-1.5"
+                            class="mb-1.5 block text-xs font-medium text-[#1a1917]"
                             >Description</label
                         >
                         <textarea
@@ -280,7 +282,7 @@ console.log(props.profile_pic);
                             @change="form.validate('company_description')"
                             rows="4"
                             placeholder="Tell candidates about your company mission and culture..."
-                            class="w-full px-3.5 py-2.5 bg-white border rounded-lg text-sm transition-colors focus:outline-none focus:ring-1 resize-y"
+                            class="w-full resize-y rounded-lg border bg-white px-3.5 py-2.5 text-sm transition-colors focus:ring-1 focus:outline-none"
                             :class="
                                 form.invalid('company_description')
                                     ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
@@ -302,7 +304,7 @@ console.log(props.profile_pic);
                         type="button"
                         @click="resetForm"
                         :disabled="form.processing"
-                        class="px-5 py-2.5 text-sm font-medium text-[#73716b] hover:text-[#1a1917] rounded-lg transition-colors focus:outline-none disabled:opacity-50"
+                        class="rounded-lg px-5 py-2.5 text-sm font-medium text-[#73716b] transition-colors hover:text-[#1a1917] focus:outline-none disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -310,11 +312,11 @@ console.log(props.profile_pic);
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium text-white bg-[#1a1917] hover:bg-[#2d2c28] rounded-lg transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1a1917] disabled:opacity-60"
+                        class="inline-flex items-center justify-center rounded-lg bg-[#1a1917] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#2d2c28] focus:ring-2 focus:ring-[#1a1917] focus:ring-offset-2 focus:outline-none disabled:opacity-60"
                     >
                         <svg
                             v-if="form.processing"
-                            class="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                            class="mr-2 -ml-1 h-4 w-4 animate-spin text-white"
                             fill="none"
                             viewBox="0 0 24 24"
                         >
@@ -334,8 +336,8 @@ console.log(props.profile_pic);
                         </svg>
                         <span>{{
                             form.processing
-                                ? "Saving Changes..."
-                                : "Save Changes"
+                                ? 'Saving Changes...'
+                                : 'Save Changes'
                         }}</span>
                     </button>
                 </div>

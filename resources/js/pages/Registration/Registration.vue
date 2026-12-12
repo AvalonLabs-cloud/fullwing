@@ -1,21 +1,21 @@
 <template>
     <Notification />
     <div
-        class="min-h-screen bg-[#fbfaf8] font-['Open_Sans',sans-serif] text-[#1a1917] flex flex-col justify-center items-center p-4 sm:p-6 antialiased selection:bg-neutral-900 selection:text-white"
+        class="flex min-h-screen flex-col items-center justify-center bg-[#fbfaf8] p-4 font-['Open_Sans',sans-serif] text-[#1a1917] antialiased selection:bg-neutral-900 selection:text-white sm:p-6"
     >
         <main
-            class="w-full max-w-[520px] bg-white border border-[#e4e2dd] rounded-2xl shadow-xl shadow-stone-200/50 p-6 sm:p-10 animate-slide-up"
+            class="w-full max-w-[520px] animate-slide-up rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-xl shadow-stone-200/50 sm:p-10"
         >
             <!-- Header -->
             <header class="mb-8">
                 <BrandLogo />
                 <h1
-                    class="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900"
+                    class="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl"
                 >
                     Create your account
                 </h1>
                 <p
-                    class="text-sm sm:text-base text-[#6b6963] mt-1.5 font-normal"
+                    class="mt-1.5 text-sm font-normal text-[#6b6963] sm:text-base"
                 >
                     Join Fullwing to access your workspace and team tools.
                 </p>
@@ -27,7 +27,7 @@
                 <div>
                     <label
                         for="fullName"
-                        class="block text-sm font-medium text-neutral-800 mb-1.5"
+                        class="mb-1.5 block text-sm font-medium text-neutral-800"
                         >Full name</label
                     >
                     <div class="relative">
@@ -39,7 +39,7 @@
                             name="fullName"
                             placeholder="Alex Morgan"
                             :class="[
-                                'w-full h-12 px-4 rounded-xl border bg-white text-sm sm:text-base placeholder-neutral-400 focus:outline-none transition-colors',
+                                'h-12 w-full rounded-xl border bg-white px-4 text-sm placeholder-neutral-400 transition-colors focus:outline-none sm:text-base',
                                 form.errors.fullName
                                     ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                                     : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]',
@@ -48,7 +48,7 @@
                     </div>
                     <p
                         v-if="form.invalid('fullName')"
-                        class="text-xs text-red-600 mt-1.5 font-medium"
+                        class="mt-1.5 text-xs font-medium text-red-600"
                     >
                         {{ form.errors.fullName }}
                     </p>
@@ -61,7 +61,7 @@
                 <div>
                     <label
                         for="phoneNumber"
-                        class="block text-sm font-medium text-neutral-800 mb-1.5"
+                        class="mb-1.5 block text-sm font-medium text-neutral-800"
                         >Phone number</label
                     >
                     <div class="flex gap-2">
@@ -71,7 +71,7 @@
                                 id="countryCode"
                                 v-model="countryCode"
                                 aria-label="Country Code"
-                                class="field-sizing-content h-12 pl-3 pr-8 rounded-xl border border-[#e4e2dd] bg-neutral-50/70 text-sm font-medium text-neutral-800 focus:outline-none focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917] appearance-none cursor-pointer transition-colors"
+                                class="field-sizing-content h-12 cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-neutral-50/70 pr-8 pl-3 text-sm font-medium text-neutral-800 transition-colors focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917] focus:outline-none"
                             >
                                 <option
                                     v-for="(value, index) in countryCodes"
@@ -114,7 +114,7 @@
                                 name="phoneNumber"
                                 placeholder="9132026039"
                                 :class="[
-                                    'w-full h-12 px-4 rounded-xl border bg-white text-sm sm:text-base placeholder-neutral-400 focus:outline-none transition-colors',
+                                    'h-12 w-full rounded-xl border bg-white px-4 text-sm placeholder-neutral-400 transition-colors focus:outline-none sm:text-base',
                                     form.errors.phoneNumber
                                         ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                                         : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]',
@@ -124,7 +124,7 @@
                     </div>
                     <p
                         v-if="form.invalid('phoneNumber')"
-                        class="text-xs text-red-600 mt-1.5 font-medium"
+                        class="mt-1.5 text-xs font-medium text-red-600"
                     >
                         {{ form.errors.phoneNumber }}
                     </p>
@@ -139,10 +139,10 @@
                         !registrationStore.isFormValid(registrationStore.form)
                     "
                     :class="[
-                        'w-full h-12 mt-2 text-sm sm:text-base font-semibold rounded-xl transition-all duration-150 active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm',
+                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] sm:text-base',
                         isSuccess
-                            ? 'bg-emerald-600 text-white cursor-default'
-                            : 'bg-neutral-900 hover:bg-black text-white disabled:opacity-80 disabled:cursor-not-allowed',
+                            ? 'cursor-default bg-emerald-600 text-white'
+                            : 'bg-neutral-900 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-80',
                     ]"
                 >
                     <svg v-if="isSuccess">Account Created!</svg>
@@ -150,7 +150,7 @@
 
                     <svg
                         v-else
-                        class="animate-spin h-4 w-4 text-white"
+                        class="h-4 w-4 animate-spin text-white"
                         fill="none"
                         viewBox="0 0 24 24"
                     >
@@ -174,12 +174,12 @@
             </form>
 
             <!-- Footer Switcher -->
-            <p class="text-center text-sm text-[#6b6963] mt-8">
+            <p class="mt-8 text-center text-sm text-[#6b6963]">
                 Already have an account?
                 <button
                     type="button"
                     @click="navigateToLogin"
-                    class="text-neutral-900 font-semibold hover:underline underline-offset-4 ml-1 focus:outline-none"
+                    class="ml-1 font-semibold text-neutral-900 underline-offset-4 hover:underline focus:outline-none"
                 >
                     Log in
                 </button>
@@ -189,21 +189,21 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from "vue";
-import { router } from "@inertiajs/vue3";
-import { useForm } from "laravel-precognition-vue";
-import { watch } from "vue";
-import BrandLogo from "@/components/BrandLogo.vue";
-import ContinueWithGoogle from "@/components/ContinueWithGoogle.vue";
-import EmailField from "@/components/EmailField.vue";
-import PasswordField from "@/components/PasswordField.vue";
-import RegistrationController from "@/actions/App/Http/Controllers/RegistrationController";
-import { pushNotificationErrors } from "@/composables/pushNotiVueNotifications";
-import Notification from "@/components/Notification.vue";
-import { useRegistrationStore } from "@/stores/registration";
-import LoginController from "@/actions/App/Http/Controllers/LoginController";
+import { ref } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { useForm } from 'laravel-precognition-vue';
+import { watch } from 'vue';
+import BrandLogo from '@/components/BrandLogo.vue';
+import ContinueWithGoogle from '@/components/ContinueWithGoogle.vue';
+import EmailField from '@/components/EmailField.vue';
+import PasswordField from '@/components/PasswordField.vue';
+import RegistrationController from '@/actions/App/Http/Controllers/RegistrationController';
+import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
+import Notification from '@/components/Notification.vue';
+import { useRegistrationStore } from '@/stores/registration';
+import LoginController from '@/actions/App/Http/Controllers/LoginController';
 
-const emit = defineEmits(["submit", "googleAuth", "navigateLogin"]);
+const emit = defineEmits(['submit', 'googleAuth', 'navigateLogin']);
 
 const registrationStore = useRegistrationStore();
 const pushNotificationErrorsComposable = pushNotificationErrors();
@@ -221,13 +221,9 @@ const isSuccess = ref(false);
 
 const countryCode = ref(registrationStore.form.countryCode);
 
-const form = useForm(
-    "post",
-    RegistrationController.register.url(),
-    {
-        ...registrationStore.form,
-    },
-);
+const form = useForm('post', RegistrationController.register.url(), {
+    ...registrationStore.form,
+});
 
 form.setValidationTimeout(400);
 
@@ -255,20 +251,20 @@ const handleSubmit = async () => {
         form.submit({
             onSuccess: () => {
                 router.visit(RegistrationController.selectRole.url(), {
-                    method: "get",
+                    method: 'get',
                     preserveState: true,
                 });
             },
             onNotFound: () => {
                 pushNotificationErrorsComposable.push({
-                    message: "Something went wrong try again later.",
+                    message: 'Something went wrong try again later.',
                 });
             },
         });
     } catch (error: any) {
         if (error.response?.status !== 404) {
             pushNotificationErrorsComposable.push({
-                  message: "Something went wrong try again later.",
+                message: 'Something went wrong try again later.',
             });
         }
     }
@@ -276,7 +272,7 @@ const handleSubmit = async () => {
 
 const navigateToLogin = () => {
     router.visit(LoginController.showLoginForm.url(), {
-        method: "get",
+        method: 'get',
         preserveState: true,
     });
 };

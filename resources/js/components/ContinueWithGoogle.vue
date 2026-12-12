@@ -1,8 +1,8 @@
 <template>
-    <div class="relative py-2 flex items-center justify-center">
+    <div class="relative flex items-center justify-center py-2">
         <div class="w-full border-t border-[#e4e2dd]"></div>
         <span
-            class="absolute bg-white px-3 text-xs text-[#6b6963] uppercase tracking-wider font-medium"
+            class="absolute bg-white px-3 text-xs font-medium tracking-wider text-[#6b6963] uppercase"
             >or continue with</span
         >
     </div>
@@ -11,9 +11,9 @@
     <button
         type="button"
         @click="continueWithGoogle"
-        class="w-full h-12 bg-white hover:bg-neutral-50 border border-[#e4e2dd] text-neutral-800 text-sm font-medium rounded-xl transition-colors duration-150 flex items-center justify-center gap-3 shadow-xs"
+        class="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#e4e2dd] bg-white text-sm font-medium text-neutral-800 shadow-xs transition-colors duration-150 hover:bg-neutral-50"
     >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24">
             <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.14z"
@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import GoogleAuthController from "@/actions/App/Http/Controllers/GoogleAuthController";
+import GoogleAuthController from '@/actions/App/Http/Controllers/GoogleAuthController';
 const continueWithGoogle = () => {
     window.location.href = GoogleAuthController.redirect.url();
 };

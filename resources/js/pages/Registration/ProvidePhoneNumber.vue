@@ -1,14 +1,14 @@
 <template>
     <div
-        class="min-h-screen bg-[#fbfaf8] font-['Open_Sans',sans-serif] text-[#1a1917] flex flex-col justify-center items-center p-4 sm:p-6 antialiased selection:bg-neutral-900 selection:text-white"
+        class="flex min-h-screen flex-col items-center justify-center bg-[#fbfaf8] p-4 font-['Open_Sans',sans-serif] text-[#1a1917] antialiased selection:bg-neutral-900 selection:text-white sm:p-6"
     >
         <!-- Verification Card Container -->
         <main
-            class="w-full max-w-[520px] bg-white border border-[#e4e2dd] rounded-2xl shadow-xl shadow-stone-200/50 p-6 sm:p-10 animate-slide-up"
+            class="w-full max-w-[520px] animate-slide-up rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-xl shadow-stone-200/50 sm:p-10"
         >
             <!-- Brand & Header -->
             <header class="mb-8">
-               <BrandLogo/>
+                <BrandLogo />
             </header>
 
             <!-- Verification Form -->
@@ -19,7 +19,7 @@
                         <div>
                             <label
                                 for="phoneNumber"
-                                class="block text-sm font-medium text-neutral-800 mb-1.5"
+                                class="mb-1.5 block text-sm font-medium text-neutral-800"
                                 >Phone number</label
                             >
                             <div class="flex gap-2">
@@ -29,7 +29,7 @@
                                         id="countryCode"
                                         v-model="form.countryCode"
                                         aria-label="Country Code"
-                                        class="field-sizing-content h-12 pl-3 pr-8 rounded-xl border border-[#e4e2dd] bg-neutral-50/70 text-sm font-medium text-neutral-800 focus:outline-none focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917] appearance-none cursor-pointer transition-colors"
+                                        class="field-sizing-content h-12 cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-neutral-50/70 pr-8 pl-3 text-sm font-medium text-neutral-800 transition-colors focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917] focus:outline-none"
                                     >
                                         <option
                                             v-for="(
@@ -76,7 +76,7 @@
                                         name="phoneNumber"
                                         placeholder="9132026039"
                                         :class="[
-                                            'w-full h-12 px-4 rounded-xl border bg-white text-sm sm:text-base placeholder-neutral-400 focus:outline-none transition-colors',
+                                            'h-12 w-full rounded-xl border bg-white px-4 text-sm placeholder-neutral-400 transition-colors focus:outline-none sm:text-base',
                                             form.errors.phoneNumber
                                                 ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]',
@@ -86,7 +86,7 @@
                             </div>
                             <p
                                 v-if="form.invalid('phoneNumber')"
-                                class="text-xs text-red-600 mt-1.5 font-medium"
+                                class="mt-1.5 text-xs font-medium text-red-600"
                             >
                                 {{ form.errors.phoneNumber }}
                             </p>
@@ -99,17 +99,17 @@
                     type="submit"
                     :disabled="form.invalid('phoneNumber')"
                     :class="[
-                        'w-full h-12 text-sm sm:text-base font-semibold rounded-xl transition-all duration-150 active:scale-[0.99] flex items-center justify-center gap-2 shadow-sm',
+                        'flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] sm:text-base',
                         isSuccess
-                            ? 'bg-emerald-600 text-white cursor-default'
-                            : 'bg-neutral-900 hover:bg-black text-white disabled:opacity-85 disabled:cursor-not-allowed',
+                            ? 'cursor-default bg-emerald-600 text-white'
+                            : 'bg-neutral-900 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-85',
                     ]"
                 >
                     <span v-if="!isSubmitting">Continue</span>
 
                     <svg
                         v-else
-                        class="animate-spin h-4 w-4 text-white"
+                        class="h-4 w-4 animate-spin text-white"
                         fill="none"
                         viewBox="0 0 24 24"
                     >
@@ -134,12 +134,12 @@
 </template>
 
 <script setup lang="ts">
-import { useForm } from "laravel-precognition-vue";
+import { useForm } from 'laravel-precognition-vue';
 import BrandLogo from '@/components/BrandLogo.vue';
-import { ref } from "vue";
-import { router } from "@inertiajs/vue3";
-import RegistrationController from "@/actions/App/Http/Controllers/RegistrationController";
-import { useRegistrationStore } from "@/stores/registration";
+import { ref } from 'vue';
+import { router } from '@inertiajs/vue3';
+import RegistrationController from '@/actions/App/Http/Controllers/RegistrationController';
+import { useRegistrationStore } from '@/stores/registration';
 const registrationStore = useRegistrationStore();
 
 defineProps({
@@ -151,16 +151,12 @@ defineProps({
 
 const isSubmitting = ref(false);
 const isSuccess = ref(false);
-import { watch } from "vue";
+import { watch } from 'vue';
 
-const form = useForm(
-    "post",
-    RegistrationController.storePhoneNumber.url(),
-    {
-        countryCode: registrationStore.form.countryCode,
-        phoneNumber: registrationStore.form.phoneNumber,
-    },
-);
+const form = useForm('post', RegistrationController.storePhoneNumber.url(), {
+    countryCode: registrationStore.form.countryCode,
+    phoneNumber: registrationStore.form.phoneNumber,
+});
 
 form.setValidationTimeout(400);
 
@@ -179,7 +175,7 @@ const handleSubmit = () =>
         onSuccess: () => {
             isSubmitting.value = false;
             router.visit(RegistrationController.selectRole.url(), {
-                method: "get",
+                method: 'get',
                 preserveState: true,
             });
         },

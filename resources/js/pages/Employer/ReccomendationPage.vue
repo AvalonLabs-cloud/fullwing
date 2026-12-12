@@ -1,17 +1,19 @@
 <template>
     <EmployerDashBoardLayout :type="props.type" :user="props.user">
-        <CompanyCandidateReccomendation :candidates="props.candidates" :filterList="props.filterList"  />
+        <CompanyCandidateReccomendation
+            :candidates="props.candidates"
+            :filterList="props.filterList"
+        />
     </EmployerDashBoardLayout>
 </template>
 <script setup lang="ts">
-import CompanyCandidateReccomendation from "@/components/CompanyCandidateReccomendation.vue";
-import EmployerDashBoardLayout from "@/components/EmpoyerDashBoardLayout/EmployerDashBoardLayout.vue";
-import JobSeekerReccomedationPageComponent from "@/components/JobSeekerReccomedationPageComponent.vue";
-
+import CompanyCandidateReccomendation from '@/components/CompanyCandidateReccomendation.vue';
+import EmployerDashBoardLayout from '@/components/EmpoyerDashBoardLayout/EmployerDashBoardLayout.vue';
+import JobSeekerReccomedationPageComponent from '@/components/JobSeekerReccomedationPageComponent.vue';
 
 interface Props {
     candidates?: any;
-    type: 'employer' | 'job_seeker'
+    type: 'employer' | 'job_seeker';
     user: any;
     filterList?: any;
 }

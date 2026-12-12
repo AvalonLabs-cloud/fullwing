@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
-import { reactive } from "vue";
+import { defineStore } from 'pinia';
+import { reactive } from 'vue';
 
 interface RegistrationForm {
     fullName: string;
@@ -10,30 +10,30 @@ interface RegistrationForm {
 }
 
 export const useRegistrationStore = defineStore(
-    "registration",
+    'registration',
     () => {
         const form = reactive<RegistrationForm>({
-            fullName: "",
-            email: "",
-            countryCode: "+234",
-            phoneNumber: "",
-            password: "",
+            fullName: '',
+            email: '',
+            countryCode: '+234',
+            phoneNumber: '',
+            password: '',
         });
 
         function resetForm() {
             Object.assign(form, {
-                fullName: "",
-                email: "",
-                countryCode: "+234",
-                phoneNumber: "",
-                password: "",
+                fullName: '',
+                email: '',
+                countryCode: '+234',
+                phoneNumber: '',
+                password: '',
             });
         }
 
         function isFormValid(form: Record<string, any>): boolean {
             return Object.values(form).every((value) => {
-                return typeof value === "string"
-                    ? value.trim() !== ""
+                return typeof value === 'string'
+                    ? value.trim() !== ''
                     : !!value;
             });
         }

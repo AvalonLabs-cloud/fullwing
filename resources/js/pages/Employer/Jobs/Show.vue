@@ -1,8 +1,12 @@
 <template>
     <EmployerDashBoardLayout :type="props.type" :user="props.user">
-        <PositionShow :job="job" :type="type" :applicants="applicants" @delete-job="deleteJob" />
+        <PositionShow
+            :job="job"
+            :type="type"
+            :applicants="applicants"
+            @delete-job="deleteJob"
+        />
     </EmployerDashBoardLayout>
-
 </template>
 
 <script setup lang="ts">
@@ -16,11 +20,11 @@ interface Prop {
     type: 'employer' | 'job_seeker';
     user: any;
 }
-const props = defineProps<Prop>()
+const props = defineProps<Prop>();
 
 const deleteJob = (id: any) => {
-    router.delete(PositionController.destroy.url(Number(id)))
-}
+    router.delete(PositionController.destroy.url(Number(id)));
+};
 </script>
 
 <style scoped>
