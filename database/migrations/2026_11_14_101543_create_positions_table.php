@@ -52,6 +52,8 @@ return new class extends Migration
 
             $table->string('salary_currency', 3)->default('NGN');
 
+            $table->string('status')->default('published');
+
             $table->timestamp('published_at')->nullable();
 
             $table->timestamps();
