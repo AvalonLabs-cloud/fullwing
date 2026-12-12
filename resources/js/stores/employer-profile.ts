@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref, reactive, computed } from 'vue';
+import { ref } from 'vue';
 import { useForm } from 'laravel-precognition-vue';
 import RegistrationController from '@/actions/App/Http/Controllers/RegistrationController';
 import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
@@ -16,10 +16,6 @@ export const useProfileWizardStore = defineStore(
 
         // --- Persisted State ---
         const currentStep = ref(1);
-        const stepValidationFields = [
-            ['companyName', 'companyPhoto', 'companyLocation'],
-            ['companyDescription', 'companyWebsite'],
-        ];
         const formData = useForm(
             'post',
             RegistrationController.storeCreateCompanyProfile.url(),
@@ -71,31 +67,6 @@ export const useProfileWizardStore = defineStore(
             // }
             return true;
         }
-        function validateStep2() {
-            // Trigger validation for the specific fields
-            formData.validate('companyDescription');
-            formData.validate('companyWebsite');
-
-            // Check if any of these fields have errors
-            const step1Fields = [
-                'companyName',
-                'companyLocation',
-                'companyPhoto',
-            ];
-            const hasErrors = step1Fields.some((field: any) =>
-                formData.invalid(field),
-            );
-
-            if (hasErrors) {
-                for (const [field, errors] of Object.entries(formData.errors)) {
-                    pushNotificationErrorsComposable.push(errors);
-                }
-
-                return false;
-            }
-            return true;
-        }
-
         // --- Navigation Actions ---
         function goToStep(targetStep: number): boolean {
             if (targetStep === currentStep.value) return true;
@@ -148,7 +119,7 @@ export const useProfileWizardStore = defineStore(
             //         pushNotificationErrorsComposable.push(errors);
             //     }
             // }
-            formData.submit({
+            void formData.submit({
                 onSuccess: () => {
                     router.visit(
                         RegistrationController.redirectToEmployerDashboard.url(),

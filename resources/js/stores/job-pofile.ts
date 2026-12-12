@@ -91,7 +91,9 @@ export const useProfileWizardStore = defineStore(
             if (!fields || fields.length === 0) return true;
 
             await Promise.allSettled(
-                fields.map((field: any) => formData.validate(field)),
+                fields.map((field: any) =>
+                    Promise.resolve(formData.validate(field)),
+                ),
             );
 
             const hasErrors = fields.some((field: any) =>
