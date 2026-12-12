@@ -5,6 +5,11 @@ import RegistrationController from '@/actions/App/Http/Controllers/RegistrationC
 import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
 import { router } from '@inertiajs/vue3';
 
+const STEP_FIELDS: Record<number, string[]> = {
+    1: ['companyName', 'companyPhoto', 'companyLocation'],
+    2: ['companyDescription', 'companyWebsite'],
+};
+
 export const useProfileWizardStore = defineStore(
     'employerProfileWizard',
     () => {
@@ -20,7 +25,7 @@ export const useProfileWizardStore = defineStore(
             'post',
             RegistrationController.storeCreateCompanyProfile.url(),
             {
-                companyName: 'helllo',
+                companyName: '',
                 companyPhoto: '',
                 companyLocation: '',
                 companyDescription: '',
@@ -42,38 +47,79 @@ export const useProfileWizardStore = defineStore(
             formData.companyPhoto = '';
         }
 
-        function validateStep1() {
-            // Trigger validation for the specific fields
-            // formData.validate("companyName");
-            // formData.validate("companyPhoto");
-            // formData.validate("companyLocation");
+        formData.setValidationTimeout(300);
 
-            // Check if any of these fields have errors
-            // const step1Fields = [
-            //     "companyName",
-            //     "companyLocation",
-            //     "companyPhoto",
-            // ];
-            // const hasErrors = step1Fields.some((field: any) =>
-            //     formData.invalid(field),
-            // );
+        // --- Validation ---
+        // Ask the server to validate only these fields and wait for the answer.
+        // (`formData.validate(field)` returns immediately and skips fields that
+        // still hold their initial value, so it cannot be awaited.)
+        function validateFields(fields: string[]): Promise<boolean> {
+            return new Promise((resolve) => {
+                let settled = false;
+                let failed = false;
 
-            // if (hasErrors) {
-            //     for (const [field, errors] of Object.entries(formData.errors)) {
-            //         pushNotificationErrorsComposable.push(errors);
-            //     }
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(safety);
+                    resolve(!failed && !hasErrorsFor(fields));
+                };
+                const safety = setTimeout(() => {
+                    failed = true;
+                    finish();
+                }, 8000);
 
-            //     return false;
-            // }
+                formData.validate({
+                    only: fields,
+                    onValidationError: () => {
+                        failed = true;
+                    },
+                    onFinish: finish,
+                });
+            });
+        }
+
+        function errorsFor(fields: string[]) {
+            return Object.fromEntries(
+                Object.entries(formData.errors).filter(([key]) =>
+                    fields.includes(key.split('.')[0]),
+                ),
+            );
+        }
+
+        function hasErrorsFor(fields: string[]) {
+            return Object.keys(errorsFor(fields)).length > 0;
+        }
+
+        async function validateStep(step: number): Promise<boolean> {
+            const fields = STEP_FIELDS[step];
+            if (!fields || fields.length === 0) return true;
+
+            const isValid = await validateFields(fields);
+            if (!isValid) {
+                const errors = errorsFor(fields);
+                pushNotificationErrorsComposable.push(
+                    Object.keys(errors).length
+                        ? errors
+                        : {
+                              message:
+                                  'Could not validate this step. Please try again.',
+                          },
+                );
+                return false;
+            }
+
             return true;
         }
+
         // --- Navigation Actions ---
-        function goToStep(targetStep: number): boolean {
+        async function goToStep(targetStep: number): Promise<boolean> {
             if (targetStep === currentStep.value) return true;
 
             if (targetStep > currentStep.value) {
-                if (currentStep.value === 1 && !validateStep1()) return false;
-                // if (currentStep.value === 2 && !validateStep2()) return false;
+                for (let step = currentStep.value; step < targetStep; step++) {
+                    if (!(await validateStep(step))) return false;
+                }
                 transitionName.value = 'slide-left';
             } else {
                 transitionName.value = 'slide-right';
@@ -83,59 +129,61 @@ export const useProfileWizardStore = defineStore(
             return true;
         }
 
-        function nextStep(): boolean {
+        function nextStep(): Promise<boolean> {
             if (currentStep.value < totalSteps) {
                 return goToStep(currentStep.value + 1);
             }
-            return false;
+            return Promise.resolve(false);
         }
 
-        function prevStep(): boolean {
+        function prevStep(): Promise<boolean> {
             if (currentStep.value > 1) {
                 return goToStep(currentStep.value - 1);
             }
-            return false;
+            return Promise.resolve(false);
         }
 
         async function submitSetup() {
-            // formData.validate("companyName");
-            // formData.validate("companyPhoto");
-            // formData.validate("companyLocation");
-            // formData.validate("companyDescription");
-            // formData.validate("companyWebsite");
-            // const stepsToValidate = [
-            //     "companyName",
-            //     "companyLocation",
-            //     "companyPhoto",
-            //     "companyDescription",
-            //     "companyWebsite",
-            // ];
-            // const hasErrors = stepsToValidate.some((field: any) =>
-            //     formData.invalid(field),
-            // );
+            if (isSubmitting.value) return;
+            isSubmitting.value = true;
 
-            // if (hasErrors) {
-            //     for (const [field, errors] of Object.entries(formData.errors)) {
-            //         pushNotificationErrorsComposable.push(errors);
-            //     }
-            // }
-            void formData.submit({
-                onSuccess: () => {
-                    router.visit(
-                        RegistrationController.redirectToEmployerDashboard.url(),
-                        {
-                            method: 'get',
-                            preserveState: true,
-                        },
-                    );
-                },
+            try {
+                // Validate every step before submitting; jump back to the
+                // first step that has errors.
+                for (let step = 1; step <= totalSteps; step++) {
+                    if (!(await validateStep(step))) {
+                        transitionName.value = 'slide-right';
+                        currentStep.value = step;
+                        return;
+                    }
+                }
 
-                onNotFound: () => {
-                    pushNotificationErrorsComposable.push({
-                        message: 'Something went wrong try again later.',
-                    });
-                },
-            });
+                await formData.submit({
+                    onSuccess: () => {
+                        router.visit(
+                            RegistrationController.redirectToEmployerDashboard.url(),
+                            {
+                                method: 'get',
+                                preserveState: true,
+                            },
+                        );
+                    },
+                    onValidationError: (response) => {
+                        pushNotificationErrorsComposable.push(
+                            (response.data as any)?.errors ?? {
+                                message: 'Please check the form and try again.',
+                            },
+                        );
+                    },
+                    onNotFound: () => {
+                        pushNotificationErrorsComposable.push({
+                            message: 'Something went wrong try again later.',
+                        });
+                    },
+                });
+            } finally {
+                isSubmitting.value = false;
+            }
         }
 
         function clearSavedProgress() {
@@ -143,6 +191,7 @@ export const useProfileWizardStore = defineStore(
             transitionName.value = 'slide-left';
             formData.companyName = '';
             formData.companyLocation = '';
+            formData.companyDescription = '';
             formData.companyPhoto = '';
             formData.companyWebsite = '';
             localStorage.removeItem('employerProfileWizard');
@@ -156,6 +205,7 @@ export const useProfileWizardStore = defineStore(
             formData,
             setPhoto,
             removePhoto,
+            validateStep,
             goToStep,
             nextStep,
             prevStep,
