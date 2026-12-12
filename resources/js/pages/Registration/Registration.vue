@@ -139,10 +139,7 @@
                         !registrationStore.isFormValid(registrationStore.form)
                     "
                     :class="[
-                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] sm:text-base',
-                        isSuccess
-                            ? 'cursor-default bg-emerald-600 text-white'
-                            : 'bg-neutral-900 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-80',
+                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] sm:text-base bg-neutral-900 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-80',
                     ]"
                 >
                     <svg v-if="isSuccess">Account Created!</svg>
