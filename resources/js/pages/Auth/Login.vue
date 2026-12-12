@@ -132,10 +132,31 @@ const redirectLoginRoute = (role: string) =>
         ? RegistrationController.redirectToJobSeekerDashboard.url()
         : RegistrationController.redirectToEmployerDashboard.url();
 
+const notifyFormError = (error: any, fallbackMessage: string) => {
+    const status = error?.response?.status;
+
+    if (status === 422) {
+        const errors = error.response.data?.errors ?? form.errors;
+        pushNotificationErrorsComposable.push(
+            Object.keys(errors ?? {}).length
+                ? errors
+                : { message: error.response.data?.message ?? fallbackMessage },
+        );
+        return;
+    }
+
+    if (status === 404) return; // handled by onNotFound
+
+    pushNotificationErrorsComposable.push({ message: fallbackMessage });
+};
+
 const handleSubmit = async () => {
+    isSubmitting.value = true;
+
     try {
         await form.submit({
             onSuccess: (response) => {
+                isSuccess.value = true;
                 router.visit(redirectLoginRoute(response.data.role), {
                     method: 'get',
                     preserveState: true,
@@ -143,16 +164,14 @@ const handleSubmit = async () => {
             },
             onNotFound: () => {
                 pushNotificationErrorsComposable.push({
-                    message: 'User not found. Please check your credentials.',
+                    message: 'Invalid email or password.',
                 });
             },
         });
     } catch (error: any) {
-        if (error.response?.status !== 404) {
-            pushNotificationErrorsComposable.push({
-                message: 'User not found. Please check your credentials.',
-            });
-        }
+        notifyFormError(error, 'Something went wrong. Please try again later.');
+    } finally {
+        isSubmitting.value = false;
     }
 };
 
