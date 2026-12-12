@@ -246,10 +246,31 @@ watch(
     },
 );
 
+const notifyFormError = (error: any, fallbackMessage: string) => {
+    const status = error?.response?.status;
+
+    if (status === 422) {
+        const errors = error.response.data?.errors ?? form.errors;
+        pushNotificationErrorsComposable.push(
+            Object.keys(errors ?? {}).length
+                ? errors
+                : { message: error.response.data?.message ?? fallbackMessage },
+        );
+        return;
+    }
+
+    if (status === 404) return; // handled by onNotFound
+
+    pushNotificationErrorsComposable.push({ message: fallbackMessage });
+};
+
 const handleSubmit = async () => {
+    isSubmitting.value = true;
+
     try {
-        form.submit({
+        await form.submit({
             onSuccess: () => {
+                isSuccess.value = true;
                 router.visit(RegistrationController.selectRole.url(), {
                     method: 'get',
                     preserveState: true,
@@ -262,11 +283,9 @@ const handleSubmit = async () => {
             },
         });
     } catch (error: any) {
-        if (error.response?.status !== 404) {
-            pushNotificationErrorsComposable.push({
-                message: 'Something went wrong try again later.',
-            });
-        }
+        notifyFormError(error, 'Something went wrong. Please try again later.');
+    } finally {
+        isSubmitting.value = false;
     }
 };
 
