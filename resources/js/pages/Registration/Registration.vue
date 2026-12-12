@@ -139,7 +139,7 @@
                         !registrationStore.isFormValid(registrationStore.form)
                     "
                     :class="[
-                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] sm:text-base bg-neutral-900 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-80',
+                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-neutral-900 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-black active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-80 sm:text-base',
                     ]"
                 >
                     <svg v-if="isSuccess">Account Created!</svg>
@@ -187,7 +187,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import { useForm } from 'laravel-precognition-vue';
 import { watch } from 'vue';
 import BrandLogo from '@/components/BrandLogo.vue';
@@ -204,6 +204,7 @@ const emit = defineEmits(['submit', 'googleAuth', 'navigateLogin']);
 
 const registrationStore = useRegistrationStore();
 const pushNotificationErrorsComposable = pushNotificationErrors();
+const page = usePage();
 
 defineProps({
     countryCodes: {
@@ -243,26 +244,31 @@ watch(
     },
 );
 
-const notifyFormError = (error: any, fallbackMessage: string) => {
-    const status = error?.response?.status;
+const hasErrors = (errors?: object | null) =>
+    Object.keys(errors ?? {}).length > 0;
 
-    if (status === 422) {
-        const errors = error.response.data?.errors ?? form.errors;
+// Runs after every submit: if the Inertia errors object or the precognition
+// form errors are not empty, show the precognition errors as notifications.
+const notifySubmitErrors = (validationResponse?: any) => {
+    const inertiaErrors = page.props.errors;
+    const precognitionErrors = hasErrors(form.errors)
+        ? form.errors
+        : (validationResponse?.errors ?? null);
+
+    if (hasErrors(inertiaErrors) || hasErrors(precognitionErrors)) {
         pushNotificationErrorsComposable.push(
-            Object.keys(errors ?? {}).length
-                ? errors
-                : { message: error.response.data?.message ?? fallbackMessage },
+            hasErrors(precognitionErrors) ? precognitionErrors : inertiaErrors,
         );
-        return;
+        return true;
     }
 
-    if (status === 404) return; // handled by onNotFound
-
-    pushNotificationErrorsComposable.push({ message: fallbackMessage });
+    return false;
 };
 
 const handleSubmit = async () => {
     isSubmitting.value = true;
+    let validationResponse: any = null;
+    const fallbackMessage = 'Something went wrong. Please try again later.';
 
     try {
         await form.submit({
@@ -280,9 +286,24 @@ const handleSubmit = async () => {
             },
         });
     } catch (error: any) {
-        notifyFormError(error, 'Something went wrong. Please try again later.');
+        const status = error?.response?.status;
+
+        if (status === 422) {
+            validationResponse = error.response.data ?? {};
+        } else if (status !== 404) {
+            // 404 is handled by onNotFound above
+            pushNotificationErrorsComposable.push({ message: fallbackMessage });
+        }
     } finally {
         isSubmitting.value = false;
+
+        const shown = notifySubmitErrors(validationResponse);
+
+        if (validationResponse && !shown) {
+            pushNotificationErrorsComposable.push({
+                message: validationResponse.message ?? fallbackMessage,
+            });
+        }
     }
 };
 
