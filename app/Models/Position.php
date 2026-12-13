@@ -15,7 +15,6 @@ class Position extends Model
         'employer_id',
         'category',
         'title',
-        'slug',
         'description',
         'requirements',
         'responsibilities',
