@@ -38,14 +38,6 @@ class Position extends Model
         ];
     }
 
-    protected static function booted(): void
-    {
-        static::creating(function (Position $job) {
-            if (empty($job->slug)) {
-                $job->slug = Str::slug($job->title).'-'.Str::lower(Str::random(6));
-            }
-        });
-    }
 
     public function employer(): BelongsTo
     {
