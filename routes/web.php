@@ -16,7 +16,7 @@ use App\Http\Middleware\RoleSelectionPhase;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+Route::redirect('/', '/job-seeker-dashboard')->middleware('guest');
 
 Route::get('/register', [RegistrationController::class, 'showRegistrationForm'])
     ->name('register');
