@@ -187,17 +187,17 @@ class PositionController extends Controller
         ]);
     }
 
-    // #[MiddlewareAttribute('is_employer')]
-    // public function store(StorePositionRequest $request)
-    // {
-    //     $validated = $request->validated();
-    //     $validated['employer_id'] = $request->user()->id;
-    //     $job = Position::create($validated);
+    #[MiddlewareAttribute('is_employer')]
+    public function store(StorePositionRequest $request)
+    {
+        $validated = $request->validated();
+        $validated['employer_id'] = $request->user()->id;
+        $job = Position::create($validated);
 
-    //     return response()->json([
-    //         'success' => 'job created successfully',
-    //     ]);
-    // }
+        return response()->json([
+            'success' => 'job created successfully',
+        ]);
+    }
 
     #[MiddlewareAttribute('is_employer')]
     public function show(Request $request, Position $position): Response
