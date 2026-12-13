@@ -192,9 +192,6 @@ class PositionController extends Controller
     {
         $validated = $request->validated();
         $validated['employer_id'] = $request->user()->id;
-        $validated['slug'] = Str::slug($validated['title'])
-            .'-'.Str::lower(Str::random(6));
-
         $job = Position::create($validated);
 
         return response()->json([
