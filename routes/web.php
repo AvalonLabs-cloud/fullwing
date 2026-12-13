@@ -16,7 +16,7 @@ use App\Http\Middleware\RoleSelectionPhase;
 use Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::redirect('/', '/login');
 
 Route::get('/register', [RegistrationController::class, 'showRegistrationForm'])
     ->name('register');
