@@ -280,8 +280,9 @@ const handleSubmit = async () => {
                 });
             },
             onNotFound: (response) => {
+                console.log(response)
                 pushNotificationErrorsComposable.push({
-                    message: response ?? "something went wrong try again later",
+                    message: response.data ?? "something went wrong try again later",
                 });
             },
         });
