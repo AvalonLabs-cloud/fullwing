@@ -15,12 +15,8 @@ class JobSeekerRegistrationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'photo' => [
-                'sometimes',
-            'image',
-                'nullable',
-                'max:8192',
-            ],
+        'photo' => ['sometimes', 'nullable', 'file', 'mimes:jpg,jpeg,png,webp,heic', 'max:8192'],
+
 
             'location' => [
                 'sometimes',
