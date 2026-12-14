@@ -46,7 +46,6 @@ class JobSeekerRegistrationRequest extends FormRequest
 
             'industry' => [
                 'required',
-                'nullable',
                 'string',
                 Rule::in(config('supportedJobCategories')),
             ],
