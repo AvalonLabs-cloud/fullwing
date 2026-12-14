@@ -18,7 +18,7 @@ class JobSeekerRegistrationRequest extends FormRequest
             'photo' => [
                 'sometimes',
                 'nullable',
-                // 'image',
+                'image',
                 // 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
             ],
