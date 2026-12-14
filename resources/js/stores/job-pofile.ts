@@ -179,6 +179,7 @@ export const useProfileWizardStore = defineStore(
         }
 
         async function submitSetup() {
+            console.log(formData)
             if (isSubmitting.value) return;
             isSubmitting.value = true;
 
