@@ -157,7 +157,7 @@ class RegistrationController extends Controller
         $user->save();
 
         return response([
-            'status' => 'succeeded',
+            'success' => 'Account Created Successfully',
         ], 200);
     }
 
@@ -202,7 +202,7 @@ class RegistrationController extends Controller
         $user->save();
 
         return response([
-            'message' => 'Company profile created successfully.',
+            'success' => 'Account Created Successfully.',
         ], 200);
     }
 
