@@ -279,9 +279,9 @@ const handleSubmit = async () => {
                     preserveState: true,
                 });
             },
-            onNotFound: () => {
+            onNotFound: (response) => {
                 pushNotificationErrorsComposable.push({
-                    message: 'Something went wrong try again later.',
+                    message: response ?? "something went wrong try again later",
                 });
             },
         });
