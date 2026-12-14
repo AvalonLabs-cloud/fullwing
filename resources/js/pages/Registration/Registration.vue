@@ -297,6 +297,7 @@ const handleSubmit = async () => {
             },
             onValidationError: (response) => {
                 // Catches 422 validation errors during the Precognition check
+                console.log('validation error')
                 validationResponse = response?.data ?? {};
                 pushNotificationErrorsComposable.push({
                     message: response?.data?.message || 'Validation error occurred.',
