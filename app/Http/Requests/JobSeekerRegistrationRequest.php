@@ -76,7 +76,7 @@ class JobSeekerRegistrationRequest extends FormRequest
         return [
             'photo.image' => 'The uploaded file must be an image.',
             'photo.mimes' => 'The photo must be a JPG, JPEG, PNG, or WEBP image.',
-            'photo.max' => 'The photo size must not exceed 2MB.',
+            'photo.max' => 'The photo size must not exceed 8MB.',
 
             'location.max' => 'The location may not exceed 255 characters.',
             'bio.max' => 'The bio may not exceed 1,000 characters.',
