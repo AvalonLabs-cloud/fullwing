@@ -138,11 +138,10 @@
                         form.hasErrors ||
                         !registrationStore.isFormValid(registrationStore.form)
                     "
-                    :class="[
-                        'mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-neutral-900 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-black active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-80 sm:text-base',
-                    ]"
+              
+                      class ='mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-neutral-900 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-black active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-80 sm:text-base',
+                    
                 >
-                    <svg v-if="isSuccess">Account Created!</svg>
                     <span v-if="!form.processing">Create account</span>
 
                     <svg
