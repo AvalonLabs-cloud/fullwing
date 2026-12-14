@@ -279,10 +279,10 @@ const handleSubmit = async () => {
                     preserveState: true,
                 });
             },
-            onNotFound: (response) => {
-                console.log(response)
+          onValidationError: (response) => {
+              console.log(response)
                 pushNotificationErrorsComposable.push({
-                    message: response.data ?? "something went wrong try again later",
+                    message: response.data.message || "Validation error occurred.",
                 });
             },
         });
