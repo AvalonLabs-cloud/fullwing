@@ -18,7 +18,7 @@ class JobSeekerRegistrationRequest extends FormRequest
             'photo' => [
                 'sometimes',
                 'nullable',
-                'max:2048',
+                'max:8192',
             ],
 
             'location' => [
