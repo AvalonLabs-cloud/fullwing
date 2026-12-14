@@ -48,6 +48,7 @@ class RegisterFormRequest extends FormRequest
                 'required',
                 'string',
                 'regex:/^[1-9][0-9]{6,14}$/',
+            'unique:users,phone_number',
             ],
         ];
     }
@@ -68,6 +69,7 @@ class RegisterFormRequest extends FormRequest
 
             'phoneNumber.required' => 'Your phone number is required.',
             'phoneNumber.regex' => 'Enter a valid phone number without the leading zero. Use 7–15 digits.',
+            'phoneNumber.unique' => 'An account with this phone number already exists.',
         ];
     }
 }
