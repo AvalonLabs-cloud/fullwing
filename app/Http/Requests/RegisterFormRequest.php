@@ -56,10 +56,6 @@ class RegisterFormRequest extends FormRequest
                 'required',
                 'string',
                 'regex:/^[1-9][0-9]{6,14}$/',
-                // Check uniqueness in the DB using the combined 'full_phone' value
-                Rule::unique('users', 'phone_number')->where(function ($query) {
-                    return $query->where('phone_number', $this->full_phone);
-                }),
             ],
         ];
     }
@@ -77,7 +73,6 @@ class RegisterFormRequest extends FormRequest
             'phoneNumber.required' => 'Your phone number is required.',
             'phoneNumber.string'   => 'Enter a valid phone number.',
             'phoneNumber.regex'    => 'Enter a valid phone number without the leading zero. Use 7–15 digits.',
-            'phoneNumber.unique'   => 'An account with this phone number already exists.',
         ];
     }
 }
