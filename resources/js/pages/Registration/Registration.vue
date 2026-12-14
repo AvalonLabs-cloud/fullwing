@@ -271,18 +271,36 @@ const handleSubmit = async () => {
     const fallbackMessage = 'Something went wrong. Please try again later.';
 
     try {
-        await form.submit({
-            onSuccess: () => {
-                isSuccess.value = true;
-                router.visit(RegistrationController.selectRole.url(), {
-                    method: 'get',
-                    preserveState: true,
+        // Step 1: Validate all fields via Precognition first
+        await form.validate({
+            onSuccess: async () => {
+                // Step 2: Validation passed — proceed with actual submission
+                await form.submit({
+                    onSuccess: () => {
+                        isSuccess.value = true;
+                        router.visit(RegistrationController.selectRole.url(), {
+                            method: 'get',
+                            preserveState: true,
+                        });
+                    },
+                    onNotFound: () => {
+                        pushNotificationErrorsComposable.push({
+                            message: fallbackMessage,
+                        });
+                    },
+                    onValidationError: (response) => {
+                        validationResponse = response?.data ?? {};
+                        pushNotificationErrorsComposable.push({
+                            message: response?.data?.message || 'Validation error occurred.',
+                        });
+                    },
                 });
             },
-          onValidationError: (response) => {
-              console.log(response)
+            onValidationError: (response) => {
+                // Catches 422 validation errors during the Precognition check
+                validationResponse = response?.data ?? {};
                 pushNotificationErrorsComposable.push({
-                    message: response.data.message || "Validation error occurred.",
+                    message: response?.data?.message || 'Validation error occurred.',
                 });
             },
         });
@@ -292,18 +310,18 @@ const handleSubmit = async () => {
         if (status === 422) {
             validationResponse = error.response.data ?? {};
         } else if (status !== 404) {
-            // 404 is handled by onNotFound above
             pushNotificationErrorsComposable.push({ message: fallbackMessage });
         }
     } finally {
         isSubmitting.value = false;
 
-        const shown = notifySubmitErrors(validationResponse);
-
-        if (validationResponse && !shown) {
-            pushNotificationErrorsComposable.push({
-                message: validationResponse.message ?? fallbackMessage,
-            });
+        if (validationResponse) {
+            const shown = notifySubmitErrors(validationResponse);
+            if (!shown) {
+                pushNotificationErrorsComposable.push({
+                    message: validationResponse.message || 'Validation error occurred.',
+                });
+            }
         }
     }
 };
