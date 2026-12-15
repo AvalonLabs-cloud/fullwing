@@ -31,14 +31,6 @@ class CompanyCreateProfileRequest extends FormRequest
                 'max:150',
             ],
 
-            'companyPhoto' => [
-                'sometimes',
-                'nullable',
-                File::image()
-                    ->max(2 * 1024)
-                    ->types(['jpg', 'jpeg', 'png', 'webp']),
-            ],
-
             'companyLocation' => [
                 'sometimes',
                 'nullable',
