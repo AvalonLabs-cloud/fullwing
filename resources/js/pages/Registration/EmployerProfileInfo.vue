@@ -79,79 +79,6 @@
                         >
                             <div>
                                 <label
-                                    class="mb-2 block text-sm font-medium text-neutral-800"
-                                >
-                                    Company Logo
-                                </label>
-                                <div class="flex items-center gap-4">
-                                    <!-- Photo Preview Box -->
-                                    <div
-                                        class="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[#e4e2dd] bg-neutral-50"
-                                    >
-                                        <img
-                                            v-if="formData.companyPhoto"
-                                            :src="formData.companyPhoto"
-                                            alt="Profile preview"
-                                            class="h-full w-full object-cover"
-                                        />
-                                        <svg
-                                            v-else
-                                            class="h-5 w-5 text-neutral-400"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                                            />
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                                            />
-                                        </svg>
-                                    </div>
-
-                                    <!-- Upload Controls -->
-                                    <div class="flex-1">
-                                        <input
-                                            ref="fileInputRef"
-                                            type="file"
-                                            accept="image/png, image/jpeg, image/gif"
-                                            class="hidden"
-                                            @change="onFileSelected"
-                                        />
-                                        <div class="flex items-center gap-2">
-                                            <button
-                                                type="button"
-                                                @click="fileInputRef?.click()"
-                                                class="h-9 rounded-lg border border-[#e4e2dd] bg-white px-3.5 text-xs font-semibold text-neutral-900 shadow-sm transition-colors hover:border-neutral-900"
-                                            >
-                                                Upload Photo
-                                            </button>
-                                            <button
-                                                v-if="formData.companyPhoto"
-                                                type="button"
-                                                @click="
-                                                    wizardStore.removePhoto()
-                                                "
-                                                class="h-9 px-2.5 text-xs text-neutral-500 transition-colors hover:text-red-600"
-                                            >
-                                                Remove
-                                            </button>
-                                        </div>
-                                        <p class="mt-1 text-xs text-[#8c887f]">
-                                            Square JPG, PNG, or GIF. Max 5MB.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label
                                     for="name"
                                     class="mb-1.5 block text-sm font-medium text-neutral-800"
                                 >
@@ -267,7 +194,7 @@
                         </form>
                     </div>
 
-                    <!-- STEP 3: Social Links & Portfolio -->
+                    <!-- STEP 2: Social Links & Portfolio -->
                     <div
                         v-else-if="currentStep === 2"
                         key="step-2"
@@ -324,6 +251,7 @@
                                 {{ formData.errors.companyLocation }}
                             </p>
                         </div>
+
                         <div class="mb-6">
                             <h1
                                 class="mb-1 text-2xl font-semibold tracking-tight text-neutral-900"
@@ -337,7 +265,7 @@
                             novalidate
                             class="space-y-5"
                         >
-                            <!-- Portfolio / Personal Website -->
+                            <!-- Company Website -->
                             <div>
                                 <label
                                     for="portfolio"
@@ -384,6 +312,7 @@
                                     {{ formData.errors.companyWebsite }}
                                 </p>
                             </div>
+
                             <!-- Action Bar (Back + Complete) -->
                             <div
                                 class="flex items-center justify-between border-t border-[#f3f1ec] pt-3"
@@ -460,7 +389,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useProfileWizardStore } from '@/stores/employer-profile';
 import Notification from '@/components/Notification.vue';
@@ -477,17 +405,6 @@ const {
 } = storeToRefs(wizardStore);
 
 console.log(formData);
-// DOM refs
-const fileInputRef = ref<HTMLInputElement | null>(null);
-
-// Photo upload delegate
-const onFileSelected = (e: Event) => {
-    const target = e.target as HTMLInputElement;
-    const file = target.files?.[0];
-    if (file) {
-        wizardStore.setPhoto(file);
-    }
-};
 
 const handleStep2Submit = () => {
     wizardStore.nextStep();
