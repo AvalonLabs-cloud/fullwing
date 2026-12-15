@@ -95,12 +95,6 @@
                                     <div
                                         class="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-[#e4e2dd] bg-neutral-50"
                                     >
-                                        <img
-                                            v-if="formData.photo"
-                                            :src="formData.photo"
-                                            alt="Profile preview"
-                                            class="h-full w-full object-cover"
-                                        />
                                         <svg
                                             v-else
                                             class="h-5 w-5 text-neutral-400"
