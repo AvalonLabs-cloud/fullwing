@@ -112,6 +112,7 @@ const submitApplication = () => {
     if (clientFileError.value) return;
 
     form.submit({
+        timeout:8000,
         onSuccess: (response: any) => {
             router.get(PositionApplicantController.applicationsList.url());
         },
