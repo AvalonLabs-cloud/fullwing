@@ -19,65 +19,6 @@
                 <div
                     class="relative flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#e4e2dd] bg-[#fbfaf8]"
                 >
-                    <img
-                        v-if="photoPreview || existingPhotoUrl"
-                        :src="photoPreview || existingPhotoUrl"
-                        alt="Profile avatar"
-                        class="h-full w-full object-cover"
-                    />
-                    <svg
-                        v-else
-                        class="h-7 w-7 text-[#a3a098]"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1.5"
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                    </svg>
-                </div>
-
-                <div class="space-y-1.5">
-                    <div class="flex items-center gap-3">
-                        <label
-                            for="photo"
-                            class="inline-flex cursor-pointer items-center rounded-lg border border-[#e4e2dd] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1a1917] shadow-2xs transition-colors hover:bg-[#fbfaf8]"
-                        >
-                            Upload Photo
-                        </label>
-                        <button
-                            v-if="photoPreview"
-                            type="button"
-                            @click="clearSelectedPhoto"
-                            class="text-xs text-[#73716b] transition-colors hover:text-red-600"
-                        >
-                            Reset
-                        </button>
-                    </div>
-                    <input
-                        id="photo"
-                        ref="fileInput"
-                        type="file"
-                        accept="image/png, image/jpeg, image/webp"
-                        class="hidden"
-                        @change="handlePhotoUpload"
-                    />
-                    <p class="text-[11px] text-[#73716b]">
-                        JPG, PNG or WEBP. Max 2MB.
-                    </p>
-                    <p
-                        v-if="form.invalid('photo')"
-                        class="text-xs text-red-600"
-                    >
-                        {{ form.errors.photo }}
-                    </p>
-                </div>
-            </div>
-
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <!-- Full Name -->
                 <div>
