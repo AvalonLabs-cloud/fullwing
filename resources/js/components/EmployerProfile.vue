@@ -144,71 +144,7 @@ console.log(props.profile_pic);
                         </p>
                     </div>
 
-                    <!-- Company Logo -->
-                    <div>
-                        <label
-                            class="mb-2 block text-xs font-medium text-[#1a1917]"
-                            >Company Logo</label
-                        >
-                        <div class="flex items-center gap-4">
-                            <div
-                                class="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e4e2dd] bg-[#fbfaf8]"
-                            >
-                                <img
-                                    v-if="photoPreview"
-                                    :src="photoPreview"
-                                    alt="Company Logo Preview"
-                                    class="h-full w-full object-cover"
-                                />
-                                <svg
-                                    v-else
-                                    class="h-6 w-6 text-[#a09e99]"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="1.5"
-                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                                    />
-                                </svg>
-                            </div>
 
-                            <input
-                                ref="fileInput"
-                                type="file"
-                                accept="image/png,image/jpeg,image/webp,image/svg+xml"
-                                class="hidden"
-                                @change="handlePhotoChange"
-                            />
-
-                            <div class="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    @click="triggerFileInput"
-                                    class="rounded-md border border-[#e4e2dd] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1a1917] transition-colors hover:bg-[#fbfaf8] focus:ring-1 focus:ring-[#1a1917] focus:outline-none"
-                                >
-                                    Change Logo
-                                </button>
-                                <button
-                                    v-if="photoPreview"
-                                    type="button"
-                                    @click="removePhoto"
-                                    class="px-3 py-1.5 text-xs font-medium text-[#73716b] transition-colors hover:text-red-600"
-                                >
-                                    Remove
-                                </button>
-                            </div>
-                        </div>
-                        <p
-                            v-if="form.invalid('company_photo')"
-                            class="mt-1.5 text-xs text-red-600"
-                        >
-                            {{ form.errors.company_photo }}
-                        </p>
-                    </div>
 
                     <!-- Location & Website Grid -->
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
