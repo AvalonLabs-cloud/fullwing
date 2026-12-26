@@ -14,7 +14,7 @@ export const useProfileWizardStore = defineStore(
     'employerProfileWizard',
     () => {
         // --- Navigation & Transient State (Not Persisted) ---
-        const totalSteps = 2;
+        const totalSteps = ref(2);
         const transitionName = ref<'slide-left' | 'slide-right'>('slide-left');
         const isSubmitting = ref(false);
         const pushNotificationErrorsComposable = pushNotificationErrors();
