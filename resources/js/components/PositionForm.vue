@@ -341,6 +341,11 @@
                                         v-model="form.category"
                                         @change="form.validate('category')"
                                         class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
+                                              :class="[
+                                            form.invalid('category')
+                                                ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+                                                : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
+                                        ]"
                                     >
                                         <option
                                             v-for="value in category"
@@ -367,6 +372,12 @@
                                             />
                                         </svg>
                                     </div>
+                                                <p
+                                    v-if="form.invalid('category')"
+                                    class="mt-1 text-xs text-red-500"
+                                >
+                                    {{ form.errors.category }}
+                                </p>
                                 </div>
                             </div>
                         </div>
