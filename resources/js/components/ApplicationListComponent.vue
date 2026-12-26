@@ -280,7 +280,7 @@ watch(
                         <div>
                             <button
                                 type="button"
-                                @click="handleWithdraw(app)"
+                                @click="handleWithdraw(app.id)"
                                 class="text-[11px] font-semibold tracking-wider text-[#73716b] uppercase transition-colors hover:text-red-700 focus:outline-none"
                             >
                                 Withdraw Application
