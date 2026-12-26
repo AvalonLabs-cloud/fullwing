@@ -43,7 +43,7 @@ const emit = defineEmits<{
     (e: 'submitted', data: any): void;
 }>();
 
-const MAX_FILE_SIZE_MB = 10;
+const MAX_FILE_SIZE_MB = 30;
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 const fileInputRef = ref<HTMLInputElement | null>(null);
@@ -112,7 +112,7 @@ const submitApplication = () => {
     if (clientFileError.value) return;
 
     form.submit({
-        timeout:8000,
+         timeout: 180000,
         onSuccess: (response: any) => {
             router.get(PositionApplicantController.applicationsList.url());
         },
