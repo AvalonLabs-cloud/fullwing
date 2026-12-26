@@ -39,4 +39,11 @@ class PositionApplicantPolicy
 
         return Response::deny('You are not authorized to download that file.');
     }
+          public function delete_application(User $user, PositionApplicant $positionApplicant)
+    {
+        if ($user->id === $positionApplicant->user->id) {
+            return Response::allow();
+        }
+        return Response::deny('You cannot access this position.');
+    }
 }
