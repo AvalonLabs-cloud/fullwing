@@ -104,46 +104,43 @@ const handleOpenPhoto = () => {
         :type="props.type ?? undefined"
         :user="props.user ?? undefined"
     >
-        <main class="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-8 sm:py-10">
+        <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8 sm:py-12">
             <section
-                class="space-y-8 rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-sm sm:p-10"
+                class="rounded-2xl border border-[#e4e2dd] bg-white p-6 shadow-sm sm:p-10"
             >
                 <!-- Header -->
                 <div
-                    class="flex flex-col justify-between gap-6 border-b border-[#e4e2dd] pb-6 sm:flex-row sm:items-start"
+                    class="flex flex-col justify-between gap-6 border-b border-[#e4e2dd] pb-8 sm:flex-row sm:items-center"
                 >
-                    <div class="flex items-start gap-4">
+                    <div class="flex items-center gap-5">
                         <img
                             v-if="profileData.photoPath"
                             :src="profileData.photoPath"
                             :alt="`${profileData.name} profile photo`"
-                            class="h-16 w-16 shrink-0 rounded-full border border-[#e4e2dd] object-cover"
+                            class="h-16 w-16 shrink-0 rounded-full border border-[#e4e2dd] object-cover sm:h-20 sm:w-20"
                         />
 
-                        <div class="space-y-1.5">
+                        <div class="min-w-0 space-y-1">
                             <h1
-                                class="pt-0.5 text-2xl font-bold tracking-tight text-[#1a1917] sm:text-3xl"
+                                class="truncate text-2xl font-bold tracking-tight text-[#1a1917] sm:text-3xl"
                             >
                                 {{ profileData.name }}
                             </h1>
 
                             <p
-                                v-if="
-                                    profileData.industry || profileData.location
-                                "
-                                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#736f66]"
+                                v-if="profileData.industry || profileData.location"
+                                class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-[#736f66]"
                             >
                                 <span v-if="profileData.industry">
                                     {{ profileData.industry }}
                                 </span>
                                 <span
-                                    v-if="
-                                        profileData.industry &&
-                                        profileData.location
-                                    "
+                                    v-if="profileData.industry && profileData.location"
                                     aria-hidden="true"
-                                    >•</span
+                                    class="text-[#c9c5bd]"
                                 >
+                                    •
+                                </span>
                                 <span v-if="profileData.location">
                                     {{ profileData.location }}
                                 </span>
@@ -151,24 +148,14 @@ const handleOpenPhoto = () => {
                         </div>
                     </div>
 
-                    <!-- Actions -->
-                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                        <!-- <button v-if="profileData.email" type="button" @click="handleEmail"
-                            class="inline-flex items-center px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#e4e2dd] bg-white text-[#1a1917] hover:bg-[#fbfaf8] hover:border-[#c9c5bd] active:scale-[0.98] transition-all focus:outline-none focus:ring-2 focus:ring-[#1a1917]">
-                            <svg class="w-4 h-4 mr-1.5 text-[#736f66]" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            Email
-                        </button> -->
-
+                    <!-- Header Actions -->
+                    <div class="flex shrink-0 flex-wrap items-center gap-3">
                         <a
                             v-if="normalizedPortfolioUrl"
                             :href="normalizedPortfolioUrl"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center rounded-lg border border-[#e4e2dd] bg-white px-3.5 py-2 text-xs font-semibold text-[#1a1917] transition-all hover:border-[#c9c5bd] hover:bg-[#fbfaf8] focus:ring-2 focus:ring-[#1a1917] focus:outline-none active:scale-[0.98]"
+                            class="inline-flex items-center rounded-lg border border-[#e4e2dd] bg-white px-4 py-2 text-xs font-semibold text-[#1a1917] transition-all hover:border-[#c9c5bd] hover:bg-[#fbfaf8] focus:ring-2 focus:ring-[#1a1917] focus:outline-none active:scale-[0.98]"
                         >
                             <svg
                                 class="mr-1.5 h-4 w-4 text-[#736f66]"
@@ -197,11 +184,11 @@ const handleOpenPhoto = () => {
                     </div>
                 </div>
 
-                <!-- Summary Grid -->
+                <!-- Summary Grid (Balanced 2x2) -->
                 <div
-                    class="grid grid-cols-1 gap-4 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] p-5 sm:grid-cols-2 lg:grid-cols-4"
+                    class="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 rounded-xl border border-[#e4e2dd] bg-[#fbfaf8] p-6 sm:grid-cols-2"
                 >
-                    <div class="space-y-1">
+                    <div class="min-w-0 space-y-1.5">
                         <span
                             class="block text-[11px] font-semibold tracking-wider text-[#736f66] uppercase"
                         >
@@ -209,16 +196,16 @@ const handleOpenPhoto = () => {
                         </span>
                         <a
                             v-if="profileData.email"
-                            class="block text-sm font-medium text-[#1a1917] hover:underline"
+                            :href="`mailto:${profileData.email}`"
+                            class="block truncate text-sm font-medium text-[#1a1917] hover:underline"
+                            :title="profileData.email"
                         >
                             {{ profileData.email }}
                         </a>
-                        <span v-else class="block text-sm text-[#736f66]"
-                            >—</span
-                        >
+                        <span v-else class="block text-sm text-[#736f66]">—</span>
                     </div>
 
-                    <div class="space-y-1">
+                    <div class="min-w-0 space-y-1.5">
                         <span
                             class="block text-[11px] font-semibold tracking-wider text-[#736f66] uppercase"
                         >
@@ -230,28 +217,27 @@ const handleOpenPhoto = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             class="block truncate text-sm font-medium text-[#1a1917] hover:underline"
+                            :title="normalizedPortfolioUrl"
                         >
                             {{ portfolioDomain }}
                         </a>
-                        <span v-else class="block text-sm text-[#736f66]"
-                            >—</span
-                        >
+                        <span v-else class="block text-sm text-[#736f66]">—</span>
                     </div>
 
-                    <div class="space-y-1">
+                    <div class="min-w-0 space-y-1.5">
                         <span
                             class="block text-[11px] font-semibold tracking-wider text-[#736f66] uppercase"
                         >
                             Industry
                         </span>
                         <span
-                            class="block truncate font-mono text-sm font-medium text-[#1a1917]"
+                            class="block truncate text-sm font-medium text-[#1a1917]"
                         >
                             {{ profileData.industry || '—' }}
                         </span>
                     </div>
 
-                    <div class="space-y-1">
+                    <div class="min-w-0 space-y-1.5">
                         <span
                             class="block text-[11px] font-semibold tracking-wider text-[#736f66] uppercase"
                         >
@@ -265,81 +251,85 @@ const handleOpenPhoto = () => {
                     </div>
                 </div>
 
-                <!-- Skills -->
-                <div
-                    v-if="profileData.skills.length > 0"
-                    class="space-y-3 pt-1"
-                >
-                    <h2
-                        class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
-                    >
-                        Skills
-                    </h2>
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            v-for="(skill, index) in profileData.skills"
-                            :key="`${skill}-${index}`"
-                            class="inline-flex items-center rounded-full border border-[#e4e2dd] bg-[#fbfaf8] px-3 py-1 text-xs font-medium text-[#1a1917]"
-                        >
-                            {{ skill }}
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Bio -->
-                <div v-if="bioParagraphs.length > 0" class="space-y-4 pt-2">
-                    <h2
-                        class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
-                    >
-                        Bio
-                    </h2>
+                <!-- Content Sections -->
+                <div class="mt-8 space-y-8">
+                    <!-- Skills -->
                     <div
-                        class="max-w-none space-y-4 text-sm leading-relaxed text-[#3b3834]"
+                        v-if="profileData.skills.length > 0"
+                        class="space-y-3"
                     >
-                        <p
-                            v-for="(paragraph, index) in bioParagraphs"
-                            :key="index"
-                            class="whitespace-pre-line"
+                        <h2
+                            class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
                         >
-                            {{ paragraph }}
-                        </p>
+                            Skills
+                        </h2>
+                        <div class="flex flex-wrap gap-2.5">
+                            <span
+                                v-for="(skill, index) in profileData.skills"
+                                :key="`${skill}-${index}`"
+                                class="inline-flex items-center rounded-full border border-[#e4e2dd] bg-[#fbfaf8] px-3.5 py-1.5 text-xs font-medium text-[#1a1917]"
+                            >
+                                {{ skill }}
+                            </span>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Work Experience -->
-                <div
-                    v-if="workExperienceParagraphs.length > 0"
-                    class="space-y-4 pt-2"
-                >
-                    <h2
-                        class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
-                    >
-                        Work Experience
-                    </h2>
+                    <!-- Bio -->
                     <div
-                        class="max-w-none space-y-4 text-sm leading-relaxed text-[#3b3834]"
+                        v-if="bioParagraphs.length > 0"
+                        class="space-y-3 border-t border-[#e4e2dd] pt-8"
                     >
-                        <p
-                            v-for="(
-                                paragraph, index
-                            ) in workExperienceParagraphs"
-                            :key="index"
-                            class="whitespace-pre-line"
+                        <h2
+                            class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
                         >
-                            {{ paragraph }}
-                        </p>
+                            Bio
+                        </h2>
+                        <div
+                            class="max-w-3xl space-y-4 text-sm leading-7 text-[#3b3834]"
+                        >
+                            <p
+                                v-for="(paragraph, index) in bioParagraphs"
+                                :key="index"
+                                class="whitespace-pre-line"
+                            >
+                                {{ paragraph }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div
+                        v-if="workExperienceParagraphs.length > 0"
+                        class="space-y-3 border-t border-[#e4e2dd] pt-8"
+                    >
+                        <h2
+                            class="text-xs font-semibold tracking-wider text-[#736f66] uppercase"
+                        >
+                            Work Experience
+                        </h2>
+                        <div
+                            class="max-w-3xl space-y-4 text-sm leading-7 text-[#3b3834]"
+                        >
+                            <p
+                                v-for="(paragraph, index) in workExperienceParagraphs"
+                                :key="index"
+                                class="whitespace-pre-line"
+                            >
+                                {{ paragraph }}
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Edit Action -->
+                <!-- Footer Edit Action -->
                 <div
-                    v-if="type === 'job-seeker' && profileData.id"
-                    class="pt-2"
+                    v-if="props.type === 'job-seeker' && profileData.id"
+                    class="mt-10 flex justify-end border-t border-[#e4e2dd] pt-6"
                 >
                     <button
                         type="button"
                         @click="navigateToEditProfile(profileData.id)"
-                        class="inline-flex items-center rounded-lg bg-[#1a1917] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#33312e] focus:ring-2 focus:ring-[#1a1917] focus:ring-offset-2 focus:outline-none active:scale-[0.98]"
+                        class="inline-flex items-center rounded-lg bg-[#1a1917] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#33312e] focus:ring-2 focus:ring-[#1a1917] focus:ring-offset-2 focus:outline-none active:scale-[0.98]"
                     >
                         Edit Profile
                     </button>
@@ -348,7 +338,6 @@ const handleOpenPhoto = () => {
         </main>
     </EmployerDashBoardLayout>
 </template>
-
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
