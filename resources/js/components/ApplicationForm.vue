@@ -124,6 +124,12 @@ const submitApplication = () => {
     <div
         class="min-h-screen bg-[#fbfaf8] font-sans text-[#1a1917] antialiased selection:bg-[#1a1917] selection:text-white"
     >
+            <div v-if="form.progress">
+      <progress :value="form.progress.percentage" max="100">
+        {{ form.progress.percentage }}%
+      </progress>
+      <span>{{ form.progress.percentage }}%</span>
+    </div>
         <main class="mx-auto max-w-2xl px-6 py-12">
             <button
                 type="button"
