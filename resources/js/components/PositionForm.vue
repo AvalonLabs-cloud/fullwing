@@ -131,14 +131,6 @@
                                 </svg>
                                 {{ form.errors.title }}
                             </p>
-
-                            <!-- Live Slug Preview -->
-                            <p
-                                v-if="form.slug"
-                                class="mt-1.5 flex items-center gap-1 font-mono text-xs text-neutral-400"
-                            >
-                                <span>fullwing.cloud/jobs/{{ form.slug }}</span>
-                            </p>
                         </div>
 
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
