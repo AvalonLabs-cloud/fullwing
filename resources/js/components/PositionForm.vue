@@ -326,61 +326,63 @@
                     </h2>
 
                     <div class="space-y-4">
-                        <!-- Salary & Expiration Row -->
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
                             <div>
-                                <label
-                                    for="currency"
-                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
-                                >
-                                    category
-                                </label>
-                                <div class="relative">
-                                    <select
-                                        :disabled="formType === 'show'"
-                                        v-model="form.category"
-                                        @change="form.validate('category')"
-                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
-                                              :class="[
-                                            form.invalid('category')
-                                                ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                                                : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
-                                        ]"
-                                    >
-                                        <option
-                                            v-for="value in category"
-                                            :value="value"
-                                            :key="value"
-                                        >
-                                            {{ value }}
-                                        </option>
-                                    </select>
-                                    <div
-                                        class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
-                                    >
-                                        <svg
-                                            class="h-4 w-4"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M19 9l-7 7-7-7"
-                                            />
-                                        </svg>
-                                    </div>
-                                                <p
-                                    v-if="form.invalid('category')"
-                                    class="mt-1 text-xs text-red-500"
-                                >
-                                    {{ form.errors.category }}
-                                </p>
-                                </div>
-                            </div>
-                        </div>
+    <label
+        for="category"
+        class="mb-1.5 block text-xs font-semibold text-neutral-700"
+    >
+        Category
+    </label>
+    <div class="relative">
+        <select
+            :disabled="formType === 'show'"
+            id="category"
+            v-model="form.category"
+            @change="form.validate('category')"
+            class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
+            :class="[
+                form.invalid('category')
+                    ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+                    : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
+            ]"
+        >
+            <option
+                v-for="value in category"
+                :value="value"
+                :key="value"
+            >
+                {{ value }}
+            </option>
+        </select>
+        <div
+            class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
+        >
+            <svg
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <p
+        v-if="form.invalid('category')"
+        class="mt-1 text-xs text-red-500"
+    >
+        {{ form.errors.category }}
+    </p>
+</div>
+                           </div>
+
                     </div>
 
                     <div class="mt-5 space-y-6">
