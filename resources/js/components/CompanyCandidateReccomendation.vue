@@ -107,7 +107,7 @@ const formatTokenLabel = (value?: string | null): string => {
 const navigateToDetails = (id: string | number) => {
     // Replace with your Wayfinder candidate show route, e.g.:
     // const url = CandidateController.show.url(Number(id));
-    const url = `/employer/candidates/${id}`;
+    const url = `/talent/profile/${id}`;
 
     router.get(
         url,
@@ -190,6 +190,9 @@ watch(
 );
 
 setPositionId(positionId);
+    const handleClick = () => {
+        route.get()
+    }
 </script>
 
 <template>
@@ -364,7 +367,8 @@ setPositionId(positionId);
                                 class="flex shrink-0 items-center gap-3 pt-0.5"
                             >
                                 <span
-                                    class="hidden items-center gap-1 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-neutral-900 sm:inline-flex"
+                                         @click="navigateToDetails(candidate.id)"
+                                    class="clickable-span hidden items-center gap-1 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-neutral-900 sm:inline-flex"
                                 >
                                     View profile
                                     <svg
