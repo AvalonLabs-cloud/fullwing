@@ -447,4 +447,11 @@ class PositionApplicantController extends Controller
             'name' => $candidates->pluck('user.name')->filter()->unique()->values()->all(),
         ];
     }
+
+        public function delete(PositionApplicant $positionApplicant)
+    {
+        $positionApplicant->delete();
+
+        return back()->with('success', 'Application withdrawn successfully.');
+    }
 }
