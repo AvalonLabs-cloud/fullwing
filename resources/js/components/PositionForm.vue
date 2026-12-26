@@ -600,111 +600,121 @@
                         3. Compensation & Application
                     </h2>
 
-                    <div class="space-y-4">
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
-                            <div>
-                                <label
-                                    for="currency"
-                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
-                                >
-                                    Currency
-                                </label>
-                                <div class="relative">
-                                    <select
-                                        :disabled="formType === 'show'"
-                                        id="currency"
-                                        v-model="form.salary_currency"
-                                        @change="
-                                            form.validate('salary_currency')
-                                        "
-                                        class="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#e4e2dd] bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:outline-none"
-                                    >
-                                        <option value="NGN">NGN (₦)</option>
-                                        <option value="USD">USD ($)</option>
-                                        <option value="EUR">EUR (€)</option>
-                                        <option value="GBP">GBP (£)</option>
-                                        <option value="GHS">GHS (₵)</option>
-                                        <option value="KES">KES (KSh)</option>
-                                    </select>
-                                    <div
-                                        class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
-                                    >
-                                        <svg
-                                            class="h-4 w-4"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
-                                            stroke="currentColor"
-                                        >
-                                            <path
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M19 9l-7 7-7-7"
-                                            />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                 <div class="space-y-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <div>
+            <label
+                for="currency"
+                class="mb-1.5 block text-xs font-semibold text-neutral-700"
+            >
+                Currency
+            </label>
+            <div class="relative">
+                <select
+                    :disabled="formType === 'show'"
+                    id="currency"
+                    v-model="form.salary_currency"
+                    @change="form.validate('salary_currency')"
+                    class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
+                    :class="[
+                        form.invalid('salary_currency')
+                            ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+                            : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
+                    ]"
+                >
+                    <option value="NGN">NGN (₦)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="GHS">GHS (₵)</option>
+                    <option value="KES">KES (KSh)</option>
+                </select>
+                <div
+                    class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-neutral-400"
+                >
+                    <svg
+                        class="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"
+                        />
+                    </svg>
+                </div>
+            </div>
+            <p
+                v-if="form.invalid('salary_currency')"
+                class="mt-1 text-xs text-red-500"
+            >
+                {{ form.errors.salary_currency }}
+            </p>
+        </div>
 
-                            <div>
-                                <label
-                                    for="salary_min"
-                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
-                                >
-                                    Minimum Salary
-                                </label>
-                                <input
-                                    :readonly="formType === 'show'"
-                                    id="salary_min"
-                                    v-model.number="form.salary_min"
-                                    type="number"
-                                    placeholder="e.g. 1,200,000"
-                                    @change="form.validate('salary_min')"
-                                    class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
-                                    :class="[
-                                        form.invalid('salary_min')
-                                            ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                                            : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
-                                    ]"
-                                />
-                                <p
-                                    v-if="form.invalid('salary_min')"
-                                    class="mt-1 text-xs text-red-500"
-                                >
-                                    {{ form.errors.salary_min }}
-                                </p>
-                            </div>
+        <div>
+            <label
+                for="salary_min"
+                class="mb-1.5 block text-xs font-semibold text-neutral-700"
+            >
+                Minimum Salary
+            </label>
+            <input
+                :readonly="formType === 'show'"
+                id="salary_min"
+                v-model.number="form.salary_min"
+                type="number"
+                placeholder="e.g. 1,200,000"
+                @change="form.validate('salary_min')"
+                class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
+                :class="[
+                    form.invalid('salary_min')
+                        ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+                        : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
+                ]"
+            />
+            <p
+                v-if="form.invalid('salary_min')"
+                class="mt-1 text-xs text-red-500"
+            >
+                {{ form.errors.salary_min }}
+            </p>
+        </div>
 
-                            <div>
-                                <label
-                                    for="salary_max"
-                                    class="mb-1.5 block text-xs font-semibold text-neutral-700"
-                                >
-                                    Maximum Salary
-                                </label>
-                                <input
-                                    :readonly="formType === 'show'"
-                                    id="salary_max"
-                                    v-model.number="form.salary_max"
-                                    type="number"
-                                    placeholder="e.g. 1,800,000"
-                                    @change="form.validate('salary_max')"
-                                    class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
-                                    :class="[
-                                        form.invalid('salary_max')
-                                            ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-                                            : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
-                                    ]"
-                                />
-                                <p
-                                    v-if="form.invalid('salary_max')"
-                                    class="mt-1 text-xs text-red-500"
-                                >
-                                    {{ form.errors.salary_max }}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+        <div>
+            <label
+                for="salary_max"
+                class="mb-1.5 block text-xs font-semibold text-neutral-700"
+            >
+                Maximum Salary
+            </label>
+            <input
+                :readonly="formType === 'show'"
+                id="salary_max"
+                v-model.number="form.salary_max"
+                type="number"
+                placeholder="e.g. 1,800,000"
+                @change="form.validate('salary_max')"
+                class="h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-neutral-900 transition-all placeholder:text-neutral-400 focus:outline-none"
+                :class="[
+                    form.invalid('salary_max')
+                        ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+                        : 'border-[#e4e2dd] focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900',
+                ]"
+            />
+            <p
+                v-if="form.invalid('salary_max')"
+                class="mt-1 text-xs text-red-500"
+            >
+                {{ form.errors.salary_max }}
+            </p>
+        </div>
+    </div>
+</div>
+                     
                 </section>
 
                 <div
