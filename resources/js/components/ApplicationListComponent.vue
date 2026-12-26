@@ -70,15 +70,17 @@ const toggleSearch = () => {
     }
 };
 
-const handleWithdraw = (app: any) => {
-    if (
-        confirm(
-            `Are you sure you want to withdraw your application for ${app.role_title} at ${app.company_name}?`,
-        )
-    ) {
-        emit('withdraw', app.id);
+const handleWithdraw = (id) => {
+    if (confirm('Are you sure you want to withdraw this application?')) {
+        router.post(`/withdraw/application/${id}`, {}, {
+            preserveScroll: true,
+            onSuccess: () => {
+            
+            },
+        });
     }
 };
+
 
 watch(
     () => searchQuery.value,
