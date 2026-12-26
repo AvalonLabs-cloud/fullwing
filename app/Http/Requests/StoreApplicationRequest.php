@@ -21,7 +21,7 @@ class StoreApplicationRequest extends FormRequest
             'cover_letter' => ['nullable', 'string', 'max:3000'],
             'resume_file' => [
                 'required',
-                File::default()->max(13 * 1024),
+                File::default()->max(35 * 1024),
             ],
         ];
     }
