@@ -92,6 +92,9 @@ Route::middleware(['auth', 'is_registration_completed'])->group(function () {
         Route::get('/job-seeker/profile', [PositionApplicantController::class, 'profile']);
         Route::post('/updateJobSeekerProfile', [SettingsController::class, 'updateJobSeekerProfile']);
         Route::get('/job-seeker/reccomendations', [JobSeekerController::class, 'jobSeekerJobReccomendations']);
+             Route::post('/withdraw/application/{positionApplicant}', [PositionApplicantController::class, 'delete'])->middleware([
+                'can:delete_application,positionApplicant'
+            ]);
     });
 
     Route::middleware(['is_employer'])->group(function () {
