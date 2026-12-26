@@ -1,27 +1,33 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { useForm } from 'laravel-precognition-vue';
+import { router } from '@inertiajs/vue3';
 import RegistrationController from '@/actions/App/Http/Controllers/RegistrationController';
 import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
-import { router } from '@inertiajs/vue3';
 
-const STEP_FIELDS: Record<number, string[]> = {
+const STEP_FIELDS: Record<number, Array<keyof FormFields>> = {
     1: ['companyName', 'companyDescription'],
     2: ['companyLocation', 'companyWebsite'],
 };
 
+interface FormFields {
+    companyName: string;
+    companyPhoto: string;
+    companyLocation: string;
+    companyDescription: string;
+    companyWebsite: string;
+}
+
 export const useProfileWizardStore = defineStore(
     'employerProfileWizard',
     () => {
-        // --- Navigation & Transient State (Not Persisted) ---
         const totalSteps = ref(2);
+        const currentStep = ref(1);
         const transitionName = ref<'slide-left' | 'slide-right'>('slide-left');
         const isSubmitting = ref(false);
         const pushNotificationErrorsComposable = pushNotificationErrors();
 
-        // --- Persisted State ---
-        const currentStep = ref(1);
-        const formData = useForm(
+        const formData = useForm<FormFields>(
             'post',
             RegistrationController.storeCreateCompanyProfile.url(),
             {
@@ -33,12 +39,13 @@ export const useProfileWizardStore = defineStore(
             },
         );
 
+        formData.setValidationTimeout(300);
+
         // --- Actions: Photo Upload ---
-        // Note: If persisting photoUrl across tab closes/refreshes, convert files to Base64 data URLs
         function setPhoto(file: File) {
             const reader = new FileReader();
             reader.onload = (e) => {
-                formData.companyPhoto = e.target?.result as string;
+                formData.companyPhoto = (e.target?.result as string) ?? '';
             };
             reader.readAsDataURL(file);
         }
@@ -47,38 +54,7 @@ export const useProfileWizardStore = defineStore(
             formData.companyPhoto = '';
         }
 
-        formData.setValidationTimeout(300);
-
-        // --- Validation ---
-        // Ask the server to validate only these fields and wait for the answer.
-        // (`formData.validate(field)` returns immediately and skips fields that
-        // still hold their initial value, so it cannot be awaited.)
-        function validateFields(fields: string[]): Promise<boolean> {
-            return new Promise((resolve) => {
-                let settled = false;
-                let failed = false;
-
-                const finish = () => {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(safety);
-                    resolve(!failed && !hasErrorsFor(fields));
-                };
-                const safety = setTimeout(() => {
-                    failed = true;
-                    finish();
-                }, 8000);
-
-                formData.validate({
-                    only: fields,
-                    onValidationError: () => {
-                        failed = true;
-                    },
-                    onFinish: finish,
-                });
-            });
-        }
-
+        // --- Validation Helpers ---
         function errorsFor(fields: string[]) {
             return Object.fromEntries(
                 Object.entries(formData.errors).filter(([key]) =>
@@ -91,21 +67,17 @@ export const useProfileWizardStore = defineStore(
             return Object.keys(errorsFor(fields)).length > 0;
         }
 
-        async function validateStep(step: number): Promise<boolean> {
+        function validateStep(step: number): boolean {
             const fields = STEP_FIELDS[step];
             if (!fields || fields.length === 0) return true;
 
-            const isValid = await validateFields(fields);
-            if (!isValid) {
-                const errors = errorsFor(fields);
-                pushNotificationErrorsComposable.push(
-                    Object.keys(errors).length
-                        ? errors
-                        : {
-                              message:
-                                  'Could not validate this step. Please try again.',
-                          },
-                );
+            // Trigger precognition validation for each field in the step
+            for (const field of fields) {
+                formData.validate(field);
+            }
+
+            if (hasErrorsFor(fields)) {
+                pushNotificationErrorsComposable.push(errorsFor(fields));
                 return false;
             }
 
@@ -113,11 +85,10 @@ export const useProfileWizardStore = defineStore(
         }
 
         // --- Navigation Actions ---
-        async function goToStep(targetStep: number): Promise<boolean> {
-       
+        function goToStep(targetStep: number): boolean {
             if (targetStep > currentStep.value) {
                 for (let step = currentStep.value; step < targetStep; step++) {
-                    if (!(await validateStep(step))) return false;
+                    if (!validateStep(step)) return false;
                 }
                 transitionName.value = 'slide-left';
             } else {
@@ -128,35 +99,26 @@ export const useProfileWizardStore = defineStore(
             return true;
         }
 
-        function nextStep(): Promise<boolean> {
-            if (currentStep.value < totalSteps) {
+        function nextStep(): boolean {
+            if (currentStep.value < totalSteps.value) {
                 return goToStep(currentStep.value + 1);
             }
-            return Promise.resolve(false);
+            return false;
         }
 
-        function prevStep(): Promise<boolean> {
+        function prevStep(): boolean {
             if (currentStep.value > 1) {
                 return goToStep(currentStep.value - 1);
             }
-            return Promise.resolve(false);
+            return false;
         }
 
+        // --- Submission ---
         async function submitSetup() {
             if (isSubmitting.value) return;
             isSubmitting.value = true;
 
             try {
-                // Validate every step before submitting; jump back to the
-                // first step that has errors.
-                for (let step = 1; step <= totalSteps.value; step++) {
-                    if (!(await validateStep(step))) {
-                        transitionName.value = 'slide-right';
-                        currentStep.value = step;
-                        return;
-                    }
-                }
-
                 await formData.submit({
                     onSuccess: () => {
                         router.visit(
@@ -168,15 +130,28 @@ export const useProfileWizardStore = defineStore(
                         );
                     },
                     onValidationError: (response) => {
+                        const errors = (response.data as any)?.errors ?? {};
+                        const step1HasError = STEP_FIELDS[1].some(
+                            (field) => field in errors,
+                        );
+
+                        if (step1HasError) {
+                            transitionName.value = 'slide-right';
+                            currentStep.value = 1;
+                        }
+
                         pushNotificationErrorsComposable.push(
-                            (response.data as any)?.errors ?? {
-                                message: 'Please check the form and try again.',
-                            },
+                            Object.keys(errors).length
+                                ? errors
+                                : {
+                                      message:
+                                          'Please check the form and try again.',
+                                  },
                         );
                     },
                     onNotFound: () => {
                         pushNotificationErrorsComposable.push({
-                            message: 'Something went wrong try again later.',
+                            message: 'Something went wrong, try again later.',
                         });
                     },
                 });
@@ -188,11 +163,7 @@ export const useProfileWizardStore = defineStore(
         function clearSavedProgress() {
             currentStep.value = 1;
             transitionName.value = 'slide-left';
-            formData.companyName = '';
-            formData.companyLocation = '';
-            formData.companyDescription = '';
-            formData.companyPhoto = '';
-            formData.companyWebsite = '';
+            formData.reset();
             localStorage.removeItem('employerProfileWizard');
         }
 
