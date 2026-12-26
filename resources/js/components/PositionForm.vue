@@ -340,7 +340,7 @@
             id="category"
             v-model="form.category"
             @change="form.validate('category')"
-            class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none"
+            class="h-11 w-full cursor-pointer appearance-none rounded-xl border bg-white px-3.5 pr-8 text-sm text-neutral-900 transition-all focus:outline-none  select-fit"
             :class="[
                 form.invalid('category')
                     ? 'border-red-400 focus:border-red-500 focus:ring-1 focus:ring-red-500'
@@ -955,5 +955,9 @@ const submitForm = () => {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+    .select-fit {
+    field-sizing: content;
+    min-width: 7.5rem;
 }
 </style>
