@@ -6,8 +6,8 @@ import { pushNotificationErrors } from '@/composables/pushNotiVueNotifications';
 import { router } from '@inertiajs/vue3';
 
 const STEP_FIELDS: Record<number, string[]> = {
-    1: ['companyName', 'companyPhoto', 'companyLocation'],
-    2: ['companyDescription', 'companyWebsite'],
+    1: ['companyName', 'companyDescription'],
+    2: ['companyLocation', 'companyWebsite'],
 };
 
 export const useProfileWizardStore = defineStore(
@@ -116,7 +116,7 @@ export const useProfileWizardStore = defineStore(
         async function goToStep(targetStep: number): Promise<boolean> {
        
             if (targetStep > currentStep.value) {
-                for (let step = 0; step < targetStep; step++) {
+                for (let step = currentStep.value; step < targetStep; step++) {
                     if (!(await validateStep(step))) return false;
                 }
                 transitionName.value = 'slide-left';
@@ -149,7 +149,7 @@ export const useProfileWizardStore = defineStore(
             try {
                 // Validate every step before submitting; jump back to the
                 // first step that has errors.
-                for (let step = 1; step <= totalSteps; step++) {
+                for (let step = 1; step <= totalSteps.value; step++) {
                     if (!(await validateStep(step))) {
                         transitionName.value = 'slide-right';
                         currentStep.value = step;
@@ -211,9 +211,5 @@ export const useProfileWizardStore = defineStore(
             submitSetup,
             clearSavedProgress,
         };
-    },
-    {
-        // Pinia Persistedstate Configuration
-        persist: true,
     },
 );
