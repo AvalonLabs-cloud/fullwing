@@ -114,10 +114,9 @@ export const useProfileWizardStore = defineStore(
 
         // --- Navigation Actions ---
         async function goToStep(targetStep: number): Promise<boolean> {
-            if (targetStep === currentStep.value) return true;
-
+       
             if (targetStep > currentStep.value) {
-                for (let step = currentStep.value; step < targetStep; step++) {
+                for (let step = 0; step < targetStep; step++) {
                     if (!(await validateStep(step))) return false;
                 }
                 transitionName.value = 'slide-left';
