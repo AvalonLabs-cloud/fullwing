@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import axios from 'axios';
 import { router } from '@inertiajs/vue3';
 import { useForm } from 'laravel-precognition-vue';
 import PositionApplicantController from '@/actions/App/Http/Controllers/PositionApplicantController';
@@ -15,8 +16,6 @@ const props = defineProps({
     },
 });
 
-console.log('props', props);
-
 type PositionApplicantForm = {
     candidate_name: string;
     email: string;
@@ -25,9 +24,11 @@ type PositionApplicantForm = {
     cover_letter: string;
 };
 
+const storeUrl = PositionApplicantController.store.url(Number(props?.position?.id));
+
 const form = useForm<PositionApplicantForm>(
     'post',
-    PositionApplicantController.store.url(Number(props?.position?.id)),
+    storeUrl,
     {
         candidate_name: props?.user?.name ?? '',
         email: props?.user?.email ?? '',
@@ -50,6 +51,12 @@ const fileInputRef = ref<HTMLInputElement | null>(null);
 const selectedFileName = ref<string>('');
 const isDragging = ref<boolean>(false);
 const clientFileError = ref<string>('');
+
+const uploadProgress = ref<number | null>(null);
+const isSubmitting = ref<boolean>(false);
+const submitError = ref<string>('');
+
+const isBusy = computed(() => form.processing || isSubmitting.value);
 
 const resumeError = computed(() => {
     return (
@@ -108,15 +115,49 @@ const removeFile = () => {
     if (fileInputRef.value) fileInputRef.value.value = '';
 };
 
-const submitApplication = () => {
-    if (clientFileError.value) return;
+const submitApplication = async () => {
+    if (clientFileError.value || isBusy.value) return;
 
-    form.submit({
-         timeout: 180000,
-        onSuccess: (response: any) => {
-            router.get(PositionApplicantController.applicationsList.url());
-        },
-    });
+    submitError.value = '';
+    form.clearErrors();
+    isSubmitting.value = true;
+    uploadProgress.value = 0;
+
+    try {
+        const formData = new FormData();
+        formData.append('candidate_name', form.candidate_name);
+        formData.append('email', form.email);
+
+        if (form.resume_file) {
+            formData.append('resume_file', form.resume_file);
+        }
+
+        formData.append('portfolio_link', form.portfolio_link ?? '');
+        formData.append('cover_letter', form.cover_letter ?? '');
+
+        const response = await axios.post(storeUrl, formData, {
+            timeout: 180000,
+            onUploadProgress: (event) => {
+                if (event.total) {
+                    uploadProgress.value = Math.round((event.loaded * 100) / event.total);
+                }
+            },
+        });
+
+        emit('submitted', response.data);
+        router.get(PositionApplicantController.applicationsList.url());
+    } catch (error: any) {
+        if (error?.response?.status === 422 && error.response.data?.errors) {
+            form.setErrors(error.response.data.errors);
+        } else {
+            submitError.value =
+                error?.response?.data?.message ||
+                'Something went wrong while uploading your application. Please try again.';
+        }
+    } finally {
+        isSubmitting.value = false;
+        uploadProgress.value = null;
+    }
 };
 </script>
 
@@ -124,13 +165,32 @@ const submitApplication = () => {
     <div
         class="min-h-screen bg-[#fbfaf8] font-sans text-[#1a1917] antialiased selection:bg-[#1a1917] selection:text-white"
     >
-            <div v-if="form.progress">
-      <progress :value="form.progress.percentage" max="100">
-        {{ form.progress.percentage }}%
-      </progress>
-      <span>{{ form.progress.percentage }}%</span>
-    </div>
         <main class="mx-auto max-w-2xl px-6 py-12">
+            <!-- Upload Progress -->
+            <div
+                v-if="uploadProgress !== null"
+                class="mb-6 rounded-xl border border-[#e4e2dd] bg-white px-4 py-3"
+            >
+                <div class="mb-1.5 flex items-center justify-between text-xs text-[#5c5a54]">
+                    <span>Uploading application...</span>
+                    <span class="font-medium tabular-nums text-[#1a1917]">{{ uploadProgress }}%</span>
+                </div>
+                <progress
+                    :value="uploadProgress"
+                    max="100"
+                    class="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#f4f2ee] [&::-webkit-progress-value]:bg-[#1a1917] [&::-moz-progress-bar]:bg-[#1a1917]"
+                >
+                    {{ uploadProgress }}%
+                </progress>
+            </div>
+
+            <p
+                v-if="submitError"
+                class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+            >
+                {{ submitError }}
+            </p>
+
             <button
                 type="button"
                 @click="$emit('back')"
@@ -149,22 +209,16 @@ const submitApplication = () => {
                         d="M10 19l-7-7m0 0l7-7m-7 7h18"
                     />
                 </svg>
-                <span
-                    >Positions at
-                    {{ position?.employer.company_profile.company_name }}</span
-                >
+                <span>Positions at {{ position?.employer.company_profile.company_name }}</span>
             </button>
 
             <!-- Position Context Header -->
             <section class="mb-10">
-                <h1
-                    class="mb-2 text-3xl font-bold tracking-tight text-[#1a1917]"
-                >
+                <h1 class="mb-2 text-3xl font-bold tracking-tight text-[#1a1917]">
                     Application for {{ position?.title }}
                 </h1>
                 <p class="mb-4 text-sm font-medium text-[#73716b]">
-                    {{ position?.company_name }} ·
-                    {{ position?.workplace_type }}
+                    {{ position?.company_name }} · {{ position?.workplace_type }}
                 </p>
                 <p class="max-w-xl text-sm leading-relaxed text-[#5c5a54]">
                     {{ position?.description }}
@@ -172,17 +226,10 @@ const submitApplication = () => {
             </section>
 
             <!-- Application Form -->
-            <form
-                @submit.prevent="submitApplication"
-                class="space-y-7"
-                novalidate
-            >
+            <form @submit.prevent="submitApplication" class="space-y-7" novalidate>
                 <!-- Full Name -->
                 <div>
-                    <label
-                        for="candidate_name"
-                        class="mb-2 block text-sm font-semibold text-[#1a1917]"
-                    >
+                    <label for="candidate_name" class="mb-2 block text-sm font-semibold text-[#1a1917]">
                         Full Name
                     </label>
                     <input
@@ -198,20 +245,14 @@ const submitApplication = () => {
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p
-                        v-if="form.invalid('candidate_name')"
-                        class="mt-1.5 text-xs text-red-600"
-                    >
+                    <p v-if="form.invalid('candidate_name')" class="mt-1.5 text-xs text-red-600">
                         {{ form.errors.candidate_name }}
                     </p>
                 </div>
 
                 <!-- Email Address -->
                 <div>
-                    <label
-                        for="email"
-                        class="mb-2 block text-sm font-semibold text-[#1a1917]"
-                    >
+                    <label for="email" class="mb-2 block text-sm font-semibold text-[#1a1917]">
                         Email Address
                     </label>
                     <input
@@ -227,24 +268,18 @@ const submitApplication = () => {
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p
-                        v-if="form.invalid('email')"
-                        class="mt-1.5 text-xs text-red-600"
-                    >
+                    <p v-if="form.invalid('email')" class="mt-1.5 text-xs text-red-600">
                         {{ form.errors.email }}
                     </p>
                 </div>
 
+                <!-- Resume -->
                 <div>
                     <div class="mb-2 flex items-center justify-between">
-                        <label
-                            class="block text-sm font-semibold text-[#1a1917]"
-                        >
+                        <label class="block text-sm font-semibold text-[#1a1917]">
                             Resume
                         </label>
-                        <span class="text-xs text-[#8c8983]"
-                            >Any format, up to {{ MAX_FILE_SIZE_MB }} MB</span
-                        >
+                        <span class="text-xs text-[#8c8983]">Any format, up to {{ MAX_FILE_SIZE_MB }} MB</span>
                     </div>
 
                     <input
@@ -272,9 +307,7 @@ const submitApplication = () => {
                             v-if="!selectedFileName"
                             class="flex flex-col items-center justify-center space-y-2.5"
                         >
-                            <div
-                                class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f2ee] text-[#73716b]"
-                            >
+                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f4f2ee] text-[#73716b]">
                                 <svg
                                     class="h-5 w-5"
                                     fill="none"
@@ -291,10 +324,7 @@ const submitApplication = () => {
                             </div>
                             <p class="text-sm text-[#1a1917]">
                                 Drop your resume here, or
-                                <span
-                                    class="font-medium underline hover:text-black"
-                                    >browse</span
-                                >
+                                <span class="font-medium underline hover:text-black">browse</span>
                             </p>
                         </div>
 
@@ -317,10 +347,7 @@ const submitApplication = () => {
                                         d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                                     />
                                 </svg>
-                                <span
-                                    class="truncate text-xs font-medium text-[#1a1917]"
-                                    >{{ selectedFileName }}</span
-                                >
+                                <span class="truncate text-xs font-medium text-[#1a1917]">{{ selectedFileName }}</span>
                             </div>
                             <button
                                 type="button"
@@ -339,10 +366,7 @@ const submitApplication = () => {
                 <!-- Portfolio or GitHub -->
                 <div>
                     <div class="mb-2 flex items-center justify-between">
-                        <label
-                            for="portfolio_link"
-                            class="block text-sm font-semibold text-[#1a1917]"
-                        >
+                        <label for="portfolio_link" class="block text-sm font-semibold text-[#1a1917]">
                             Portfolio
                         </label>
                         <span class="text-xs text-[#8c8983]">Optional</span>
@@ -360,20 +384,14 @@ const submitApplication = () => {
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p
-                        v-if="form.invalid('portfolio_link')"
-                        class="mt-1.5 text-xs text-red-600"
-                    >
+                    <p v-if="form.invalid('portfolio_link')" class="mt-1.5 text-xs text-red-600">
                         {{ form.errors.portfolio_link }}
                     </p>
                 </div>
 
                 <!-- Introductory Note -->
                 <div>
-                    <label
-                        for="cover_letter"
-                        class="mb-2 block text-sm font-semibold text-[#1a1917]"
-                    >
+                    <label for="cover_letter" class="mb-2 block text-sm font-semibold text-[#1a1917]">
                         Cover Letter
                     </label>
                     <textarea
@@ -389,20 +407,17 @@ const submitApplication = () => {
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     ></textarea>
-                    <p
-                        v-if="form.invalid('cover_letter')"
-                        class="mt-1.5 text-xs text-red-600"
-                    >
+                    <p v-if="form.invalid('cover_letter')" class="mt-1.5 text-xs text-red-600">
                         {{ form.errors.cover_letter }}
                     </p>
                 </div>
 
-                <!-- Form Actions (Right Aligned, Solid Borderless Primary Button) -->
+                <!-- Form Actions -->
                 <div class="flex items-center justify-end gap-4 pt-4">
                     <button
                         type="button"
                         @click="$emit('cancel')"
-                        :disabled="form.processing"
+                        :disabled="isBusy"
                         class="cursor-pointer px-5 py-2.5 text-sm font-medium text-[#73716b] transition-colors hover:text-[#1a1917] disabled:opacity-50"
                     >
                         Cancel
@@ -410,11 +425,11 @@ const submitApplication = () => {
 
                     <button
                         type="submit"
-                        :disabled="form.processing"
+                        :disabled="isBusy"
                         class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#1a1917] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#2d2c28] focus:ring-2 focus:ring-[#1a1917] focus:ring-offset-2 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <svg
-                            v-if="form.processing"
+                            v-if="isBusy"
                             class="mr-2.5 -ml-1 h-4 w-4 animate-spin text-white"
                             fill="none"
                             viewBox="0 0 24 24"
@@ -433,11 +448,9 @@ const submitApplication = () => {
                                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                             ></path>
                         </svg>
-                        <span>{{
-                            form.processing
-                                ? 'Submitting Application...'
-                                : 'Submit Application'
-                        }}</span>
+                        <span>
+                            {{ isBusy ? 'Submitting Application...' : 'Submit Application' }}
+                        </span>
                     </button>
                 </div>
             </form>
