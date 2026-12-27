@@ -194,14 +194,14 @@ const handleOpenPhoto = () => {
                         >
                             Email Address
                         </span>
-                        <a
-                            v-if="profileData.email"
-                            :href="`mailto:${profileData.email}`"
-                            class="block text-sm font-medium text-[#1a1917] hover:underline"
-                            :title="profileData.email"
-                        >
-                            {{ profileData.email }}
-                        </a>
+                     <a
+  v-if="profileData.email"
+  :href="`mailto:${profileData.email}`"
+  class="block break-all text-sm font-medium text-[#1a1917] hover:underline"
+  :title="profileData.email"
+>
+  {{ profileData.email }}
+</a>
                         <span v-else class="block text-sm text-[#736f66]">—</span>
                     </div>
 
