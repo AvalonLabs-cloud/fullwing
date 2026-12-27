@@ -305,10 +305,17 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-const props = defineProps<{
+const props = withDefaults(
+  defineProps<{
     form: any;
     jobCategories: string[];
-}>();
+    showIndustryField?: boolean;
+  }>(),
+  {
+    showIndustryField: true,
+  }
+);
+
 
 const newSkill = ref('');
 
