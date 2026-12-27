@@ -24,11 +24,9 @@ type PositionApplicantForm = {
     cover_letter: string;
 };
 
-const storeUrl = PositionApplicantController.store.url(Number(props?.position?.id));
-
 const form = useForm<PositionApplicantForm>(
     'post',
-    storeUrl,
+    PositionApplicantController.store.url(Number(props?.position?.id)),
     {
         candidate_name: props?.user?.name ?? '',
         email: props?.user?.email ?? '',
@@ -56,7 +54,7 @@ const uploadProgress = ref<number | null>(null);
 const isSubmitting = ref<boolean>(false);
 const submitError = ref<string>('');
 
-const isBusy = computed(() => form.processing || isSubmitting.value);
+const isBusy = computed(() => isSubmitting.value);
 
 const resumeError = computed(() => {
     return (
@@ -116,7 +114,14 @@ const removeFile = () => {
 };
 
 const submitApplication = async () => {
-    if (clientFileError.value || isBusy.value) return;
+    const url = PositionApplicantController.store.url(Number(props?.position?.id));
+
+    if (clientFileError.value) {
+        submitError.value = clientFileError.value;
+        return;
+    }
+
+    if (isSubmitting.value) return;
 
     submitError.value = '';
     form.clearErrors();
@@ -135,7 +140,7 @@ const submitApplication = async () => {
         formData.append('portfolio_link', form.portfolio_link ?? '');
         formData.append('cover_letter', form.cover_letter ?? '');
 
-        const response = await axios.post(storeUrl, formData, {
+        const response = await axios.post(url, formData, {
             timeout: 180000,
             onUploadProgress: (event) => {
                 if (event.total) {
@@ -147,11 +152,14 @@ const submitApplication = async () => {
         emit('submitted', response.data);
         router.get(PositionApplicantController.applicationsList.url());
     } catch (error: any) {
+        console.error('Application upload failed:', error);
+
         if (error?.response?.status === 422 && error.response.data?.errors) {
             form.setErrors(error.response.data.errors);
         } else {
             submitError.value =
                 error?.response?.data?.message ||
+                error?.message ||
                 'Something went wrong while uploading your application. Please try again.';
         }
     } finally {
