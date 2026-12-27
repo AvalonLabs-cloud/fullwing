@@ -140,6 +140,7 @@
                         Industry
                     </label>
                     <select
+                        v-if="showIndustryField"
                         id="industry"
                         v-model="form.industry"
                         @change="form.validate('industry')"
@@ -158,7 +159,7 @@
                         </option>
                     </select>
                     <p
-                        v-if="form.invalid('industry')"
+                        v-if="showIndustryField && form.invalid('industry')"
                         class="mt-1 text-xs text-red-600"
                     >
                         {{ form.errors.industry }}
