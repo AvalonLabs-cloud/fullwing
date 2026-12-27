@@ -53,14 +53,42 @@ const clientFileError = ref<string>('');
 const uploadProgress = ref<number | null>(null);
 const isSubmitting = ref<boolean>(false);
 const submitError = ref<string>('');
+const serverErrors = ref<Record<string, string[]>>({});
 
 const isBusy = computed(() => isSubmitting.value);
 
-const resumeError = computed(() => {
-    return (
-        clientFileError.value ||
-        (form.invalid('resume_file') ? form.errors.resume_file : '')
+const setFormErrors = (errors: Record<string, string[] | string>) => {
+    serverErrors.value = Object.fromEntries(
+        Object.entries(errors).map(([key, value]) => [
+            key,
+            Array.isArray(value) ? value : [value],
+        ]),
     );
+
+    const formWithSetErrors = form as unknown as {
+        setErrors?: (errs: Record<string, string[]>) => void;
+    };
+    formWithSetErrors.setErrors?.(serverErrors.value);
+};
+
+const clearFormErrors = () => {
+    serverErrors.value = {};
+
+    const formWithClearErrors = form as unknown as {
+        clearErrors?: () => void;
+    };
+    formWithClearErrors.clearErrors?.();
+};
+
+const fieldError = (field: keyof PositionApplicantForm): string => {
+    return (
+        serverErrors.value[field]?.[0] ||
+        (form.invalid(field) ? (form.errors[field] as string) : '')
+    );
+};
+
+const resumeError = computed(() => {
+    return clientFileError.value || fieldError('resume_file');
 });
 
 const triggerFilePicker = () => {
@@ -101,6 +129,7 @@ const validateAndAssignFile = (file: File) => {
     }
 
     clientFileError.value = '';
+    delete serverErrors.value.resume_file;
     form.resume_file = file;
     selectedFileName.value = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
     form.validate('resume_file');
@@ -108,6 +137,7 @@ const validateAndAssignFile = (file: File) => {
 
 const removeFile = () => {
     clientFileError.value = '';
+    delete serverErrors.value.resume_file;
     form.resume_file = null;
     selectedFileName.value = '';
     if (fileInputRef.value) fileInputRef.value.value = '';
@@ -124,7 +154,7 @@ const submitApplication = async () => {
     if (isSubmitting.value) return;
 
     submitError.value = '';
-    form.clearErrors();
+    clearFormErrors();
     isSubmitting.value = true;
     uploadProgress.value = 0;
 
@@ -155,7 +185,7 @@ const submitApplication = async () => {
         console.error('Application upload failed:', error);
 
         if (error?.response?.status === 422 && error.response.data?.errors) {
-            form.setErrors(error.response.data.errors);
+            setFormErrors(error.response.data.errors);
         } else {
             submitError.value =
                 error?.response?.data?.message ||
@@ -243,18 +273,21 @@ const submitApplication = async () => {
                     <input
                         id="candidate_name"
                         v-model="form.candidate_name"
-                        @change="form.validate('candidate_name')"
+                        @change="
+                            delete serverErrors.candidate_name;
+                            form.validate('candidate_name');
+                        "
                         type="text"
                         placeholder="Alexandra Chen"
                         class="h-12 w-full rounded-xl border bg-white px-4 text-sm transition-all focus:outline-none"
                         :class="
-                            form.invalid('candidate_name')
+                            fieldError('candidate_name')
                                 ? 'border-red-500 focus:ring-1 focus:ring-red-500'
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p v-if="form.invalid('candidate_name')" class="mt-1.5 text-xs text-red-600">
-                        {{ form.errors.candidate_name }}
+                    <p v-if="fieldError('candidate_name')" class="mt-1.5 text-xs text-red-600">
+                        {{ fieldError('candidate_name') }}
                     </p>
                 </div>
 
@@ -266,18 +299,21 @@ const submitApplication = async () => {
                     <input
                         id="email"
                         v-model="form.email"
-                        @change="form.validate('email')"
+                        @change="
+                            delete serverErrors.email;
+                            form.validate('email');
+                        "
                         type="email"
                         placeholder="alexandra@example.com"
                         class="h-12 w-full rounded-xl border bg-white px-4 text-sm transition-all focus:outline-none"
                         :class="
-                            form.invalid('email')
+                            fieldError('email')
                                 ? 'border-red-500 focus:ring-1 focus:ring-red-500'
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p v-if="form.invalid('email')" class="mt-1.5 text-xs text-red-600">
-                        {{ form.errors.email }}
+                    <p v-if="fieldError('email')" class="mt-1.5 text-xs text-red-600">
+                        {{ fieldError('email') }}
                     </p>
                 </div>
 
@@ -382,18 +418,21 @@ const submitApplication = async () => {
                     <input
                         id="portfolio_link"
                         v-model="form.portfolio_link"
-                        @change="form.validate('portfolio_link')"
+                        @change="
+                            delete serverErrors.portfolio_link;
+                            form.validate('portfolio_link');
+                        "
                         type="url"
                         placeholder="https://github.com/username"
                         class="h-12 w-full rounded-xl border bg-white px-4 text-sm transition-all focus:outline-none"
                         :class="
-                            form.invalid('portfolio_link')
+                            fieldError('portfolio_link')
                                 ? 'border-red-500 focus:ring-1 focus:ring-red-500'
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     />
-                    <p v-if="form.invalid('portfolio_link')" class="mt-1.5 text-xs text-red-600">
-                        {{ form.errors.portfolio_link }}
+                    <p v-if="fieldError('portfolio_link')" class="mt-1.5 text-xs text-red-600">
+                        {{ fieldError('portfolio_link') }}
                     </p>
                 </div>
 
@@ -405,18 +444,21 @@ const submitApplication = async () => {
                     <textarea
                         id="cover_letter"
                         v-model="form.cover_letter"
-                        @change="form.validate('cover_letter')"
+                        @change="
+                            delete serverErrors.cover_letter;
+                            form.validate('cover_letter');
+                        "
                         rows="5"
                         placeholder="Brief note highlighting your experience with high-load backend architecture, systems design, or reasons you find Nordstream compelling..."
                         class="w-full resize-y rounded-xl border bg-white p-4 text-sm leading-relaxed transition-all focus:outline-none"
                         :class="
-                            form.invalid('cover_letter')
+                            fieldError('cover_letter')
                                 ? 'border-red-500 focus:ring-1 focus:ring-red-500'
                                 : 'border-[#e4e2dd] focus:border-[#1a1917] focus:ring-1 focus:ring-[#1a1917]'
                         "
                     ></textarea>
-                    <p v-if="form.invalid('cover_letter')" class="mt-1.5 text-xs text-red-600">
-                        {{ form.errors.cover_letter }}
+                    <p v-if="fieldError('cover_letter')" class="mt-1.5 text-xs text-red-600">
+                        {{ fieldError('cover_letter') }}
                     </p>
                 </div>
 
