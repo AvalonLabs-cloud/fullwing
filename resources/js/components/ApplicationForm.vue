@@ -204,24 +204,7 @@ const submitApplication = async () => {
         class="min-h-screen bg-[#fbfaf8] font-sans text-[#1a1917] antialiased selection:bg-[#1a1917] selection:text-white"
     >
         <main class="mx-auto max-w-2xl px-6 py-12">
-            <!-- Upload Progress -->
-            <div
-                v-if="uploadProgress !== null"
-                class="mb-6 rounded-xl border border-[#e4e2dd] bg-white px-4 py-3"
-            >
-                <div class="mb-1.5 flex items-center justify-between text-xs text-[#5c5a54]">
-                    <span>Uploading application...</span>
-                    <span class="font-medium tabular-nums text-[#1a1917]">{{ uploadProgress }}%</span>
-                </div>
-                <progress
-                    :value="uploadProgress"
-                    max="100"
-                    class="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#f4f2ee] [&::-webkit-progress-value]:bg-[#1a1917] [&::-moz-progress-bar]:bg-[#1a1917]"
-                >
-                    {{ uploadProgress }}%
-                </progress>
-            </div>
-
+         
             <p
                 v-if="submitError"
                 class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
@@ -503,7 +486,26 @@ const submitApplication = async () => {
                         </span>
                     </button>
                 </div>
+                
             </form>
+               <!-- Upload Progress -->
+            <div
+                v-if="uploadProgress !== null"
+                class="mb-6 rounded-xl border border-[#e4e2dd] bg-white px-4 py-3"
+            >
+                <div class="mb-1.5 flex items-center justify-between text-xs text-[#5c5a54]">
+                    <span>Uploading application...</span>
+                    <span class="font-medium tabular-nums text-[#1a1917]">{{ uploadProgress }}%</span>
+                </div>
+                <progress
+                    :value="uploadProgress"
+                    max="100"
+                    class="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#f4f2ee] [&::-webkit-progress-value]:bg-[#1a1917] [&::-moz-progress-bar]:bg-[#1a1917]"
+                >
+                    {{ uploadProgress }}%
+                </progress>
+            </div>
+
         </main>
     </div>
 </template>
