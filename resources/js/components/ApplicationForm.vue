@@ -488,7 +488,10 @@ const submitApplication = async () => {
                 </div>
                 
             </form>
-               <!-- Upload Progress -->
+            
+
+        </main>
+           <!-- Upload Progress -->
             <div
                 v-if="uploadProgress !== null"
                 class="mb-6 rounded-xl border border-[#e4e2dd] bg-white px-4 py-3"
@@ -505,8 +508,6 @@ const submitApplication = async () => {
                     {{ uploadProgress }}%
                 </progress>
             </div>
-
-        </main>
     </div>
 </template>
 
