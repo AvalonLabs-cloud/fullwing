@@ -166,7 +166,6 @@
                     </svg>
                 </button>
 
-                <ContinueWithGoogle />
             </form>
 
             <!-- Footer Switcher -->
