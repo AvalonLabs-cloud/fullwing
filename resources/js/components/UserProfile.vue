@@ -132,7 +132,7 @@
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <!-- Industry -->
-                <div>
+                <div v-if="showIndustryField">
                     <label
                         for="industry"
                         class="mb-1.5 block text-xs font-medium text-[#1a1917]"
