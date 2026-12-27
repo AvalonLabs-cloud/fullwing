@@ -17,6 +17,9 @@ const props = defineProps({
     profile_pic: {
         type: String,
     },
+    showUserProfileComponentIndustryField:{
+        type:boolean,
+    }
 });
 
 const form = useForm('post', SettingsController.updateEmployerProfile.url(), {
@@ -110,6 +113,7 @@ console.log(props.profile_pic);
                 <UserProfile
                     :form="form"
                     :existing-photo-path="props.profile_pic"
+                    :show-industry-field="props.showUserProfileComponentIndustryField"
                 />
 
                 <!-- Section 2: Organization Details -->
