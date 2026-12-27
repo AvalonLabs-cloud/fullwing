@@ -4,6 +4,7 @@
             :user="user"
             :company="company"
             :profile_pic="props.profile_pic"
+            :showUserProfileComponentIndustryField="false"
         />
     </EmployerDashBoardLayout>
 </template>
