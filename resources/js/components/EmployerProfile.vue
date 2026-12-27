@@ -18,7 +18,7 @@ const props = defineProps({
         type: String,
     },
     showUserProfileComponentIndustryField:{
-        type:boolean,
+        type:Boolean,
     }
 });
 
